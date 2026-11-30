@@ -853,12 +853,17 @@
             border: 2px solid var(--next-fri-border);
             border-radius: var(--radius-lg);
             padding: 13px 15px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
             flex-wrap: wrap;
             box-shadow: var(--shadow-sm);
+        }
+
+        .next-friday-box:empty {
+            display: none;
         }
 
         .next-friday-box.is-closed {
@@ -1294,9 +1299,12 @@
 
     <main>
         <!-- =========================================================
-             ONGLET 1 : PLANNING (CALENDRIER DIRECTEMENT SOUS LES ONGLETS + OPTIONS EN DESSOUS)
+             ONGLET 1 : PLANNING (PROCHAIN VENDREDI + CALENDRIER + OPTIONS EN DESSOUS)
              ========================================================= -->
         <section id="tab-view-planning" class="tab-view active">
+            <!-- Encart Prochain Vendredi placé juste au-dessus du calendrier -->
+            <div id="next-friday-card"></div>
+
             <div class="card">
                 <!-- Barre de contrôle du calendrier -->
                 <div class="cal-toolbar">
@@ -1346,9 +1354,6 @@
                  ========================================================= -->
             <div class="options-panel">
                 <div class="options-section-heading">Options &amp; Partage</div>
-
-                <!-- Encart Prochain Vendredi -->
-                <div id="next-friday-card"></div>
 
                 <!-- Barre d'état, Thème & boutons d'action -->
                 <div class="actions-bar-card">
