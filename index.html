@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repas du Vendredi Soir — Planning &amp; Rotation</title>
+    <title>Repas du Vendredi Soir — Calendrier &amp; Rotation Cloud</title>
     <style>
         /* =========================================================
            1. VARIABLES & DESIGN TOKENS (100% AUTONOME / SANS CDN)
            ========================================================= */
         :root {
-            --bg-app: #f5f7fa;
+            --bg-app: #f4f6f9;
             --bg-card: #ffffff;
-            --bg-subtle: #eef1f6;
+            --bg-subtle: #edf1f6;
             --bg-input: #f8fafc;
             --border-color: #dce2ea;
 
@@ -99,39 +99,8 @@
         }
 
         /* =========================================================
-           3. BANNIÈRE PARTAGE & EN-TÊTE
+           3. EN-TÊTE & INDICATEUR CLOUD EN DIRECT
            ========================================================= */
-        .shared-banner {
-            background-color: var(--accent-sage);
-            color: #ffffff;
-            padding: 10px 16px;
-            font-size: 0.85rem;
-            display: none;
-        }
-
-        .shared-banner.visible {
-            display: block;
-        }
-
-        .shared-banner-inner {
-            max-width: 1040px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .shared-banner button {
-            background: rgba(0, 0, 0, 0.25);
-            color: #ffffff;
-            padding: 5px 12px;
-            border-radius: var(--radius-full);
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-
         header {
             background-color: var(--bg-card);
             border-bottom: 1px solid var(--border-color);
@@ -141,7 +110,7 @@
         }
 
         .header-inner {
-            max-width: 1040px;
+            max-width: 1060px;
             margin: 0 auto;
             padding: 12px 16px;
             display: flex;
@@ -172,7 +141,7 @@
         }
 
         .brand-title {
-            font-size: 1.16rem;
+            font-size: 1.15rem;
             font-weight: 800;
             color: var(--text-primary);
             letter-spacing: -0.02em;
@@ -190,8 +159,41 @@
             flex-wrap: wrap;
         }
 
+        /* Pastille statut Cloud */
+        .cloud-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-subtle);
+            color: var(--text-secondary);
+            transition: all 0.15s ease;
+        }
+
+        .cloud-status-pill.synced {
+            background-color: var(--accent-sage-light);
+            color: var(--accent-sage);
+            border-color: #b7dfd0;
+        }
+
+        .cloud-status-pill.syncing {
+            background-color: var(--accent-amber-bg);
+            color: var(--accent-amber);
+            border-color: var(--accent-amber-border);
+        }
+
+        .cloud-status-pill.offline {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
         /* =========================================================
-           4. BARRE DE NAVIGATION PAR ONGLETS (DESKTOP + MOBILE)
+           4. BARRE DE NAVIGATION PAR 4 ONGLETS
            ========================================================= */
         .tabs-bar-wrapper {
             background-color: var(--bg-card);
@@ -200,7 +202,7 @@
         }
 
         .tabs-bar {
-            max-width: 1040px;
+            max-width: 1060px;
             margin: 0 auto;
             padding: 8px 16px;
             display: grid;
@@ -208,7 +210,7 @@
             gap: 8px;
         }
 
-        @media (max-width: 680px) {
+        @media (max-width: 720px) {
             .tabs-bar {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 6px;
@@ -231,7 +233,7 @@
         }
 
         .nav-tab-btn:hover {
-            background-color: #e4e9f0;
+            background-color: #e3e8f0;
             color: var(--text-primary);
         }
 
@@ -256,7 +258,6 @@
             color: #ffffff;
         }
 
-        /* Panneaux d'onglets : un seul actif à la fois */
         .tab-panel {
             display: none;
         }
@@ -272,11 +273,11 @@
         }
 
         /* =========================================================
-           5. CONTENEUR PRINCIPAL & CARTES
+           5. CONTENEUR PRINCIPAL & BOUTONS
            ========================================================= */
         main {
             flex: 1;
-            max-width: 1040px;
+            max-width: 1060px;
             width: 100%;
             margin: 0 auto;
             padding: 20px 16px 48px;
@@ -300,7 +301,7 @@
         }
 
         .card-title {
-            font-size: 1.1rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: var(--text-primary);
             display: flex;
@@ -327,7 +328,6 @@
             }
         }
 
-        /* Boutons génériques */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -336,7 +336,7 @@
             padding: 9px 14px;
             border-radius: var(--radius-md);
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             white-space: nowrap;
         }
 
@@ -422,268 +422,39 @@
         }
 
         /* =========================================================
-           6. FORMULAIRES & LISTES DES ONGLETS DE GESTION
+           6. BANNIÈRE D'INVITATION CLOUD & PROCHAIN VENDREDI
            ========================================================= */
-        input[type="date"],
-        input[type="text"],
-        select,
-        textarea {
-            background-color: var(--bg-input);
-            border: 1px solid var(--border-color);
+        .cloud-invite-bar {
+            background: linear-gradient(135deg, #eaf5f0 0%, #f4fbf8 100%);
+            border: 1px solid #b7dfd0;
             border-radius: var(--radius-md);
-            padding: 9px 12px;
-            color: var(--text-primary);
-            outline: none;
-            width: 100%;
-        }
-
-        input[type="date"]:focus,
-        input[type="text"]:focus,
-        select:focus,
-        textarea:focus {
-            border-color: var(--accent-primary);
-            background-color: #ffffff;
-        }
-
-        .form-field {
-            margin-bottom: 12px;
-        }
-
-        .form-field:last-child {
-            margin-bottom: 0;
-        }
-
-        .form-field label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            margin-bottom: 5px;
-        }
-
-        .date-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        @media (max-width: 460px) {
-            .date-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .sub-box {
-            background-color: var(--bg-subtle);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 14px;
+            padding: 11px 14px;
             margin-bottom: 16px;
-        }
-
-        .sub-heading {
-            font-size: 0.76rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        .checkbox-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 9px;
-            background-color: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 10px 12px;
-            margin-bottom: 12px;
-            cursor: pointer;
-        }
-
-        .checkbox-row input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            margin-top: 2px;
-            accent-color: var(--accent-primary);
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .checkbox-row-text {
-            font-size: 0.82rem;
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        .checkbox-row-hint {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 400;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
-
-        /* Participants */
-        .add-person-form {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-
-        .add-person-form input[type="text"] {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .participants-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .participant-item {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 9px 12px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-card);
+            flex-wrap: wrap;
         }
 
-        .participant-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .order-num {
-            font-size: 0.8rem;
-            font-weight: 800;
-            color: var(--text-muted);
-            width: 18px;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        .avatar-sm {
-            width: 32px;
-            height: 32px;
-            border-radius: 9px;
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 0.88rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .participant-name {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .participant-actions {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-shrink: 0;
-        }
-
-        /* Listes d'enregistrements (Absences, Fermetures, Événements) */
-        .records-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .record-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 10px 12px;
-            border-radius: var(--radius-md);
-        }
-
-        .record-item.absence {
-            background-color: #fffbeb;
-            border: 1px solid var(--accent-amber-border);
-        }
-
-        .record-item.closure {
-            background-color: var(--danger-bg);
-            border: 1px solid var(--danger-border);
-        }
-
-        .record-item.event {
-            background-color: var(--accent-gold-bg);
-            border: 1px solid var(--accent-gold-border);
-        }
-
-        .record-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .dot-color {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .record-title {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .record-sub {
-            font-size: 0.78rem;
-            margin-top: 1px;
-        }
-
-        .record-item.absence .record-sub {
-            color: var(--accent-amber);
-        }
-
-        .record-item.closure .record-sub {
-            color: var(--danger);
-        }
-
-        .record-item.event .record-sub {
-            color: var(--accent-gold);
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 18px 14px;
-            background-color: var(--bg-subtle);
-            border: 1px dashed var(--border-color);
-            border-radius: var(--radius-md);
+        .cloud-invite-text {
             font-size: 0.84rem;
-            color: var(--text-secondary);
+            color: #1c4d3b;
         }
 
-        /* Barre Sauvegarde JSON en bas de page */
-        .backup-footer-card {
-            margin-top: 20px;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 14px 18px;
+        .cloud-invite-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .next-friday-banner {
+            background: linear-gradient(135deg, #fef3ef 0%, #ffffff 75%, #fef9ec 100%);
+            border: 2px solid #eba894;
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -691,20 +462,29 @@
             flex-wrap: wrap;
         }
 
-        .backup-footer-info {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
+        .next-friday-banner.is-closed {
+            background: linear-gradient(135deg, #fef2f2 0%, #ffffff 85%);
+            border-color: #fca5a5;
         }
 
-        .backup-footer-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
+        .next-friday-banner.is-event {
+            background: linear-gradient(135deg, #fef9c3 0%, #ffffff 85%);
+            border-color: #facc15;
+        }
+
+        .pill-next {
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 3px 9px;
+            border-radius: var(--radius-sm);
         }
 
         /* =========================================================
-           7. ONGLET PLANNING (VUE LISTE & VUE CALENDRIER)
+           7. CALENDRIER MENSUEL (MISE EN AVANT PAR DÉFAUT)
            ========================================================= */
         .view-switcher {
             display: inline-flex;
@@ -731,11 +511,235 @@
             box-shadow: var(--shadow-sm);
         }
 
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            background-color: var(--bg-subtle);
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+        }
+
+        .calendar-month-title {
+            font-size: 1.06rem;
+            font-weight: 800;
+            text-transform: capitalize;
+            color: var(--text-primary);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .calendar-weekday {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 4px 0;
+        }
+
+        .calendar-weekday.fri-col {
+            color: var(--accent-primary);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .cal-cell {
+            min-height: 82px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        @media (min-width: 680px) {
+            .cal-cell {
+                min-height: 104px;
+                padding: 8px;
+            }
+        }
+
+        .cal-cell.other-month {
+            background-color: #f1f4f8;
+            opacity: 0.45;
+        }
+
+        .cal-cell.is-today {
+            border-color: var(--accent-sage);
+            box-shadow: inset 0 0 0 1px var(--accent-sage);
+        }
+
+        .cal-cell.is-friday {
+            background-color: #fffaf8;
+            border-color: #f3c4b5;
+            cursor: pointer;
+            transition: transform 0.1s ease, border-color 0.15s ease;
+        }
+
+        .cal-cell.is-friday:hover {
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cal-cell.is-friday.is-closed-fri {
+            background-color: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        .cal-cell.is-friday.is-event-fri {
+            background-color: #fefce8;
+            border-color: #facc15;
+        }
+
+        .cal-cell.is-friday.is-next-fri {
+            border: 2px solid var(--accent-primary);
+            box-shadow: 0 2px 10px rgba(223, 88, 51, 0.15);
+        }
+
+        .cal-cell.is-friday.is-past-fri {
+            opacity: 0.65;
+        }
+
+        .cal-day-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2px;
+        }
+
+        .cal-day-num {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .cal-cell.is-friday .cal-day-num {
+            color: var(--accent-primary);
+            font-weight: 800;
+        }
+
+        .cal-cell.is-closed-fri .cal-day-num {
+            color: var(--danger);
+        }
+
+        .cal-cell.is-event-fri .cal-day-num {
+            color: var(--accent-gold);
+        }
+
+        .cal-fri-badge {
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background-color: var(--accent-amber-bg);
+            color: var(--accent-amber);
+        }
+
+        .cal-fri-badge.manual {
+            background-color: var(--accent-indigo-bg);
+            color: var(--accent-indigo);
+        }
+
+        .cal-person-pill {
+            margin-top: 4px;
+            padding: 5px 6px;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        @media (min-width: 680px) {
+            .cal-person-pill {
+                font-size: 0.82rem;
+                padding: 6px 8px;
+            }
+        }
+
+        .cal-person-pill span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cal-closed-pill {
+            margin-top: 4px;
+            padding: 4px 5px;
+            border-radius: 6px;
+            background-color: var(--danger);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cal-event-pill {
+            margin-top: 4px;
+            padding: 4px 5px;
+            border-radius: 6px;
+            background-color: var(--accent-gold-solid);
+            color: #17202e;
+            font-size: 0.74rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cal-sub-note {
+            font-size: 0.66rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+
+        .cal-unassigned-note {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: auto;
+        }
+
+        .calendar-legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 14px;
+            font-size: 0.79rem;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================================
+           8. VUE LISTE DES VENDREDIS
+           ========================================================= */
         .fridays-stack {
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-top: 14px;
         }
 
         .month-divider {
@@ -747,45 +751,6 @@
             padding: 8px 4px 3px;
             border-bottom: 1px solid var(--border-color);
             margin-top: 6px;
-        }
-
-        .friday-card-next {
-            background: linear-gradient(135deg, #fef3ef 0%, #ffffff 70%, #fef9ec 100%);
-            border: 2px solid #eba894;
-            border-radius: var(--radius-lg);
-            padding: 16px 18px;
-            box-shadow: var(--shadow-md);
-            margin-bottom: 6px;
-        }
-
-        .friday-card-next.is-closed {
-            background: linear-gradient(135deg, #fef2f2 0%, #ffffff 80%);
-            border-color: #fca5a5;
-        }
-
-        .friday-card-next.is-event {
-            background: linear-gradient(135deg, #fef9c3 0%, #ffffff 80%);
-            border-color: #facc15;
-        }
-
-        .friday-card-next-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-
-        .pill-next {
-            background-color: var(--accent-primary);
-            color: #ffffff;
-            font-size: 0.72rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 3px 9px;
-            border-radius: var(--radius-sm);
         }
 
         .friday-card {
@@ -909,250 +874,288 @@
             margin-top: 2px;
         }
 
-        .sub-detail.amber {
-            color: var(--accent-amber);
-        }
-
-        .sub-detail.danger {
-            color: var(--danger);
-        }
-
-        .sub-detail.gold {
-            color: var(--accent-gold);
-        }
+        .sub-detail.amber { color: var(--accent-amber); }
+        .sub-detail.danger { color: var(--danger); }
+        .sub-detail.gold { color: var(--accent-gold); }
 
         .load-more-wrap {
             margin-top: 16px;
             text-align: center;
         }
 
-        /* Grille Calendrier Mensuel */
-        .calendar-container {
-            margin-top: 8px;
-        }
-
-        .calendar-nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 12px;
-            background-color: var(--bg-subtle);
-            padding: 8px 12px;
-            border-radius: var(--radius-md);
-        }
-
-        .calendar-month-title {
-            font-size: 1.02rem;
-            font-weight: 800;
-            text-transform: capitalize;
-            color: var(--text-primary);
-        }
-
-        .calendar-weekdays {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 4px;
-            margin-bottom: 6px;
-            text-align: center;
-        }
-
-        .calendar-weekday {
-            font-size: 0.74rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            padding: 4px 0;
-        }
-
-        .calendar-weekday.fri-col {
-            color: var(--accent-primary);
-        }
-
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 5px;
-        }
-
-        .cal-cell {
-            min-height: 76px;
-            border-radius: var(--radius-sm);
+        /* =========================================================
+           9. FORMULAIRES & LISTES DES ONGLETS DE GESTION
+           ========================================================= */
+        input[type="date"],
+        input[type="text"],
+        select,
+        textarea {
+            background-color: var(--bg-input);
             border: 1px solid var(--border-color);
-            background-color: var(--bg-card);
-            padding: 5px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            border-radius: var(--radius-md);
+            padding: 9px 12px;
+            color: var(--text-primary);
+            outline: none;
+            width: 100%;
         }
 
-        @media (min-width: 640px) {
-            .cal-cell {
-                min-height: 96px;
-                padding: 8px;
-            }
-        }
-
-        .cal-cell.other-month {
-            background-color: #f2f4f8;
-            opacity: 0.45;
-        }
-
-        .cal-cell.is-today {
-            border-color: var(--accent-sage);
-            box-shadow: inset 0 0 0 1px var(--accent-sage);
-        }
-
-        .cal-cell.is-friday {
-            background-color: #fffaf8;
-            border-color: #f3c4b5;
-            cursor: pointer;
-        }
-
-        .cal-cell.is-friday:hover {
+        input[type="date"]:focus,
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
             border-color: var(--accent-primary);
-            box-shadow: var(--shadow-sm);
+            background-color: #ffffff;
         }
 
-        .cal-cell.is-friday.is-closed-fri {
-            background-color: #fef2f2;
-            border-color: #fca5a5;
+        .form-field {
+            margin-bottom: 12px;
         }
 
-        .cal-cell.is-friday.is-event-fri {
-            background-color: #fefce8;
-            border-color: #facc15;
+        .form-field:last-child {
+            margin-bottom: 0;
         }
 
-        .cal-cell.is-friday.is-next-fri {
-            border: 2px solid var(--accent-primary);
-        }
-
-        .cal-cell.is-friday.is-past-fri {
-            opacity: 0.65;
-        }
-
-        .cal-day-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2px;
-        }
-
-        .cal-day-num {
+        .form-field label {
+            display: block;
             font-size: 0.8rem;
             font-weight: 700;
             color: var(--text-secondary);
+            margin-bottom: 5px;
         }
 
-        .cal-cell.is-friday .cal-day-num {
-            color: var(--accent-primary);
-            font-weight: 800;
+        .date-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
         }
 
-        .cal-cell.is-closed-fri .cal-day-num {
-            color: var(--danger);
-        }
-
-        .cal-cell.is-event-fri .cal-day-num {
-            color: var(--accent-gold);
-        }
-
-        .cal-fri-badge {
-            font-size: 0.66rem;
-            font-weight: 800;
-            padding: 1px 5px;
-            border-radius: 4px;
-            background-color: var(--accent-amber-bg);
-            color: var(--accent-amber);
-        }
-
-        .cal-fri-badge.manual {
-            background-color: var(--accent-indigo-bg);
-            color: var(--accent-indigo);
-        }
-
-        .cal-person-pill {
-            margin-top: 4px;
-            padding: 4px 6px;
-            border-radius: 6px;
-            color: #ffffff;
-            font-size: 0.74rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.15);
-        }
-
-        @media (min-width: 640px) {
-            .cal-person-pill {
-                font-size: 0.8rem;
-                padding: 5px 8px;
+        @media (max-width: 460px) {
+            .date-grid {
+                grid-template-columns: 1fr;
             }
         }
 
-        .cal-person-pill span {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .sub-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 16px;
         }
 
-        .cal-closed-pill {
-            margin-top: 4px;
-            padding: 3px 5px;
-            border-radius: 6px;
-            background-color: var(--danger);
-            color: #ffffff;
-            font-size: 0.7rem;
+        .sub-heading {
+            font-size: 0.76rem;
             font-weight: 800;
-            text-align: center;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 10px;
         }
 
-        .cal-event-pill {
-            margin-top: 4px;
-            padding: 3px 5px;
-            border-radius: 6px;
-            background-color: var(--accent-gold-solid);
-            color: #17202e;
-            font-size: 0.72rem;
-            font-weight: 800;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
         }
 
-        .cal-sub-note {
-            font-size: 0.65rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .checkbox-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: var(--accent-primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-row-text {
+            font-size: 0.82rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .checkbox-row-hint {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--text-secondary);
             margin-top: 2px;
         }
 
-        .cal-unassigned-note {
-            font-size: 0.68rem;
-            color: var(--text-muted);
-            font-style: italic;
-            margin-top: auto;
+        .add-person-form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
         }
 
-        .calendar-legend {
+        .add-person-form input[type="text"] {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .participants-list {
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .participant-item {
+            display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+        }
+
+        .participant-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .order-num {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .avatar-sm {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .participant-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .participant-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .records-list {
+            display: flex;
+            flex-direction: column;
             gap: 8px;
-            margin-top: 12px;
+        }
+
+        .record-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+        }
+
+        .record-item.absence {
+            background-color: #fffbeb;
+            border: 1px solid var(--accent-amber-border);
+        }
+
+        .record-item.closure {
+            background-color: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+        }
+
+        .record-item.event {
+            background-color: var(--accent-gold-bg);
+            border: 1px solid var(--accent-gold-border);
+        }
+
+        .record-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .dot-color {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .record-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .record-sub {
             font-size: 0.78rem;
+            margin-top: 1px;
+        }
+
+        .record-item.absence .record-sub { color: var(--accent-amber); }
+        .record-item.closure .record-sub { color: var(--danger); }
+        .record-item.event .record-sub { color: var(--accent-gold); }
+
+        .empty-state {
+            text-align: center;
+            padding: 18px 14px;
+            background-color: var(--bg-subtle);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.84rem;
             color: var(--text-secondary);
         }
 
+        .backup-footer-card {
+            margin-top: 20px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .backup-footer-info {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .backup-footer-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         /* =========================================================
-           8. MODALES (ISOLATION STRICTE) & NOTIFICATIONS TOAST
+           10. MODALES (ISOLATION STRICTE) & TOASTS
            ========================================================= */
         .modal-backdrop {
             position: fixed;
@@ -1174,7 +1177,7 @@
         .modal-box {
             background: var(--bg-card);
             border-radius: var(--radius-lg);
-            max-width: 460px;
+            max-width: 470px;
             width: 100%;
             padding: 22px;
             box-shadow: var(--shadow-lg);
@@ -1267,13 +1270,8 @@
             animation: slideUp 0.22s ease-out;
         }
 
-        .toast.success {
-            background-color: var(--accent-sage);
-        }
-
-        .toast.error {
-            background-color: var(--danger);
-        }
+        .toast.success { background-color: var(--accent-sage); }
+        .toast.error { background-color: var(--danger); }
 
         @keyframes slideUp {
             from { transform: translateY(14px); opacity: 0; }
@@ -1283,41 +1281,39 @@
 </head>
 <body>
 
-    <!-- Bannière affichée lorsque l'application est ouverte via un lien partagé -->
-    <div id="shared-banner" class="shared-banner">
-        <div class="shared-banner-inner">
-            <span>🔗 Vous consultez un <strong>planning partagé</strong>. Les données sont enregistrées sur votre appareil.</span>
-            <button type="button" onclick="window.App.dismissBanner()">Fermer</button>
-        </div>
-    </div>
-
-    <!-- En-tête principal -->
+    <!-- En-tête principal avec statut Cloud en direct -->
     <header>
         <div class="header-inner">
             <div class="brand">
                 <div class="brand-icon" aria-hidden="true">🍽️</div>
                 <div>
                     <h1 class="brand-title">Repas du Vendredi Soir</h1>
-                    <p class="brand-subtitle">Rotation automatique, remplacements, fermetures &amp; événements</p>
+                    <p class="brand-subtitle">Calendrier partagé en ligne &amp; rotation automatique</p>
                 </div>
             </div>
 
             <div class="header-actions">
+                <button type="button" id="btn-cloud-status" class="cloud-status-pill" onclick="window.App.openCloudModal()" title="Gérer la synchronisation en ligne">
+                    ☁️ Cloud prêt
+                </button>
+                <button type="button" id="btn-cloud-refresh" class="btn btn-outline" style="padding: 7px 11px; display: none;" onclick="window.App.pullFromCloud(true)" title="Actualiser depuis le serveur">
+                    🔄 Actualiser
+                </button>
                 <button type="button" class="btn btn-primary" onclick="window.App.shareLink()">
-                    🔗 Partager le lien
+                    🔗 Lien partagé
                 </button>
                 <button type="button" class="btn btn-sage" onclick="window.App.shareWhatsApp()">
-                    💬 Résumé WhatsApp
+                    💬 WhatsApp
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Barre de navigation par 4 onglets (Desktop et Mobile) -->
+    <!-- Barre de navigation par 4 onglets -->
     <div class="tabs-bar-wrapper">
         <nav class="tabs-bar" aria-label="Navigation principale">
             <button type="button" id="nav-tab-planning" class="nav-tab-btn active" onclick="window.App.switchTab('planning')">
-                📅 Planning
+                🗓️ Planning
             </button>
             <button type="button" id="nav-tab-participants" class="nav-tab-btn" onclick="window.App.switchTab('participants')">
                 👥 Participants <span id="badge-tab-participants" class="tab-badge">0</span>
@@ -1326,7 +1322,7 @@
                 🏖️ Absences <span id="badge-tab-absences" class="tab-badge">0</span>
             </button>
             <button type="button" id="nav-tab-special" class="nav-tab-btn" onclick="window.App.switchTab('special')">
-                ✨ Fermetures &amp; Événements <span id="badge-tab-special" class="tab-badge">0</span>
+                🏢 Fermetures &amp; Événements <span id="badge-tab-special" class="tab-badge">0</span>
             </button>
         </nav>
     </div>
@@ -1335,38 +1331,33 @@
     <main>
 
         <!-- =========================================================
-             ONGLET 1 : PLANNING (LISTE & CALENDRIER MENSUEL)
+             ONGLET 1 : PLANNING (VUE CALENDRIER MISE EN AVANT PAR DÉFAUT)
              ========================================================= -->
         <section id="tab-panel-planning" class="tab-panel active">
             <div class="card">
                 <div class="card-header">
                     <div>
-                        <h2 class="card-title">📅 Planning des vendredis soir</h2>
-                        <p class="card-desc">Touchez n'importe quel vendredi pour forcer un remplaçant, ajouter un événement spécial ou déclarer une fermeture</p>
+                        <h2 class="card-title">🗓️ Calendrier des repas du vendredi soir</h2>
+                        <p class="card-desc">Touchez n'importe quel vendredi sur le calendrier pour modifier l'attribution, ajouter un événement ou une fermeture</p>
                     </div>
                     <div class="view-switcher" role="group" aria-label="Sélecteur de vue">
-                        <button type="button" id="btn-view-list" class="view-switch-btn active" onclick="window.App.setViewMode('list')">
-                            ☰ Liste
-                        </button>
-                        <button type="button" id="btn-view-calendar" class="view-switch-btn" onclick="window.App.setViewMode('calendar')">
+                        <button type="button" id="btn-view-calendar" class="view-switch-btn active" onclick="window.App.setViewMode('calendar')">
                             🗓️ Calendrier
                         </button>
-                    </div>
-                </div>
-
-                <!-- VUE LISTE -->
-                <div id="view-list-container">
-                    <div id="next-friday-highlight"></div>
-                    <div id="fridays-list" class="fridays-stack"></div>
-                    <div class="load-more-wrap">
-                        <button type="button" class="btn btn-outline" onclick="window.App.loadMoreWeeks()">
-                            + Afficher 12 vendredis supplémentaires
+                        <button type="button" id="btn-view-list" class="view-switch-btn" onclick="window.App.setViewMode('list')">
+                            ☰ Liste
                         </button>
                     </div>
                 </div>
 
-                <!-- VUE CALENDRIER MENSUEL -->
-                <div id="view-calendar-container" class="calendar-container" style="display: none;">
+                <!-- Bandeau d'invitation / partage Cloud direct -->
+                <div id="cloud-invite-banner" class="cloud-invite-bar"></div>
+
+                <!-- Encart rapide du prochain vendredi (toujours visible en haut du calendrier) -->
+                <div id="next-friday-summary-bar"></div>
+
+                <!-- VUE CALENDRIER MENSUEL (AFFICHÉE EN PREMIER PAR DÉFAUT) -->
+                <div id="view-calendar-container">
                     <div class="calendar-nav">
                         <button type="button" class="btn btn-outline" style="padding: 6px 12px;" onclick="window.App.changeCalMonth(-1)" title="Mois précédent">◀</button>
                         <div style="display: flex; align-items: center; gap: 8px;">
@@ -1391,6 +1382,16 @@
                     <div class="calendar-legend">
                         <span>💡 Touchez un <strong>vendredi</strong> pour le modifier.</span>
                         <span><strong>↻</strong> Remplacement auto &nbsp;•&nbsp; <strong>✋</strong> Choix manuel &nbsp;•&nbsp; <strong>✨</strong> Événement</span>
+                    </div>
+                </div>
+
+                <!-- VUE LISTE CHRONOLOGIQUE -->
+                <div id="view-list-container" style="display: none;">
+                    <div id="fridays-list" class="fridays-stack"></div>
+                    <div class="load-more-wrap">
+                        <button type="button" class="btn btn-outline" onclick="window.App.loadMoreWeeks()">
+                            + Afficher 12 vendredis supplémentaires
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1475,7 +1476,7 @@
         <section id="tab-panel-special" class="tab-panel">
             <div class="two-col-grid">
 
-                <!-- COLONNE GAUCHE : ÉVÉNEMENTS SPÉCIAUX (Noël, Restaurant...) -->
+                <!-- COLONNE GAUCHE : ÉVÉNEMENTS SPÉCIAUX -->
                 <div class="card">
                     <div class="card-header">
                         <div>
@@ -1563,12 +1564,15 @@
             </div>
         </section>
 
-        <!-- BARRE DISCRÈTE DE SAUVEGARDE JSON -->
+        <!-- BARRE SAUVEGARDE & CLOUD EN BAS DE PAGE -->
         <div class="backup-footer-card">
-            <div class="backup-footer-info">
-                <strong>💾 Sauvegarde locale :</strong> Vos modifications sont enregistrées automatiquement dans ce navigateur.
+            <div class="backup-footer-info" id="footer-sync-info">
+                <strong>☁️ Sauvegarde en ligne :</strong> Synchronisation automatique activée.
             </div>
             <div class="backup-footer-actions">
+                <button type="button" class="btn btn-outline" style="font-size: 0.8rem; padding: 7px 12px;" onclick="window.App.openCloudModal()">
+                    ☁️ Paramètres Cloud
+                </button>
                 <button type="button" class="btn btn-outline" style="font-size: 0.8rem; padding: 7px 12px;" onclick="window.App.exportJSON()">
                     📥 Exporter JSON
                 </button>
@@ -1582,7 +1586,7 @@
     </main>
 
     <!-- =========================================================
-         MODALE 1 : GESTION RAPIDE D'UN VENDREDI (DEPUIS LE PLANNING)
+         MODALE 1 : GESTION RAPIDE D'UN VENDREDI
          ========================================================= -->
     <div id="modal-edit-friday" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closeEditModal()">
         <div class="modal-box">
@@ -1592,7 +1596,6 @@
             </div>
             <div id="modal-edit-date-label" class="modal-date-pill"></div>
 
-            <!-- Sélecteur d'action rapide dans la modale -->
             <div class="modal-mode-tabs">
                 <button type="button" id="modal-tab-person" class="modal-mode-btn active" onclick="window.App.switchModalMode('person')">
                     👤 Participant
@@ -1605,7 +1608,7 @@
                 </button>
             </div>
 
-            <!-- MODE A : Attribution participant (Automatique ou Forçage) -->
+            <!-- MODE A : Attribution participant -->
             <div id="modal-pane-person">
                 <div class="form-field">
                     <label for="modal-override-select">Qui apporte le repas ce soir-là ?</label>
@@ -1620,7 +1623,7 @@
                 </div>
             </div>
 
-            <!-- MODE B : Événement spécial sur cette date -->
+            <!-- MODE B : Événement spécial -->
             <div id="modal-pane-event" style="display: none;">
                 <div class="form-field">
                     <label for="modal-event-icon">Icône de l'événement :</label>
@@ -1653,7 +1656,7 @@
                 </div>
             </div>
 
-            <!-- MODE C : Fermeture entreprise sur cette date -->
+            <!-- MODE C : Fermeture entreprise -->
             <div id="modal-pane-closure" style="display: none;">
                 <div class="form-field">
                     <label for="modal-closure-reason">Motif de la fermeture (optionnel) :</label>
@@ -1674,7 +1677,70 @@
     </div>
 
     <!-- =========================================================
-         MODALE 2 : PARTAGE DE SECOURS (SI PRESSE-PAPIERS BLOQUÉ)
+         MODALE 2 : PARAMÈTRES SYNCHRONISATION CLOUD (JSONBIN)
+         ========================================================= -->
+    <div id="modal-cloud-settings" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closeCloudModal()">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title">☁️ Synchronisation en ligne (Cloud)</h3>
+                <button type="button" class="btn-icon" onclick="window.App.closeCloudModal()" aria-label="Fermer">✕</button>
+            </div>
+
+            <div id="cloud-modal-connected" style="display: none;">
+                <div style="background-color: var(--accent-sage-light); border: 1px solid #b7dfd0; padding: 12px; border-radius: var(--radius-md); margin-bottom: 14px;">
+                    <div style="font-size: 0.85rem; font-weight: 800; color: var(--accent-sage);">
+                        ✅ Connecté à l'espace partagé en ligne
+                    </div>
+                    <div style="font-size: 0.78rem; color: #245744; margin-top: 4px; word-break: break-all;">
+                        ID d'espace : <strong id="display-cloud-bin-id"></strong>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label>Lien permanent à envoyer aux collègues :</label>
+                    <input type="text" id="input-cloud-share-url" readonly onclick="this.select()" style="font-size: 0.8rem;">
+                    <p style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 5px;">
+                        Envoyez ce lien une seule fois : toute modification faite par un membre sera visible par tous.
+                    </p>
+                </div>
+
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
+                    <button type="button" class="btn btn-sage" style="flex: 1;" onclick="window.App.shareLink()">
+                        🔗 Copier le lien d'invitation
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="window.App.pullFromCloud(true)">
+                        🔄 Actualiser
+                    </button>
+                </div>
+            </div>
+
+            <div id="cloud-modal-disconnected" style="display: none;">
+                <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 12px;">
+                    Votre clé API est déjà configurée. Créez un espace partagé en un clic pour sauvegarder et partager votre planning en direct.
+                </p>
+                <button type="button" class="btn btn-sage" style="width: 100%; padding: 11px;" onclick="window.App.createCloudBin(true)">
+                    ☁️ Créer et activer l'espace partagé maintenant
+                </button>
+            </div>
+
+            <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-color);">
+                <div class="form-field">
+                    <label for="input-join-bin-id">Rejoindre un autre espace existant (ID du Bin) :</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="input-join-bin-id" placeholder="Collez l'ID d'espace ici...">
+                        <button type="button" class="btn btn-dark" onclick="window.App.joinCloudBin()">Rejoindre</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="window.App.closeCloudModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODALE 3 : PARTAGE DE SECOURS (PRESSE-PAPIERS)
          ========================================================= -->
     <div id="modal-share-fallback" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closeShareModal()">
         <div class="modal-box">
@@ -1683,7 +1749,7 @@
                 <button type="button" class="btn-icon" onclick="window.App.closeShareModal()" aria-label="Fermer">✕</button>
             </div>
             <p id="modal-share-desc" style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 10px;"></p>
-            <textarea id="modal-share-textarea" rows="6" readonly onclick="this.select()" style="font-size: 0.82rem; resize: vertical;"></textarea>
+            <textarea id="modal-share-textarea" rows="5" readonly onclick="this.select()" style="font-size: 0.82rem; resize: vertical;"></textarea>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline" onclick="window.App.closeShareModal()">Fermer</button>
                 <button type="button" class="btn btn-primary" onclick="window.App.copyFromShareModal()">Copier le texte</button>
@@ -1698,7 +1764,15 @@
         (function () {
             "use strict";
 
-            var STORAGE_KEY = "repas_vendredi_soir_v5";
+            /* =========================================================
+               CONFIGURATION CLOUD INTÉGRÉE (JSONBIN.IO)
+               ========================================================= */
+            var JSONBIN_MASTER_KEY = "$2a$10$r/qaOG.g1CdigpD8uHSy8.oaN0aE4aDZb8yQCIw2GaMvj5E6lLPfO";
+            var JSONBIN_API_BASE = "https://api.jsonbin.io/v3/b";
+
+            var STORAGE_KEY = "repas_vendredi_soir_v6";
+            var CLOUD_BIN_STORAGE_KEY = "repas_vendredi_cloud_bin_id";
+
             var COLOR_PALETTE = [
                 "#df5833", "#2b6e55", "#2563eb", "#d97706", "#7c3aed",
                 "#db2777", "#0891b2", "#4f46e5", "#059669", "#ea580c"
@@ -1707,7 +1781,7 @@
             var state = {
                 startDate: "",
                 weeksToShow: 26,
-                viewMode: "list",
+                viewMode: "calendar", /* Vue Calendrier mise en avant par défaut */
                 participants: [],
                 absences: [],
                 closures: [],
@@ -1715,12 +1789,14 @@
                 overrides: {}
             };
 
-            var activeTab = "planning";
+            var cloudBinId = "";
+            var cloudStatus = "idle"; /* idle | syncing | synced | offline */
+            var cloudSaveTimer = null;
             var editingDateIso = null;
             var calendarMonthDate = new Date();
 
             /* =========================================================
-               1. UTILITAIRES DE DATES (YYYY-MM-DD LOCAL SANS DÉCALAGE UTC)
+               1. UTILITAIRES DE DATES & SÉCURITÉ HTML
                ========================================================= */
             function escapeHTML(str) {
                 if (str === null || str === undefined) return "";
@@ -1785,15 +1861,32 @@
                 return COLOR_PALETTE[state.participants.length % COLOR_PALETTE.length];
             }
 
+            function buildShareableUrl() {
+                var baseUrl = window.location.href.split("#")[0].split("?")[0];
+                if (cloudBinId) {
+                    return baseUrl + "?bin=" + encodeURIComponent(cloudBinId);
+                }
+                return baseUrl;
+            }
+
+            function syncUrlWithBinId() {
+                if (!cloudBinId) return;
+                try {
+                    var newUrl = "?bin=" + encodeURIComponent(cloudBinId);
+                    window.history.replaceState(null, "", newUrl);
+                } catch (e) {}
+            }
+
             /* =========================================================
-               2. PERSISTANCE (LOCALSTORAGE & ENCODAGE URL UTF-8 BASE64)
+               2. PERSISTANCE LOCALE & SYNCHRONISATION CLOUD (JSONBIN.IO)
                ========================================================= */
-            function saveState() {
+            function saveLocalState() {
                 try {
                     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) {
-                    /* Mode navigation privée ou WebView restreint */
-                }
+                    if (cloudBinId) {
+                        window.localStorage.setItem(CLOUD_BIN_STORAGE_KEY, cloudBinId);
+                    }
+                } catch (e) {}
             }
 
             function loadLocalState() {
@@ -1808,45 +1901,231 @@
                 return null;
             }
 
-            function encodeStateToBase64(obj) {
-                var json = JSON.stringify(obj);
-                var bytes = new TextEncoder().encode(json);
-                var binary = "";
-                for (var i = 0; i < bytes.length; i++) {
-                    binary += String.fromCharCode(bytes[i]);
-                }
-                return btoa(binary);
-            }
-
-            function decodeStateFromBase64(b64) {
-                var binary = atob(b64);
-                var bytes = new Uint8Array(binary.length);
-                for (var i = 0; i < binary.length; i++) {
-                    bytes[i] = binary.charCodeAt(i);
-                }
-                var json = new TextDecoder().decode(bytes);
-                return JSON.parse(json);
-            }
-
-            function loadStateFromURL() {
+            function getSavedBinId() {
                 try {
-                    var encoded = "";
-                    var hash = window.location.hash || "";
-                    if (hash.indexOf("#data=") === 0) {
-                        encoded = hash.slice(6);
-                    } else {
-                        var params = new URLSearchParams(window.location.search);
-                        if (params.has("data")) {
-                            encoded = params.get("data");
-                        }
+                    var params = new URLSearchParams(window.location.search);
+                    if (params.has("bin") && params.get("bin").trim()) {
+                        return params.get("bin").trim();
                     }
-                    if (!encoded) return null;
-                    var parsed = decodeStateFromBase64(encoded);
-                    if (parsed && Array.isArray(parsed.participants)) {
-                        return parsed;
+                    var hash = window.location.hash || "";
+                    if (hash.indexOf("#bin=") === 0) {
+                        return hash.slice(5).trim();
+                    }
+                    var stored = window.localStorage.getItem(CLOUD_BIN_STORAGE_KEY);
+                    if (stored && stored.trim()) {
+                        return stored.trim();
                     }
                 } catch (e) {}
-                return null;
+                return "";
+            }
+
+            function setCloudStatus(newStatus) {
+                cloudStatus = newStatus;
+                updateCloudUI();
+            }
+
+            function updateCloudUI() {
+                var pill = document.getElementById("btn-cloud-status");
+                var refreshBtn = document.getElementById("btn-cloud-refresh");
+                var inviteBanner = document.getElementById("cloud-invite-banner");
+                var footerInfo = document.getElementById("footer-sync-info");
+
+                pill.classList.remove("synced", "syncing", "offline");
+
+                if (cloudStatus === "syncing") {
+                    pill.classList.add("syncing");
+                    pill.textContent = "⏳ Synchronisation...";
+                } else if (cloudStatus === "synced" && cloudBinId) {
+                    pill.classList.add("synced");
+                    pill.textContent = "☁️ Synchronisé";
+                } else if (cloudStatus === "offline") {
+                    pill.classList.add("offline");
+                    pill.textContent = "⚠️ Hors-ligne";
+                } else {
+                    pill.textContent = cloudBinId ? "☁️ Cloud actif" : "☁️ Activer le partage";
+                }
+
+                refreshBtn.style.display = cloudBinId ? "inline-flex" : "none";
+
+                if (cloudBinId) {
+                    inviteBanner.innerHTML =
+                        '<div class="cloud-invite-text">' +
+                            '☁️ <strong>Synchronisation en ligne active :</strong> toutes les modifications sont enregistrées automatiquement pour le groupe.' +
+                        '</div>' +
+                        '<div class="cloud-invite-actions">' +
+                            '<button type="button" class="btn btn-sage" style="padding: 6px 12px; font-size: 0.8rem;" onclick="window.App.shareLink()">' +
+                                '🔗 Copier le lien du groupe' +
+                            '</button>' +
+                        '</div>';
+                    footerInfo.innerHTML = '<strong>☁️ Espace partagé actif :</strong> ID <code>' + escapeHTML(cloudBinId) + '</code> — Sauvegarde automatique en ligne.';
+                } else {
+                    inviteBanner.innerHTML =
+                        '<div class="cloud-invite-text">' +
+                            '💡 <strong>Partage en ligne :</strong> activez l\'espace partagé pour que vos collègues voient vos modifications automatiquement.' +
+                        '</div>' +
+                        '<div class="cloud-invite-actions">' +
+                            '<button type="button" class="btn btn-sage" style="padding: 6px 12px; font-size: 0.8rem;" onclick="window.App.createCloudBin(true)">' +
+                                '☁️ Activer le partage en ligne' +
+                            '</button>' +
+                        '</div>';
+                    footerInfo.innerHTML = '<strong>💾 Mode local :</strong> Votre clé API est prête. Cliquez sur « Activer le partage en ligne » pour synchroniser.';
+                }
+            }
+
+            /* Sauvegarde globale : locale immédiate + envoi Cloud (création ou mise à jour) */
+            function persistChanges() {
+                saveLocalState();
+                if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+
+                cloudSaveTimer = setTimeout(function () {
+                    if (cloudBinId) {
+                        pushToCloud(false);
+                    } else {
+                        createCloudBinInternal(false);
+                    }
+                }, 350);
+            }
+
+            function createCloudBinInternal(notifyUser) {
+                if (!JSONBIN_MASTER_KEY) return;
+                setCloudStatus("syncing");
+
+                var payload = {
+                    startDate: state.startDate,
+                    weeksToShow: state.weeksToShow,
+                    participants: state.participants,
+                    absences: state.absences,
+                    closures: state.closures,
+                    specialEvents: state.specialEvents,
+                    overrides: state.overrides,
+                    updatedAt: new Date().toISOString()
+                };
+
+                fetch(JSONBIN_API_BASE, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Master-Key": JSONBIN_MASTER_KEY,
+                        "X-Bin-Name": "Repas-Vendredi-Soir",
+                        "X-Bin-Private": "true"
+                    },
+                    body: JSON.stringify(payload)
+                })
+                .then(function (res) {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
+                })
+                .then(function (data) {
+                    if (data && data.metadata && data.metadata.id) {
+                        cloudBinId = data.metadata.id;
+                        saveLocalState();
+                        syncUrlWithBinId();
+                        setCloudStatus("synced");
+                        if (notifyUser) {
+                            showToast("Espace partagé créé en ligne ! Copiez le lien pour vos collègues.", "success");
+                        }
+                    } else {
+                        setCloudStatus("offline");
+                    }
+                })
+                .catch(function () {
+                    setCloudStatus("offline");
+                    if (notifyUser) {
+                        showToast("Impossible de joindre JSONBin (vérifiez votre connexion).", "error");
+                    }
+                });
+            }
+
+            function pushToCloud(notifyUser) {
+                if (!cloudBinId || !JSONBIN_MASTER_KEY) return;
+                setCloudStatus("syncing");
+
+                var payload = {
+                    startDate: state.startDate,
+                    weeksToShow: state.weeksToShow,
+                    participants: state.participants,
+                    absences: state.absences,
+                    closures: state.closures,
+                    specialEvents: state.specialEvents,
+                    overrides: state.overrides,
+                    updatedAt: new Date().toISOString()
+                };
+
+                fetch(JSONBIN_API_BASE + "/" + encodeURIComponent(cloudBinId), {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Master-Key": JSONBIN_MASTER_KEY
+                    },
+                    body: JSON.stringify(payload)
+                })
+                .then(function (res) {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
+                })
+                .then(function () {
+                    setCloudStatus("synced");
+                    if (notifyUser) {
+                        showToast("Planning sauvegardé en ligne !", "success");
+                    }
+                })
+                .catch(function () {
+                    setCloudStatus("offline");
+                    if (notifyUser) {
+                        showToast("Erreur de sauvegarde en ligne (sauvegardé localement).", "error");
+                    }
+                });
+            }
+
+            function fetchFromCloud(notifyUser) {
+                if (!cloudBinId || !JSONBIN_MASTER_KEY) return;
+                setCloudStatus("syncing");
+
+                fetch(JSONBIN_API_BASE + "/" + encodeURIComponent(cloudBinId) + "/latest", {
+                    method: "GET",
+                    headers: {
+                        "X-Master-Key": JSONBIN_MASTER_KEY
+                    }
+                })
+                .then(function (res) {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
+                })
+                .then(function (data) {
+                    var record = data && data.record ? data.record : null;
+                    if (record && Array.isArray(record.participants)) {
+                        var currentView = state.viewMode || "calendar";
+                        state = Object.assign({
+                            startDate: getCurrentOrNextFridayISO(new Date()),
+                            weeksToShow: 26,
+                            viewMode: currentView,
+                            participants: [],
+                            absences: [],
+                            closures: [],
+                            specialEvents: [],
+                            overrides: {}
+                        }, record);
+                        state.viewMode = currentView;
+
+                        saveLocalState();
+                        syncUrlWithBinId();
+                        document.getElementById("input-start-date").value = state.startDate;
+                        setCloudStatus("synced");
+                        renderAll();
+
+                        if (notifyUser) {
+                            showToast("Planning actualisé depuis le Cloud !", "success");
+                        }
+                    } else {
+                        setCloudStatus("offline");
+                    }
+                })
+                .catch(function () {
+                    setCloudStatus("offline");
+                    if (notifyUser) {
+                        showToast("Impossible de récupérer les données en ligne.", "error");
+                    }
+                });
             }
 
             function loadDefaultDemoData() {
@@ -1856,7 +2135,7 @@
                 state = {
                     startDate: firstFri,
                     weeksToShow: 26,
-                    viewMode: "list",
+                    viewMode: "calendar",
                     participants: [
                         { id: "p_1", name: "Camille", color: COLOR_PALETTE[0] },
                         { id: "p_2", name: "Thomas", color: COLOR_PALETTE[1] },
@@ -1891,7 +2170,7 @@
                     ],
                     overrides: {}
                 };
-                saveState();
+                saveLocalState();
             }
 
             /* =========================================================
@@ -1938,7 +2217,6 @@
                 for (var f = 0; f < fridays.length; f++) {
                     var dateIso = fridays[f];
 
-                    /* 1. Fermeture d'entreprise -> pause stricte de la rotation */
                     var closure = findClosureForDate(dateIso);
                     if (closure) {
                         schedule.push({
@@ -1952,10 +2230,8 @@
                         continue;
                     }
 
-                    /* 2. Événement spécial (Noël, Restaurant, Galette...) */
                     var specialEvent = findSpecialEventForDate(dateIso);
                     if (specialEvent) {
-                        /* Si pauseRotation est décochée, on avance d'un cran dans le tour de rôle */
                         if (specialEvent.pauseRotation === false && people.length > 0) {
                             rotationIndex = (rotationIndex + 1) % people.length;
                         }
@@ -1970,7 +2246,6 @@
                         continue;
                     }
 
-                    /* 3. Forçage manuel d'un participant sur cette date */
                     var overridePersonId = state.overrides[dateIso];
                     if (overridePersonId) {
                         var manualPerson = null;
@@ -1994,7 +2269,6 @@
                         }
                     }
 
-                    /* 4. Rotation automatique normale */
                     if (people.length === 0) {
                         schedule.push({
                             date: dateIso,
@@ -2053,7 +2327,7 @@
             }
 
             /* =========================================================
-               4. RENDU DES ONGLETS & VUES
+               4. RENDU DES ONGLETS, CALENDRIER & LISTE
                ========================================================= */
             function renderAll() {
                 var startObj = parseISODate(state.startDate);
@@ -2066,12 +2340,14 @@
 
                 updateTabBadges();
                 updateViewSwitcherUI();
+                updateCloudUI();
+                renderNextFridayBanner(fullSchedule);
+                renderCalendarView(fullSchedule);
+                renderListView(listSchedule);
                 renderParticipants();
                 renderAbsences();
                 renderSpecialEvents();
                 renderClosures();
-                renderListView(listSchedule);
-                renderCalendarView(fullSchedule);
             }
 
             function updateTabBadges() {
@@ -2081,11 +2357,297 @@
             }
 
             function updateViewSwitcherUI() {
-                var isCal = state.viewMode === "calendar";
-                document.getElementById("view-list-container").style.display = isCal ? "none" : "block";
-                document.getElementById("view-calendar-container").style.display = isCal ? "block" : "none";
-                document.getElementById("btn-view-list").classList.toggle("active", !isCal);
-                document.getElementById("btn-view-calendar").classList.toggle("active", isCal);
+                var isList = state.viewMode === "list";
+                document.getElementById("view-calendar-container").style.display = isList ? "none" : "block";
+                document.getElementById("view-list-container").style.display = isList ? "block" : "none";
+                document.getElementById("btn-view-calendar").classList.toggle("active", !isList);
+                document.getElementById("btn-view-list").classList.toggle("active", isList);
+            }
+
+            function renderNextFridayBanner(schedule) {
+                var container = document.getElementById("next-friday-summary-bar");
+                var todayIso = toISODate(new Date());
+                var upcomingSlot = null;
+
+                for (var i = 0; i < schedule.length; i++) {
+                    if (schedule[i].date >= todayIso) {
+                        upcomingSlot = schedule[i];
+                        break;
+                    }
+                }
+                if (!upcomingSlot && schedule.length > 0) {
+                    upcomingSlot = schedule[0];
+                }
+
+                if (!upcomingSlot) {
+                    container.innerHTML = "";
+                    return;
+                }
+
+                var dateStr = formatFrenchDate(upcomingSlot.date, false);
+                var extraClass = upcomingSlot.status === "closed" ? "is-closed" : (upcomingSlot.status === "event" ? "is-event" : "");
+                var infoHTML = "";
+
+                if (upcomingSlot.status === "closed") {
+                    var motif = upcomingSlot.closure && upcomingSlot.closure.reason ? " (" + escapeHTML(upcomingSlot.closure.reason) + ")" : "";
+                    infoHTML = '<strong style="color: var(--danger);">🏢 Entreprise fermée' + motif + '</strong>';
+                } else if (upcomingSlot.status === "event" && upcomingSlot.specialEvent) {
+                    infoHTML = '<strong style="color: var(--accent-gold);">' + escapeHTML(upcomingSlot.specialEvent.icon || "✨") + ' ' + escapeHTML(upcomingSlot.specialEvent.title) + '</strong>';
+                } else if (upcomingSlot.assignedPerson) {
+                    var p = upcomingSlot.assignedPerson;
+                    var remp = (upcomingSlot.status === "replacement" && upcomingSlot.replacedPerson)
+                        ? ' <span class="status-tag replacement">↻ Remplace ' + escapeHTML(upcomingSlot.replacedPerson.name) + '</span>'
+                        : '';
+                    infoHTML =
+                        '<span style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">' +
+                            '<span class="avatar-sm" style="width: 26px; height: 26px; font-size: 0.78rem; background-color: ' + escapeHTML(p.color) + ';">' + escapeHTML(p.name.charAt(0).toUpperCase()) + '</span>' +
+                            '<strong>' + escapeHTML(p.name) + '</strong>' +
+                            remp +
+                        '</span>';
+                } else {
+                    infoHTML = '<span style="color: var(--text-muted); font-style: italic;">Aucun participant disponible</span>';
+                }
+
+                container.innerHTML =
+                    '<div class="next-friday-banner ' + extraClass + '">' +
+                        '<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">' +
+                            '<span class="pill-next">Prochain vendredi</span>' +
+                            '<span style="font-size: 0.9rem; font-weight: 700; color: var(--text-secondary);">' + escapeHTML(dateStr) + ' :</span>' +
+                            infoHTML +
+                        '</div>' +
+                        '<button type="button" class="btn btn-outline" style="padding: 5px 11px; font-size: 0.78rem;" onclick="window.App.openEditModal(\'' + upcomingSlot.date + '\')">' +
+                            '✎ Modifier' +
+                        '</button>' +
+                    '</div>';
+            }
+
+            function renderCalendarView(schedule) {
+                var gridEl = document.getElementById("calendar-grid");
+                var titleEl = document.getElementById("calendar-month-title");
+
+                var year = calendarMonthDate.getFullYear();
+                var month = calendarMonthDate.getMonth();
+
+                titleEl.textContent = new Date(year, month, 1).toLocaleDateString("fr-FR", {
+                    month: "long",
+                    year: "numeric"
+                });
+
+                var scheduleMap = {};
+                for (var s = 0; s < schedule.length; s++) {
+                    scheduleMap[schedule[s].date] = schedule[s];
+                }
+
+                var todayIso = toISODate(new Date());
+                var nextFridayIso = "";
+                for (var k = 0; k < schedule.length; k++) {
+                    if (schedule[k].date >= todayIso) {
+                        nextFridayIso = schedule[k].date;
+                        break;
+                    }
+                }
+
+                var firstDayOfMonth = new Date(year, month, 1);
+                var startOffset = (firstDayOfMonth.getDay() + 6) % 7;
+                var gridStartDate = new Date(year, month, 1 - startOffset);
+
+                var daysInMonth = new Date(year, month + 1, 0).getDate();
+                var totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+                var cells = [];
+
+                for (var i = 0; i < totalCells; i++) {
+                    var cellDate = new Date(gridStartDate.getFullYear(), gridStartDate.getMonth(), gridStartDate.getDate() + i);
+                    var cellIso = toISODate(cellDate);
+                    var isCurrentMonth = cellDate.getMonth() === month;
+                    var isFriday = cellDate.getDay() === 5;
+                    var isToday = cellIso === todayIso;
+                    var slot = isFriday ? scheduleMap[cellIso] : null;
+                    var closure = isFriday ? findClosureForDate(cellIso) : null;
+                    var specialEvt = isFriday ? findSpecialEventForDate(cellIso) : null;
+
+                    var clsList = ["cal-cell"];
+                    if (!isCurrentMonth) clsList.push("other-month");
+                    if (isToday) clsList.push("is-today");
+                    if (isFriday) {
+                        clsList.push("is-friday");
+                        if (closure || (slot && slot.status === "closed")) clsList.push("is-closed-fri");
+                        else if (specialEvt || (slot && slot.status === "event")) clsList.push("is-event-fri");
+                        if (cellIso === nextFridayIso) clsList.push("is-next-fri");
+                        if (cellIso < todayIso) clsList.push("is-past-fri");
+                    }
+
+                    var badgeHTML = "";
+                    var bodyHTML = "";
+
+                    if (closure || (slot && slot.status === "closed")) {
+                        var activeClosure = closure || slot.closure;
+                        bodyHTML =
+                            '<div class="cal-closed-pill">Fermé</div>' +
+                            (activeClosure && activeClosure.reason
+                                ? '<div class="cal-sub-note" style="color:var(--danger);" title="' + escapeHTML(activeClosure.reason) + '">' + escapeHTML(activeClosure.reason) + '</div>'
+                                : '');
+                    } else if (specialEvt || (slot && slot.status === "event")) {
+                        var activeEvt = specialEvt || slot.specialEvent;
+                        bodyHTML =
+                            '<div class="cal-event-pill" title="' + escapeHTML(activeEvt.title) + '">' +
+                                escapeHTML((activeEvt.icon || "✨") + " " + activeEvt.title) +
+                            '</div>';
+                    } else if (slot) {
+                        if (slot.status === "replacement") {
+                            badgeHTML = '<span class="cal-fri-badge" title="Remplacement automatique">↻</span>';
+                        } else if (slot.status === "manual") {
+                            badgeHTML = '<span class="cal-fri-badge manual" title="Choix manuel">✋</span>';
+                        } else if (slot.status === "manual-warning") {
+                            badgeHTML = '<span class="cal-fri-badge" style="background:var(--danger-bg);color:var(--danger);" title="Noté absent">⚠</span>';
+                        }
+
+                        if (slot.assignedPerson) {
+                            var p = slot.assignedPerson;
+                            bodyHTML =
+                                '<div class="cal-person-pill" style="background-color: ' + escapeHTML(p.color) + ';" title="' + escapeHTML(p.name) + '">' +
+                                    '<span>' + escapeHTML(p.name) + '</span>' +
+                                '</div>';
+                        } else if (slot.status === "all-absent") {
+                            bodyHTML =
+                                '<div class="cal-person-pill" style="background-color: var(--danger);">' +
+                                    '<span>Aucun dispo</span>' +
+                                '</div>';
+                        }
+                    } else if (isFriday) {
+                        bodyHTML = '<span class="cal-unassigned-note">Avant début</span>';
+                    }
+
+                    var clickAttr = isFriday ? ' onclick="window.App.openEditModal(\'' + cellIso + '\')"' : '';
+
+                    cells.push(
+                        '<div class="' + clsList.join(" ") + '"' + clickAttr + '>' +
+                            '<div class="cal-day-header">' +
+                                '<span class="cal-day-num">' + cellDate.getDate() + '</span>' +
+                                badgeHTML +
+                            '</div>' +
+                            bodyHTML +
+                        '</div>'
+                    );
+                }
+
+                gridEl.innerHTML = cells.join("");
+            }
+
+            function renderListView(schedule) {
+                var listEl = document.getElementById("fridays-list");
+                var todayIso = toISODate(new Date());
+
+                if (schedule.length === 0) {
+                    listEl.innerHTML = "";
+                    return;
+                }
+
+                var currentMonth = "";
+                var html = [];
+
+                for (var i = 0; i < schedule.length; i++) {
+                    var slot = schedule[i];
+                    var mLabel = getMonthHeaderLabel(slot.date);
+                    if (mLabel !== currentMonth) {
+                        currentMonth = mLabel;
+                        html.push('<div class="month-divider">' + escapeHTML(mLabel) + '</div>');
+                    }
+                    html.push(buildFridayCardHTML(slot, todayIso));
+                }
+
+                listEl.innerHTML = html.join("");
+            }
+
+            function buildFridayCardHTML(slot, todayIso) {
+                var isPast = slot.date < todayIso;
+                var dateFormatted = formatFrenchDate(slot.date, false);
+                var isClosed = slot.status === "closed";
+                var isEvent = slot.status === "event";
+
+                var bodyHTML = "";
+                if (isClosed) {
+                    var reasonText = slot.closure && slot.closure.reason ? slot.closure.reason : "Repas annulé — rotation mise en pause";
+                    bodyHTML =
+                        '<div class="assigned-person">' +
+                            '<div class="avatar" style="background-color: var(--danger);">🏢</div>' +
+                            '<div>' +
+                                '<div class="person-name-row">' +
+                                    '<span class="status-tag closed">Entreprise fermée</span>' +
+                                '</div>' +
+                                '<div class="sub-detail danger">' + escapeHTML(reasonText) + '</div>' +
+                            '</div>' +
+                        '</div>';
+                } else if (isEvent && slot.specialEvent) {
+                    var evt = slot.specialEvent;
+                    var pauseSub = evt.pauseRotation !== false
+                        ? "Événement spécial — rotation mise en pause"
+                        : "Événement spécial — compte comme un tour";
+                    bodyHTML =
+                        '<div class="assigned-person">' +
+                            '<div class="avatar" style="background-color: var(--accent-gold-solid); color: #17202e;">' + escapeHTML(evt.icon || "✨") + '</div>' +
+                            '<div>' +
+                                '<div class="person-name-row">' +
+                                    '<span class="person-name">' + escapeHTML(evt.title) + '</span>' +
+                                    '<span class="status-tag event">✨ Événement spécial</span>' +
+                                '</div>' +
+                                '<div class="sub-detail gold">' + pauseSub + '</div>' +
+                            '</div>' +
+                        '</div>';
+                } else if (slot.assignedPerson) {
+                    var p = slot.assignedPerson;
+                    var badgeHTML = "";
+                    var detailHTML = "";
+
+                    if (slot.status === "replacement" && slot.replacedPerson) {
+                        badgeHTML = '<span class="status-tag replacement">↻ Remplace ' + escapeHTML(slot.replacedPerson.name) + '</span>';
+                        detailHTML = '<div class="sub-detail amber">Remplacement automatique</div>';
+                    } else if (slot.status === "manual") {
+                        badgeHTML = '<span class="status-tag manual">✋ Choix manuel</span>';
+                    } else if (slot.status === "manual-warning") {
+                        badgeHTML = '<span class="status-tag warning">⚠ Noté absent</span>';
+                    }
+
+                    bodyHTML =
+                        '<div class="assigned-person">' +
+                            '<div class="avatar" style="background-color: ' + escapeHTML(p.color) + ';">' + escapeHTML(p.name.charAt(0).toUpperCase()) + '</div>' +
+                            '<div>' +
+                                '<div class="person-name-row">' +
+                                    '<span class="person-name">' + escapeHTML(p.name) + '</span>' +
+                                    badgeHTML +
+                                '</div>' +
+                                detailHTML +
+                            '</div>' +
+                        '</div>';
+                } else if (slot.status === "all-absent") {
+                    bodyHTML =
+                        '<div class="assigned-person">' +
+                            '<div class="avatar" style="background-color: var(--danger);">!</div>' +
+                            '<div>' +
+                                '<div class="person-name" style="color: var(--danger);">Tout le monde est absent</div>' +
+                                '<div class="sub-detail">Aucun participant disponible ce vendredi</div>' +
+                            '</div>' +
+                        '</div>';
+                } else {
+                    bodyHTML = '<div style="font-size: 0.86rem; color: var(--text-muted); font-style: italic;">Ajoutez des participants dans l\'onglet Participants</div>';
+                }
+
+                var extraStateClass = isClosed ? "is-closed" : (isEvent ? "is-event" : "");
+
+                return (
+                    '<div class="friday-card ' + extraStateClass + ' ' + (isPast ? 'is-past' : '') + '">' +
+                        '<div>' +
+                            '<div class="friday-date-line">' +
+                                '<span>' + escapeHTML(dateFormatted) + '</span>' +
+                                (isPast ? '<span class="pill-past">Passé</span>' : '') +
+                            '</div>' +
+                            bodyHTML +
+                        '</div>' +
+                        '<button type="button" class="btn btn-outline" style="padding: 6px 11px; font-size: 0.78rem; flex-shrink: 0;" onclick="window.App.openEditModal(\'' + slot.date + '\')">' +
+                            '✎ Modifier' +
+                        '</button>' +
+                    '</div>'
+                );
             }
 
             function renderParticipants() {
@@ -2225,253 +2787,6 @@
                 }).join("");
             }
 
-            function renderListView(schedule) {
-                var highlightEl = document.getElementById("next-friday-highlight");
-                var listEl = document.getElementById("fridays-list");
-                var todayIso = toISODate(new Date());
-
-                if (schedule.length === 0) {
-                    highlightEl.innerHTML = "";
-                    listEl.innerHTML = "";
-                    return;
-                }
-
-                var firstSlot = schedule[0];
-                var remainingSlots = schedule.slice(1);
-
-                highlightEl.innerHTML = buildFridayCardHTML(firstSlot, true, todayIso);
-
-                var currentMonth = getMonthHeaderLabel(firstSlot.date);
-                var html = [];
-
-                for (var i = 0; i < remainingSlots.length; i++) {
-                    var slot = remainingSlots[i];
-                    var mLabel = getMonthHeaderLabel(slot.date);
-                    if (mLabel !== currentMonth) {
-                        currentMonth = mLabel;
-                        html.push('<div class="month-divider">' + escapeHTML(mLabel) + '</div>');
-                    }
-                    html.push(buildFridayCardHTML(slot, false, todayIso));
-                }
-
-                listEl.innerHTML = html.join("");
-            }
-
-            function buildFridayCardHTML(slot, isNext, todayIso) {
-                var isPast = slot.date < todayIso;
-                var dateFormatted = formatFrenchDate(slot.date, false);
-                var isClosed = slot.status === "closed";
-                var isEvent = slot.status === "event";
-
-                var bodyHTML = "";
-                if (isClosed) {
-                    var reasonText = slot.closure && slot.closure.reason ? slot.closure.reason : "Repas annulé — rotation mise en pause";
-                    bodyHTML =
-                        '<div class="assigned-person">' +
-                            '<div class="avatar" style="background-color: var(--danger);">🏢</div>' +
-                            '<div>' +
-                                '<div class="person-name-row">' +
-                                    '<span class="status-tag closed">Entreprise fermée</span>' +
-                                '</div>' +
-                                '<div class="sub-detail danger">' + escapeHTML(reasonText) + '</div>' +
-                            '</div>' +
-                        '</div>';
-                } else if (isEvent && slot.specialEvent) {
-                    var evt = slot.specialEvent;
-                    var pauseSub = evt.pauseRotation !== false
-                        ? "Événement spécial — rotation mise en pause"
-                        : "Événement spécial — compte comme un tour";
-                    bodyHTML =
-                        '<div class="assigned-person">' +
-                            '<div class="avatar" style="background-color: var(--accent-gold-solid); color: #17202e;">' + escapeHTML(evt.icon || "✨") + '</div>' +
-                            '<div>' +
-                                '<div class="person-name-row">' +
-                                    '<span class="person-name">' + escapeHTML(evt.title) + '</span>' +
-                                    '<span class="status-tag event">✨ Événement spécial</span>' +
-                                '</div>' +
-                                '<div class="sub-detail gold">' + pauseSub + '</div>' +
-                            '</div>' +
-                        '</div>';
-                } else if (slot.assignedPerson) {
-                    var p = slot.assignedPerson;
-                    var badgeHTML = "";
-                    var detailHTML = "";
-
-                    if (slot.status === "replacement" && slot.replacedPerson) {
-                        badgeHTML = '<span class="status-tag replacement">↻ Remplace ' + escapeHTML(slot.replacedPerson.name) + '</span>';
-                        detailHTML = '<div class="sub-detail amber">Remplacement automatique</div>';
-                    } else if (slot.status === "manual") {
-                        badgeHTML = '<span class="status-tag manual">✋ Choix manuel</span>';
-                    } else if (slot.status === "manual-warning") {
-                        badgeHTML = '<span class="status-tag warning">⚠ Noté absent</span>';
-                    }
-
-                    bodyHTML =
-                        '<div class="assigned-person">' +
-                            '<div class="avatar" style="background-color: ' + escapeHTML(p.color) + ';">' + escapeHTML(p.name.charAt(0).toUpperCase()) + '</div>' +
-                            '<div>' +
-                                '<div class="person-name-row">' +
-                                    '<span class="person-name">' + escapeHTML(p.name) + '</span>' +
-                                    badgeHTML +
-                                '</div>' +
-                                detailHTML +
-                            '</div>' +
-                        '</div>';
-                } else if (slot.status === "all-absent") {
-                    bodyHTML =
-                        '<div class="assigned-person">' +
-                            '<div class="avatar" style="background-color: var(--danger);">!</div>' +
-                            '<div>' +
-                                '<div class="person-name" style="color: var(--danger);">Tout le monde est absent</div>' +
-                                '<div class="sub-detail">Aucun participant disponible ce vendredi</div>' +
-                            '</div>' +
-                        '</div>';
-                } else {
-                    bodyHTML = '<div style="font-size: 0.86rem; color: var(--text-muted); font-style: italic;">Ajoutez des participants dans l\'onglet Participants</div>';
-                }
-
-                var extraStateClass = isClosed ? "is-closed" : (isEvent ? "is-event" : "");
-
-                if (isNext) {
-                    return (
-                        '<div class="friday-card-next ' + extraStateClass + '">' +
-                            '<div class="friday-card-next-top">' +
-                                '<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">' +
-                                    '<span class="pill-next">Prochain vendredi</span>' +
-                                    '<strong style="font-size: 0.94rem; color: var(--text-primary);">' + escapeHTML(dateFormatted) + '</strong>' +
-                                '</div>' +
-                                '<button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" onclick="window.App.openEditModal(\'' + slot.date + '\')">' +
-                                    '✎ Modifier' +
-                                '</button>' +
-                            '</div>' +
-                            bodyHTML +
-                        '</div>'
-                    );
-                }
-
-                return (
-                    '<div class="friday-card ' + extraStateClass + ' ' + (isPast ? 'is-past' : '') + '">' +
-                        '<div>' +
-                            '<div class="friday-date-line">' +
-                                '<span>' + escapeHTML(dateFormatted) + '</span>' +
-                                (isPast ? '<span class="pill-past">Passé</span>' : '') +
-                            '</div>' +
-                            bodyHTML +
-                        '</div>' +
-                        '<button type="button" class="btn btn-outline" style="padding: 6px 11px; font-size: 0.78rem; flex-shrink: 0;" onclick="window.App.openEditModal(\'' + slot.date + '\')">' +
-                            '✎ Modifier' +
-                        '</button>' +
-                    '</div>'
-                );
-            }
-
-            function renderCalendarView(schedule) {
-                var gridEl = document.getElementById("calendar-grid");
-                var titleEl = document.getElementById("calendar-month-title");
-
-                var year = calendarMonthDate.getFullYear();
-                var month = calendarMonthDate.getMonth();
-
-                titleEl.textContent = new Date(year, month, 1).toLocaleDateString("fr-FR", {
-                    month: "long",
-                    year: "numeric"
-                });
-
-                var scheduleMap = {};
-                for (var s = 0; s < schedule.length; s++) {
-                    scheduleMap[schedule[s].date] = schedule[s];
-                }
-
-                var todayIso = toISODate(new Date());
-                var nextFridayIso = schedule.length > 0 ? schedule[0].date : "";
-
-                var firstDayOfMonth = new Date(year, month, 1);
-                var startOffset = (firstDayOfMonth.getDay() + 6) % 7;
-                var gridStartDate = new Date(year, month, 1 - startOffset);
-
-                var daysInMonth = new Date(year, month + 1, 0).getDate();
-                var totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
-
-                var cells = [];
-
-                for (var i = 0; i < totalCells; i++) {
-                    var cellDate = new Date(gridStartDate.getFullYear(), gridStartDate.getMonth(), gridStartDate.getDate() + i);
-                    var cellIso = toISODate(cellDate);
-                    var isCurrentMonth = cellDate.getMonth() === month;
-                    var isFriday = cellDate.getDay() === 5;
-                    var isToday = cellIso === todayIso;
-                    var slot = isFriday ? scheduleMap[cellIso] : null;
-                    var closure = isFriday ? findClosureForDate(cellIso) : null;
-                    var specialEvt = isFriday ? findSpecialEventForDate(cellIso) : null;
-
-                    var clsList = ["cal-cell"];
-                    if (!isCurrentMonth) clsList.push("other-month");
-                    if (isToday) clsList.push("is-today");
-                    if (isFriday) {
-                        clsList.push("is-friday");
-                        if (closure || (slot && slot.status === "closed")) clsList.push("is-closed-fri");
-                        else if (specialEvt || (slot && slot.status === "event")) clsList.push("is-event-fri");
-                        if (cellIso === nextFridayIso) clsList.push("is-next-fri");
-                        if (cellIso < todayIso) clsList.push("is-past-fri");
-                    }
-
-                    var badgeHTML = "";
-                    var bodyHTML = "";
-
-                    if (closure || (slot && slot.status === "closed")) {
-                        var activeClosure = closure || slot.closure;
-                        bodyHTML =
-                            '<div class="cal-closed-pill">Fermé</div>' +
-                            (activeClosure && activeClosure.reason
-                                ? '<div class="cal-sub-note" style="color:var(--danger);" title="' + escapeHTML(activeClosure.reason) + '">' + escapeHTML(activeClosure.reason) + '</div>'
-                                : '');
-                    } else if (specialEvt || (slot && slot.status === "event")) {
-                        var activeEvt = specialEvt || slot.specialEvent;
-                        bodyHTML =
-                            '<div class="cal-event-pill" title="' + escapeHTML(activeEvt.title) + '">' +
-                                escapeHTML((activeEvt.icon || "✨") + " " + activeEvt.title) +
-                            '</div>';
-                    } else if (slot) {
-                        if (slot.status === "replacement") {
-                            badgeHTML = '<span class="cal-fri-badge" title="Remplacement automatique">↻</span>';
-                        } else if (slot.status === "manual") {
-                            badgeHTML = '<span class="cal-fri-badge manual" title="Choix manuel">✋</span>';
-                        } else if (slot.status === "manual-warning") {
-                            badgeHTML = '<span class="cal-fri-badge" style="background:var(--danger-bg);color:var(--danger);" title="Noté absent">⚠</span>';
-                        }
-
-                        if (slot.assignedPerson) {
-                            var p = slot.assignedPerson;
-                            bodyHTML =
-                                '<div class="cal-person-pill" style="background-color: ' + escapeHTML(p.color) + ';" title="' + escapeHTML(p.name) + '">' +
-                                    '<span>' + escapeHTML(p.name) + '</span>' +
-                                '</div>';
-                        } else if (slot.status === "all-absent") {
-                            bodyHTML =
-                                '<div class="cal-person-pill" style="background-color: var(--danger);">' +
-                                    '<span>Aucun dispo</span>' +
-                                '</div>';
-                        }
-                    } else if (isFriday) {
-                        bodyHTML = '<span class="cal-unassigned-note">Avant début</span>';
-                    }
-
-                    var clickAttr = isFriday ? ' onclick="window.App.openEditModal(\'' + cellIso + '\')"' : '';
-
-                    cells.push(
-                        '<div class="' + clsList.join(" ") + '"' + clickAttr + '>' +
-                            '<div class="cal-day-header">' +
-                                '<span class="cal-day-num">' + cellDate.getDate() + '</span>' +
-                                badgeHTML +
-                            '</div>' +
-                            bodyHTML +
-                        '</div>'
-                    );
-                }
-
-                gridEl.innerHTML = cells.join("");
-            }
-
             /* =========================================================
                5. NOTIFICATIONS TOAST & COPIE PRESSE-PAPIERS
                ========================================================= */
@@ -2534,7 +2849,6 @@
                ========================================================= */
             window.App = {
                 switchTab: function (tabName) {
-                    activeTab = tabName;
                     var tabs = ["planning", "participants", "absences", "special"];
                     for (var i = 0; i < tabs.length; i++) {
                         var t = tabs[i];
@@ -2547,13 +2861,13 @@
 
                 setViewMode: function (mode) {
                     state.viewMode = mode;
-                    saveState();
+                    saveLocalState();
                     renderAll();
                 },
 
                 loadMoreWeeks: function () {
                     state.weeksToShow += 12;
-                    saveState();
+                    persistChanges();
                     renderAll();
                 },
 
@@ -2572,7 +2886,7 @@
                     state.startDate = getCurrentOrNextFridayISO(parseISODate(val));
                     document.getElementById("input-start-date").value = state.startDate;
                     calendarMonthDate = parseISODate(state.startDate);
-                    saveState();
+                    persistChanges();
                     renderAll();
                     showToast("Date de début mise à jour.", "success");
                 },
@@ -2596,7 +2910,7 @@
                     });
 
                     input.value = "";
-                    saveState();
+                    persistChanges();
                     renderAll();
                     input.focus();
                     showToast(name + " a été ajouté(e) !", "success");
@@ -2608,7 +2922,7 @@
                     var tmp = state.participants[index];
                     state.participants[index] = state.participants[target];
                     state.participants[target] = tmp;
-                    saveState();
+                    persistChanges();
                     renderAll();
                 },
 
@@ -2626,7 +2940,7 @@
                             delete state.overrides[dateKey];
                         }
                     });
-                    saveState();
+                    persistChanges();
                     renderAll();
                     if (removedName) showToast(removedName + " a été supprimé(e).");
                 },
@@ -2668,14 +2982,14 @@
                     });
 
                     document.getElementById("input-absence-reason").value = "";
-                    saveState();
+                    persistChanges();
                     renderAll();
                     showToast("Absence enregistrée, remplacement calculé !", "success");
                 },
 
                 removeAbsence: function (id) {
                     state.absences = state.absences.filter(function (a) { return a.id !== id; });
-                    saveState();
+                    persistChanges();
                     renderAll();
                     showToast("Absence supprimée.");
                 },
@@ -2710,14 +3024,14 @@
                     });
 
                     document.getElementById("input-event-title").value = "";
-                    saveState();
+                    persistChanges();
                     renderAll();
                     showToast("Événement « " + title + " » ajouté !", "success");
                 },
 
                 removeSpecialEvent: function (id) {
                     state.specialEvents = state.specialEvents.filter(function (e) { return e.id !== id; });
-                    saveState();
+                    persistChanges();
                     renderAll();
                     showToast("Événement supprimé.");
                 },
@@ -2753,14 +3067,14 @@
                     });
 
                     document.getElementById("input-closure-reason").value = "";
-                    saveState();
+                    persistChanges();
                     renderAll();
                     showToast("Fermeture enregistrée, rotation mise en pause !", "success");
                 },
 
                 removeClosure: function (id) {
                     state.closures = state.closures.filter(function (c) { return c.id !== id; });
-                    saveState();
+                    persistChanges();
                     renderAll();
                     showToast("Fermeture supprimée.");
                 },
@@ -2773,7 +3087,6 @@
                     var closure = findClosureForDate(dateIso);
                     var specialEvt = findSpecialEventForDate(dateIso);
 
-                    /* Préparer onglet Participant */
                     var select = document.getElementById("modal-override-select");
                     var currentOverride = state.overrides[dateIso] || "";
                     var opts = '<option value="">🔄 Automatique (selon l\'ordre de rotation)</option>';
@@ -2783,17 +3096,14 @@
                     }
                     select.innerHTML = opts;
 
-                    /* Préparer onglet Événement */
                     document.getElementById("modal-event-icon").value = specialEvt ? specialEvt.icon : "🎄";
                     document.getElementById("modal-event-title").value = specialEvt ? specialEvt.title : "";
                     document.getElementById("modal-event-pause").checked = specialEvt ? (specialEvt.pauseRotation !== false) : true;
                     document.getElementById("btn-modal-delete-event").style.display = specialEvt ? "inline-flex" : "none";
 
-                    /* Préparer onglet Fermeture */
                     document.getElementById("modal-closure-reason").value = closure ? (closure.reason || "") : "";
                     document.getElementById("btn-modal-delete-closure").style.display = closure ? "inline-flex" : "none";
 
-                    /* Ouvrir directement sur le mode pertinent */
                     if (closure) {
                         window.App.switchModalMode("closure");
                     } else if (specialEvt) {
@@ -2831,7 +3141,7 @@
                     } else {
                         delete state.overrides[editingDateIso];
                     }
-                    saveState();
+                    persistChanges();
                     renderAll();
                     window.App.closeEditModal();
                     showToast("Attribution enregistrée !", "success");
@@ -2857,7 +3167,7 @@
                         pauseRotation: pauseRotation
                     });
 
-                    saveState();
+                    persistChanges();
                     renderAll();
                     window.App.closeEditModal();
                     showToast("Événement enregistré !", "success");
@@ -2866,7 +3176,7 @@
                 deleteModalEvent: function () {
                     if (!editingDateIso) return;
                     state.specialEvents = state.specialEvents.filter(function (e) { return e.date !== editingDateIso; });
-                    saveState();
+                    persistChanges();
                     renderAll();
                     window.App.closeEditModal();
                     showToast("Événement supprimé.");
@@ -2888,7 +3198,7 @@
                         });
                     }
 
-                    saveState();
+                    persistChanges();
                     renderAll();
                     window.App.closeEditModal();
                     showToast("Fermeture enregistrée !", "success");
@@ -2900,39 +3210,78 @@
                     if (target) {
                         state.closures = state.closures.filter(function (c) { return c.id !== target.id; });
                     }
-                    saveState();
+                    persistChanges();
                     renderAll();
                     window.App.closeEditModal();
                     showToast("Fermeture retirée.");
                 },
 
-                /* --- PARTAGE & SAUVEGARDE --- */
-                shareLink: function () {
-                    try {
-                        var encoded = encodeStateToBase64(state);
-                        var baseUrl = window.location.href.split("#")[0].split("?")[0];
-                        var fullUrl = baseUrl + "#data=" + encoded;
+                /* --- CLOUD & PARTAGE --- */
+                createCloudBin: function (notifyUser) {
+                    createCloudBinInternal(notifyUser);
+                },
 
-                        copyToClipboard(
-                            fullUrl,
-                            function () {
-                                if (baseUrl.indexOf("file:") === 0) {
-                                    showToast("Lien copié ! Hébergez le fichier en ligne pour le partager.", "success");
-                                } else {
-                                    showToast("Lien de partage copié dans le presse-papiers !", "success");
-                                }
-                            },
-                            function () {
-                                window.App.openShareModal(
-                                    "Lien de partage du planning",
-                                    "Copiez ce lien complet pour l'envoyer aux participants :",
-                                    fullUrl
-                                );
-                            }
-                        );
-                    } catch (e) {
-                        showToast("Erreur lors de la création du lien.", "error");
+                pullFromCloud: function (notifyUser) {
+                    fetchFromCloud(notifyUser);
+                },
+
+                openCloudModal: function () {
+                    var connectedBox = document.getElementById("cloud-modal-connected");
+                    var disconnectedBox = document.getElementById("cloud-modal-disconnected");
+
+                    if (cloudBinId) {
+                        connectedBox.style.display = "block";
+                        disconnectedBox.style.display = "none";
+                        document.getElementById("display-cloud-bin-id").textContent = cloudBinId;
+                        document.getElementById("input-cloud-share-url").value = buildShareableUrl();
+                    } else {
+                        connectedBox.style.display = "none";
+                        disconnectedBox.style.display = "block";
                     }
+
+                    document.getElementById("modal-cloud-settings").classList.add("open");
+                },
+
+                closeCloudModal: function () {
+                    document.getElementById("modal-cloud-settings").classList.remove("open");
+                },
+
+                joinCloudBin: function () {
+                    var input = document.getElementById("input-join-bin-id");
+                    var raw = input.value.trim();
+                    if (!raw) {
+                        showToast("Veuillez coller un ID d'espace.", "error");
+                        return;
+                    }
+                    /* Permet aussi de coller une URL complète contenant ?bin=... */
+                    var match = raw.match(/[?#]bin=([a-zA-Z0-9]+)/);
+                    cloudBinId = match ? match[1] : raw;
+                    input.value = "";
+                    saveLocalState();
+                    syncUrlWithBinId();
+                    window.App.closeCloudModal();
+                    fetchFromCloud(true);
+                },
+
+                shareLink: function () {
+                    if (!cloudBinId) {
+                        createCloudBinInternal(true);
+                        return;
+                    }
+                    var url = buildShareableUrl();
+                    copyToClipboard(
+                        url,
+                        function () {
+                            showToast("Lien permanent du groupe copié !", "success");
+                        },
+                        function () {
+                            window.App.openShareModal(
+                                "Lien permanent du planning partagé",
+                                "Envoyez ce lien à vos collègues : toutes les modifications se synchronisent automatiquement.",
+                                url
+                            );
+                        }
+                    );
                 },
 
                 shareWhatsApp: function () {
@@ -2956,6 +3305,10 @@
                         } else {
                             lines.push("📅 *" + dateStr + "* : _Aucun participant disponible_");
                         }
+                    }
+
+                    if (cloudBinId) {
+                        lines.push("", "🔗 Planning en direct : " + buildShareableUrl());
                     }
 
                     var summaryText = lines.join("\n");
@@ -3023,7 +3376,7 @@
                                 state = Object.assign({
                                     startDate: getCurrentOrNextFridayISO(new Date()),
                                     weeksToShow: 26,
-                                    viewMode: "list",
+                                    viewMode: "calendar",
                                     participants: [],
                                     absences: [],
                                     closures: [],
@@ -3032,9 +3385,9 @@
                                 }, imported);
                                 document.getElementById("input-start-date").value = state.startDate;
                                 calendarMonthDate = parseISODate(state.startDate);
-                                saveState();
+                                persistChanges();
                                 renderAll();
-                                showToast("Sauvegarde importée avec succès !", "success");
+                                showToast("Sauvegarde importée et synchronisée !", "success");
                             } else {
                                 showToast("Fichier JSON invalide.", "error");
                             }
@@ -3044,65 +3397,61 @@
                     };
                     reader.readAsText(file);
                     event.target.value = "";
-                },
-
-                dismissBanner: function () {
-                    document.getElementById("shared-banner").classList.remove("visible");
                 }
             };
 
             /* =========================================================
-               7. INITIALISATION AU CHARGEMENT DE LA PAGE
+               7. INITIALISATION & SYNCHRONISATION AU RETOUR SUR L'ONGLET
                ========================================================= */
             function init() {
-                var fromUrl = loadStateFromURL();
-                if (fromUrl) {
+                cloudBinId = getSavedBinId();
+
+                var local = loadLocalState();
+                if (local) {
                     state = Object.assign({
                         startDate: getCurrentOrNextFridayISO(new Date()),
                         weeksToShow: 26,
-                        viewMode: "list",
+                        viewMode: "calendar",
                         participants: [],
                         absences: [],
                         closures: [],
                         specialEvents: [],
                         overrides: {}
-                    }, fromUrl);
-                    saveState();
-                    document.getElementById("shared-banner").classList.add("visible");
-                    try {
-                        window.history.replaceState(null, "", window.location.pathname);
-                    } catch (e) {}
+                    }, local);
                 } else {
-                    var local = loadLocalState();
-                    if (local) {
-                        state = Object.assign({
-                            startDate: getCurrentOrNextFridayISO(new Date()),
-                            weeksToShow: 26,
-                            viewMode: "list",
-                            participants: [],
-                            absences: [],
-                            closures: [],
-                            specialEvents: [],
-                            overrides: {}
-                        }, local);
-                    } else {
-                        loadDefaultDemoData();
-                    }
+                    loadDefaultDemoData();
                 }
+
+                /* Toujours mettre le calendrier en avant à l'ouverture */
+                state.viewMode = "calendar";
 
                 if (!state.startDate) {
                     state.startDate = getCurrentOrNextFridayISO(new Date());
                 }
 
+                var todayStr = toISODate(new Date());
                 document.getElementById("input-start-date").value = state.startDate;
-                document.getElementById("input-absence-start").value = state.startDate;
-                document.getElementById("input-absence-end").value = state.startDate;
-                document.getElementById("input-event-date").value = state.startDate;
-                document.getElementById("input-closure-start").value = state.startDate;
-                document.getElementById("input-closure-end").value = state.startDate;
-                calendarMonthDate = parseISODate(state.startDate);
+                document.getElementById("input-absence-start").value = todayStr;
+                document.getElementById("input-absence-end").value = todayStr;
+                document.getElementById("input-event-date").value = todayStr;
+                document.getElementById("input-closure-start").value = todayStr;
+                document.getElementById("input-closure-end").value = todayStr;
+                calendarMonthDate = new Date();
 
                 renderAll();
+
+                /* Si un espace Cloud est déjà lié, charger la dernière version en ligne */
+                if (cloudBinId) {
+                    syncUrlWithBinId();
+                    fetchFromCloud(false);
+                }
+
+                /* Synchronisation automatique lorsqu'on revient sur l'application mobile/onglet */
+                document.addEventListener("visibilitychange", function () {
+                    if (!document.hidden && cloudBinId) {
+                        fetchFromCloud(false);
+                    }
+                });
             }
 
             if (document.readyState === "loading") {
