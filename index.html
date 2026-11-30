@@ -1516,7 +1516,7 @@
                 <button type="button" class="btn-icon" onclick="window.App.closePinModal()" aria-label="Fermer">✕</button>
             </div>
             <p style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 12px;">
-                Entrez le code PIN administrateur (par défaut : <strong>1234</strong>).
+                Entrez le code PIN administrateur pour déverrouiller la gestion des participants, des fermetures, des événements et des remplacements manuels.
             </p>
             <form onsubmit="window.App.submitPin(event)">
                 <div class="form-field">
@@ -1574,7 +1574,7 @@
 
             var state = {
                 startDate: "2026-12-04",
-                adminPin: "1234",
+                adminPin: "2007",
                 participants: [],
                 absences: [],
                 closures: [],
@@ -1878,7 +1878,7 @@
                     if (rec && Array.isArray(rec.participants)) {
                         state = {
                             startDate: rec.startDate || "2026-12-04",
-                            adminPin: rec.adminPin || state.adminPin || "1234",
+                            adminPin: rec.adminPin || state.adminPin || "2007",
                             participants: rec.participants || [],
                             absences: rec.absences || [],
                             closures: rec.closures || [],
@@ -1927,7 +1927,7 @@
                 var fridays = listFridays(defaultStart, 6);
                 state = {
                     startDate: defaultStart,
-                    adminPin: "1234",
+                    adminPin: "2007",
                     participants: [
                         { id: "p_1", name: "Camille", color: PALETTE[0] },
                         { id: "p_2", name: "Thomas", color: PALETTE[1] },
@@ -2531,7 +2531,7 @@
                 submitPin: function (e) {
                     if (e) e.preventDefault();
                     var entered = document.getElementById("input-pin-code").value.trim();
-                    var expected = String(state.adminPin || "1234");
+                    var expected = String(state.adminPin || "2007");
                     if (entered === expected) {
                         isAdmin = true;
                         try {
@@ -3020,7 +3020,7 @@
                             if (data && Array.isArray(data.participants)) {
                                 state = {
                                     startDate: data.startDate || "2026-12-04",
-                                    adminPin: data.adminPin || state.adminPin || "1234",
+                                    adminPin: data.adminPin || state.adminPin || "2007",
                                     participants: data.participants || [],
                                     absences: data.absences || [],
                                     closures: data.closures || [],
@@ -3055,7 +3055,7 @@
                 if (local) {
                     state = {
                         startDate: local.startDate || "2026-12-04",
-                        adminPin: local.adminPin || "1234",
+                        adminPin: local.adminPin || "2007",
                         participants: local.participants || [],
                         absences: local.absences || [],
                         closures: local.closures || [],
