@@ -29,6 +29,10 @@
             --accent-sage-light: #e8f5f0;
             --accent-sage-border: #b3decb;
 
+            --accent-blue: #1d4ed8;
+            --accent-blue-bg: #eff6ff;
+            --accent-blue-border: #bfdbfe;
+
             --accent-amber: #b45309;
             --accent-amber-bg: #fef3c7;
             --accent-amber-border: #fde68a;
@@ -80,6 +84,10 @@
             --accent-sage-hover: #10b981;
             --accent-sage-light: rgba(52, 211, 153, 0.14);
             --accent-sage-border: rgba(52, 211, 153, 0.35);
+
+            --accent-blue: #93c5fd;
+            --accent-blue-bg: rgba(59, 130, 246, 0.18);
+            --accent-blue-border: rgba(59, 130, 246, 0.38);
 
             --accent-amber: #fbbf24;
             --accent-amber-bg: rgba(251, 191, 36, 0.15);
@@ -341,7 +349,7 @@
         }
 
         /* =========================================================
-           5. BOUTONS
+           5. BOUTONS & BADGES DE PRÉSENTS
            ========================================================= */
         .btn {
             display: inline-flex;
@@ -429,6 +437,26 @@
         .btn-icon.danger:hover {
             background-color: var(--danger-bg);
             color: var(--danger);
+        }
+
+        .present-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 9px;
+            border-radius: var(--radius-full);
+            font-size: 0.74rem;
+            font-weight: 800;
+            background-color: var(--accent-blue-bg);
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue-border);
+            white-space: nowrap;
+        }
+
+        .present-pill.is-zero {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
         }
 
         /* =========================================================
@@ -541,7 +569,7 @@
         }
 
         .cal-day {
-            min-height: 80px;
+            min-height: 86px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border-color);
             background-color: var(--bg-card);
@@ -553,7 +581,7 @@
 
         @media (min-width: 680px) {
             .cal-day {
-                min-height: 102px;
+                min-height: 110px;
                 padding: 8px;
             }
         }
@@ -632,7 +660,7 @@
 
         .cal-person-badge {
             margin-top: 4px;
-            padding: 5px 6px;
+            padding: 4px 6px;
             border-radius: 6px;
             color: #ffffff;
             font-size: 0.74rem;
@@ -646,7 +674,7 @@
         @media (min-width: 680px) {
             .cal-person-badge {
                 font-size: 0.82rem;
-                padding: 6px 8px;
+                padding: 5px 8px;
             }
         }
 
@@ -675,6 +703,30 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+
+        .cal-count-chip {
+            margin-top: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 1px 5px;
+            border-radius: 5px;
+            font-size: 0.66rem;
+            font-weight: 800;
+            background-color: var(--accent-blue-bg);
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue-border);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cal-count-chip.is-zero {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
         }
 
         .cal-note {
@@ -1043,6 +1095,15 @@
             text-transform: capitalize;
         }
 
+        .modal-summary-box {
+            padding: 11px 13px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            margin-bottom: 14px;
+            font-size: 0.85rem;
+        }
+
         .modal-tabs {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -1153,7 +1214,7 @@
                 <div class="card-header">
                     <div>
                         <h1 class="card-title">🍽️ Repas du Vendredi Soir</h1>
-                        <p class="card-subtitle">Touchez un vendredi sur le calendrier pour voir les détails ou modifier</p>
+                        <p class="card-subtitle">Touchez un vendredi pour voir le détail des présents, des absents ou modifier</p>
                     </div>
                     <div class="view-toggle-group" role="group" aria-label="Mode d'affichage">
                         <button type="button" id="btn-view-cal" class="view-toggle-btn active" onclick="window.App.setViewMode('calendar')">
@@ -1189,8 +1250,8 @@
                     <div id="cal-grid" class="calendar-grid"></div>
 
                     <div class="calendar-legend">
-                        <span>💡 Touchez un <strong>vendredi</strong> pour ouvrir sa fiche.</span>
-                        <span><strong>↻</strong> Remplacement auto • <strong>✋</strong> Manuel • <strong>✨</strong> Événement</span>
+                        <span>💡 <strong>👥 X/Y</strong> : participants présents / total. Touchez un vendredi pour voir les absents.</span>
+                        <span><strong>↻</strong> Remplacement • <strong>✋</strong> Manuel • <strong>✨</strong> Événement</span>
                     </div>
                 </div>
 
@@ -1220,7 +1281,7 @@
                             🔗 Lien Collègues (Absences)
                         </button>
                         <button type="button" class="btn btn-sage" onclick="window.App.copyWhatsApp()">
-                            💬 Résumé WhatsApp
+                            💬 WhatsApp
                         </button>
                         <button type="button" id="btn-theme-bottom" class="btn btn-outline" onclick="window.App.toggleTheme()">
                             🌙 Thème sombre
@@ -1231,14 +1292,17 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-secondary);">
                     <div id="cloud-bin-info">Espace partagé en ligne : initialisation...</div>
                     <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-outline admin-only is-locked" style="padding: 6px 11px; font-size: 0.78rem;" onclick="window.App.copyAdminLink()">
+                            🔗 Lien Admin
+                        </button>
                         <button type="button" class="btn btn-outline admin-only is-locked" style="padding: 6px 11px; font-size: 0.78rem;" onclick="window.App.toggleAdminDrawer()">
-                            ⚙️ PIN &amp; Espace Cloud
+                            ⚙️ PIN &amp; Espace
                         </button>
                         <button type="button" class="btn btn-outline admin-only is-locked" style="padding: 6px 11px; font-size: 0.78rem;" onclick="window.App.exportJSON()">
-                            📤 Exporter JSON
+                            💾 Exporter JSON
                         </button>
                         <label class="btn btn-outline admin-only is-locked" style="padding: 6px 11px; font-size: 0.78rem; cursor: pointer; margin: 0;">
-                            📥 Importer JSON
+                            📂 Importer JSON
                             <input type="file" accept=".json" onchange="window.App.importJSON(event)" style="display: none;">
                         </label>
                     </div>
@@ -1313,7 +1377,7 @@
                 <div class="card-header">
                     <div>
                         <h2 class="card-title">🏖️ Absences &amp; remplacements automatiques</h2>
-                        <p class="card-subtitle">Tout le monde peut déclarer une absence : le tour passe automatiquement au suivant disponible</p>
+                        <p class="card-subtitle">Tout le monde peut déclarer une absence : le décompte des présents et le remplacement se mettent à jour automatiquement</p>
                     </div>
                 </div>
 
@@ -1441,11 +1505,13 @@
             </div>
             <div id="modal-friday-date" class="modal-date-pill"></div>
 
-            <!-- VUE COLLÈGUE -->
+            <!-- RÉCAPITULATIF DES PRÉSENTS & ABSENTS DU JOUR (COMMUN COLLÈGUE + ADMIN) -->
+            <div id="modal-attendance-summary" class="modal-summary-box"></div>
+
+            <!-- ACTIONS COLLÈGUE -->
             <div id="modal-friday-guest">
-                <div id="modal-guest-info" style="padding: 12px; border-radius: var(--radius-md); background-color: var(--bg-subtle); border: 1px solid var(--border-color); margin-bottom: 12px;"></div>
-                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px;">
-                    En mode Collègue, vous pouvez déclarer votre absence pour cette date afin de déclencher un remplacement automatique.
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">
+                    En mode Collègue, vous pouvez déclarer votre absence pour cette date afin de mettre à jour le nombre de présents et déclencher un remplacement automatique.
                 </p>
                 <div class="modal-footer" style="justify-content: space-between;">
                     <button type="button" class="btn btn-sage" onclick="window.App.declareAbsenceFromModal()">
@@ -1455,7 +1521,7 @@
                 </div>
             </div>
 
-            <!-- VUE ADMIN -->
+            <!-- ACTIONS ADMIN -->
             <div id="modal-friday-admin" style="display: none;">
                 <div class="modal-tabs">
                     <button type="button" id="m-tab-person" class="modal-tab-btn active" onclick="window.App.switchModalTab('person')">👤 Participant</button>
@@ -1516,7 +1582,7 @@
                 <button type="button" class="btn-icon" onclick="window.App.closePinModal()" aria-label="Fermer">✕</button>
             </div>
             <p style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 12px;">
-                Entrez le code PIN administrateur pour déverrouiller la gestion des participants, des fermetures, des événements et des remplacements manuels.
+                Entrez votre code PIN administrateur pour accéder à la gestion complète du planning.
             </p>
             <form onsubmit="window.App.submitPin(event)">
                 <div class="form-field">
@@ -1561,7 +1627,7 @@
             var JSONBIN_MASTER_KEY = "$2a$10$r/qaOG.g1CdigpD8uHSy8.oaN0aE4aDZb8yQCIw2GaMvj5E6lLPfO";
             var JSONBIN_URL = "https://api.jsonbin.io/v3/b";
 
-            var KEY_DATA = "repas_vendredi_data_v4";
+            var KEY_DATA = "repas_vendredi_data_v5";
             var KEY_BIN = "repas_vendredi_bin_id";
             var KEY_THEME = "repas_vendredi_theme";
             var KEY_ADMIN = "repas_vendredi_admin";
@@ -1790,6 +1856,11 @@
                 return binId ? base + "?bin=" + encodeURIComponent(binId) + "&mode=guest" : base + "?mode=guest";
             }
 
+            function getAdminShareUrl() {
+                var base = window.location.href.split("?")[0].split("#")[0];
+                return binId ? base + "?bin=" + encodeURIComponent(binId) : base;
+            }
+
             function persistState() {
                 saveLocal();
                 if (saveTimer) clearTimeout(saveTimer);
@@ -1949,7 +2020,7 @@
             }
 
             /* =========================================================
-               5. MOTEUR DE ROTATION DES VENDREDIS SOIR
+               5. MOTEUR DE ROTATION & CALCUL DES PRÉSENTS / ABSENTS
                ========================================================= */
             function findClosure(iso) {
                 for (var i = 0; i < state.closures.length; i++) {
@@ -1976,6 +2047,30 @@
                 return null;
             }
 
+            function getAttendanceForDate(iso) {
+                var total = state.participants.length;
+                var absentPeople = [];
+                var presentPeople = [];
+
+                for (var i = 0; i < state.participants.length; i++) {
+                    var p = state.participants[i];
+                    var abs = findAbsence(p.id, iso);
+                    if (abs) {
+                        absentPeople.push({ person: p, reason: abs.reason || "" });
+                    } else {
+                        presentPeople.push(p);
+                    }
+                }
+
+                return {
+                    totalCount: total,
+                    presentCount: presentPeople.length,
+                    absentCount: absentPeople.length,
+                    presentPeople: presentPeople,
+                    absentPeople: absentPeople
+                };
+            }
+
             function computeSchedule(count) {
                 var fridays = listFridays(state.startDate, count);
                 var people = state.participants;
@@ -1984,10 +2079,19 @@
 
                 for (var i = 0; i < fridays.length; i++) {
                     var iso = fridays[i];
+                    var attendance = getAttendanceForDate(iso);
 
                     var closure = findClosure(iso);
                     if (closure) {
-                        result.push({ date: iso, type: "closed", closure: closure, event: null, person: null, replaced: null });
+                        result.push({
+                            date: iso,
+                            type: "closed",
+                            closure: closure,
+                            event: null,
+                            person: null,
+                            replaced: null,
+                            attendance: attendance
+                        });
                         continue;
                     }
 
@@ -1996,7 +2100,15 @@
                         if (evt.pauseRotation === false && people.length > 0) {
                             idx = (idx + 1) % people.length;
                         }
-                        result.push({ date: iso, type: "event", closure: null, event: evt, person: null, replaced: null });
+                        result.push({
+                            date: iso,
+                            type: "event",
+                            closure: null,
+                            event: evt,
+                            person: null,
+                            replaced: null,
+                            attendance: attendance
+                        });
                         continue;
                     }
 
@@ -2010,13 +2122,29 @@
                             }
                         }
                         if (forced) {
-                            result.push({ date: iso, type: "manual", closure: null, event: null, person: forced, replaced: null });
+                            result.push({
+                                date: iso,
+                                type: "manual",
+                                closure: null,
+                                event: null,
+                                person: forced,
+                                replaced: null,
+                                attendance: attendance
+                            });
                             continue;
                         }
                     }
 
                     if (people.length === 0) {
-                        result.push({ date: iso, type: "empty", closure: null, event: null, person: null, replaced: null });
+                        result.push({
+                            date: iso,
+                            type: "empty",
+                            closure: null,
+                            event: null,
+                            person: null,
+                            replaced: null,
+                            attendance: attendance
+                        });
                         continue;
                     }
 
@@ -2043,11 +2171,20 @@
                             closure: null,
                             event: null,
                             person: assigned,
-                            replaced: replaced
+                            replaced: replaced,
+                            attendance: attendance
                         });
                     } else {
                         idx = (idx + 1) % total;
-                        result.push({ date: iso, type: "all-absent", closure: null, event: null, person: null, replaced: null });
+                        result.push({
+                            date: iso,
+                            type: "all-absent",
+                            closure: null,
+                            event: null,
+                            person: null,
+                            replaced: null,
+                            attendance: attendance
+                        });
                     }
                 }
 
@@ -2080,6 +2217,13 @@
                 renderSpecial();
             }
 
+            function buildPresentPillHTML(att) {
+                if (!att || att.totalCount === 0) return "";
+                var zeroClass = att.presentCount === 0 ? " is-zero" : "";
+                var label = att.presentCount + " / " + att.totalCount + " présent" + (att.presentCount > 1 ? "s" : "");
+                return '<span class="present-pill' + zeroClass + '" title="' + esc(label) + '">👥 ' + esc(label) + '</span>';
+            }
+
             function renderNextFriday(schedule) {
                 var container = document.getElementById("next-friday-container");
                 var todayIso = toIso(new Date());
@@ -2099,12 +2243,17 @@
 
                 var extraClass = upcoming.type === "closed" ? " is-closed" : (upcoming.type === "event" ? " is-event" : "");
                 var contentHtml = "";
+                var presentPill = buildPresentPillHTML(upcoming.attendance);
 
                 if (upcoming.type === "closed") {
                     var motif = upcoming.closure && upcoming.closure.reason ? " (" + esc(upcoming.closure.reason) + ")" : "";
                     contentHtml = '<strong style="color: var(--danger);">🏢 Entreprise fermée' + motif + '</strong>';
                 } else if (upcoming.type === "event" && upcoming.event) {
-                    contentHtml = '<strong style="color: var(--accent-gold);">✨ ' + esc(upcoming.event.title) + '</strong>';
+                    contentHtml =
+                        '<span style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">' +
+                            '<strong style="color: var(--accent-gold);">✨ ' + esc(upcoming.event.title) + '</strong>' +
+                            presentPill +
+                        '</span>';
                 } else if (upcoming.person) {
                     var p = upcoming.person;
                     var remp = (upcoming.type === "replacement" && upcoming.replaced)
@@ -2113,10 +2262,16 @@
                     contentHtml =
                         '<span style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">' +
                             '<span class="avatar-sm" style="background-color:' + esc(p.color) + ';">' + esc(p.name.charAt(0).toUpperCase()) + '</span>' +
-                            '<strong>' + esc(p.name) + '</strong>' + remp +
+                            '<strong>' + esc(p.name) + '</strong>' +
+                            presentPill +
+                            remp +
                         '</span>';
                 } else {
-                    contentHtml = '<span style="color: var(--text-muted); font-style: italic;">Aucun participant disponible</span>';
+                    contentHtml =
+                        '<span style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">' +
+                            '<span style="color: var(--text-muted); font-style: italic;">Aucun participant disponible</span>' +
+                            presentPill +
+                        '</span>';
                 }
 
                 var actionBtn = isAdmin
@@ -2175,6 +2330,7 @@
                     var slot = isFri ? map[iso] : null;
                     var cls = isFri ? findClosure(iso) : null;
                     var evt = isFri ? findEvent(iso) : null;
+                    var att = isFri ? (slot ? slot.attendance : getAttendanceForDate(iso)) : null;
 
                     var classes = ["cal-day"];
                     if (!isCurrentMonth) classes.push("other-month");
@@ -2189,6 +2345,12 @@
 
                     var tag = "";
                     var body = "";
+                    var countChip = "";
+
+                    if (isFri && att && att.totalCount > 0) {
+                        var zeroCls = att.presentCount === 0 ? " is-zero" : "";
+                        countChip = '<div class="cal-count-chip' + zeroCls + '" title="' + att.presentCount + ' présents sur ' + att.totalCount + '">👥 ' + att.presentCount + '/' + att.totalCount + '</div>';
+                    }
 
                     if (cls || (slot && slot.type === "closed")) {
                         var activeCls = cls || slot.closure;
@@ -2196,15 +2358,17 @@
                             (activeCls && activeCls.reason ? '<div class="cal-note" style="color:var(--danger);">' + esc(activeCls.reason) + '</div>' : '');
                     } else if (evt || (slot && slot.type === "event")) {
                         var activeEvt = evt || slot.event;
-                        body = '<div class="cal-event-badge">✨ ' + esc(activeEvt.title) + '</div>';
+                        body = '<div class="cal-event-badge">✨ ' + esc(activeEvt.title) + '</div>' + countChip;
                     } else if (slot) {
                         if (slot.type === "replacement") tag = '<span class="cal-mini-tag" title="Remplacement auto">↻</span>';
                         else if (slot.type === "manual") tag = '<span class="cal-mini-tag manual" title="Choix manuel">✋</span>';
 
                         if (slot.person) {
-                            body = '<div class="cal-person-badge" style="background-color:' + esc(slot.person.color) + ';">' + esc(slot.person.name) + '</div>';
+                            body = '<div class="cal-person-badge" style="background-color:' + esc(slot.person.color) + ';">' + esc(slot.person.name) + '</div>' + countChip;
                         } else if (slot.type === "all-absent") {
-                            body = '<div class="cal-person-badge" style="background-color:var(--danger);">Aucun dispo</div>';
+                            body = '<div class="cal-person-badge" style="background-color:var(--danger);">Aucun dispo</div>' + countChip;
+                        } else {
+                            body = countChip;
                         }
                     } else if (isFri) {
                         body = '<div class="cal-note">Avant début</div>';
@@ -2244,12 +2408,33 @@
                         (s.type === "event" ? " is-event" : "") +
                         (isPast ? " is-past" : "");
 
+                    var att = s.attendance;
+                    var presentBadge = buildPresentPillHTML(att);
+                    var absentLine = "";
+                    if (att && att.absentPeople.length > 0) {
+                        var names = att.absentPeople.map(function (item) {
+                            return esc(item.person.name) + (item.reason ? " (" + esc(item.reason) + ")" : "");
+                        }).join(", ");
+                        absentLine = '<div style="font-size:0.76rem;color:var(--accent-amber);margin-top:3px;">🏖️ Absent' + (att.absentPeople.length > 1 ? "s" : "") + ' : ' + names + '</div>';
+                    }
+
                     var body = "";
                     if (s.type === "closed") {
                         var r = s.closure && s.closure.reason ? s.closure.reason : "Rotation mise en pause";
                         body = '<div style="display:flex;align-items:center;gap:10px;"><div class="avatar-md" style="background:var(--danger);">🏢</div><div><span class="status-tag closed">Entreprise fermée</span><div style="font-size:0.78rem;color:var(--danger);margin-top:2px;">' + esc(r) + '</div></div></div>';
                     } else if (s.type === "event" && s.event) {
-                        body = '<div style="display:flex;align-items:center;gap:10px;"><div class="avatar-md" style="background:var(--accent-gold-solid);color:#17202e;">✨</div><div><strong>' + esc(s.event.title) + '</strong> <span class="status-tag event">✨ Événement</span></div></div>';
+                        body =
+                            '<div style="display:flex;align-items:center;gap:10px;">' +
+                                '<div class="avatar-md" style="background:var(--accent-gold-solid);color:#17202e;">✨</div>' +
+                                '<div>' +
+                                    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                                        '<strong>' + esc(s.event.title) + '</strong>' +
+                                        '<span class="status-tag event">✨ Événement</span>' +
+                                        presentBadge +
+                                    '</div>' +
+                                    absentLine +
+                                '</div>' +
+                            '</div>';
                     } else if (s.person) {
                         var badge = "";
                         if (s.type === "replacement" && s.replaced) badge = ' <span class="status-tag replacement">↻ Remplace ' + esc(s.replaced.name) + '</span>';
@@ -2258,10 +2443,24 @@
                         body =
                             '<div style="display:flex;align-items:center;gap:10px;">' +
                                 '<div class="avatar-md" style="background-color:' + esc(s.person.color) + ';">' + esc(s.person.name.charAt(0).toUpperCase()) + '</div>' +
-                                '<div><strong>' + esc(s.person.name) + '</strong>' + badge + '</div>' +
+                                '<div>' +
+                                    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                                        '<strong>' + esc(s.person.name) + '</strong>' +
+                                        presentBadge +
+                                        badge +
+                                    '</div>' +
+                                    absentLine +
+                                '</div>' +
                             '</div>';
                     } else {
-                        body = '<span style="font-size:0.84rem;color:var(--text-muted);font-style:italic;">Aucun participant disponible</span>';
+                        body =
+                            '<div>' +
+                                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                                    '<span style="font-size:0.84rem;color:var(--text-muted);font-style:italic;">Aucun participant disponible</span>' +
+                                    presentBadge +
+                                '</div>' +
+                                absentLine +
+                            '</div>';
                     }
 
                     html.push(
@@ -2270,7 +2469,7 @@
                                 '<div style="font-size:0.8rem;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">' + esc(formatFrenchDate(s.date, false)) + '</div>' +
                                 body +
                             '</div>' +
-                            '<button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:0.78rem;" onclick="window.App.openFridayModal(\'' + s.date + '\')">' +
+                            '<button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:0.78rem;flex-shrink:0;" onclick="window.App.openFridayModal(\'' + s.date + '\')">' +
                                 (isAdmin ? '✏️ Modifier' : '👁️ Détails') +
                             '</button>' +
                         '</div>'
@@ -2650,7 +2849,7 @@
                     document.getElementById("input-abs-reason").value = "";
                     persistState();
                     renderAll();
-                    showToast("Absence enregistrée, remplacement calculé !", "success");
+                    showToast("Absence enregistrée, effectif et remplacement mis à jour !", "success");
                 },
 
                 removeAbsence: function (id) {
@@ -2747,45 +2946,64 @@
                     var guestBox = document.getElementById("modal-friday-guest");
                     var adminBox = document.getElementById("modal-friday-admin");
                     var titleEl = document.getElementById("modal-friday-title");
+                    var summaryEl = document.getElementById("modal-attendance-summary");
 
                     var cls = findClosure(iso);
                     var evt = findEvent(iso);
+                    var att = getAttendanceForDate(iso);
+
+                    /* Construction du bloc récapitulatif des présents et absents */
+                    var startObj = fromIso(state.startDate);
+                    var targetObj = fromIso(iso);
+                    var diffW = Math.max(1, Math.ceil((targetObj - startObj) / (7 * 86400000)) + 2);
+                    var sched = computeSchedule(diffW);
+                    var slot = null;
+                    for (var i = 0; i < sched.length; i++) {
+                        if (sched[i].date === iso) { slot = sched[i]; break; }
+                    }
+
+                    var mainLine = "";
+                    if (cls) {
+                        mainLine = '<div style="margin-bottom:6px;"><strong style="color:var(--danger);">🏢 Entreprise fermée</strong>' +
+                            (cls.reason ? ' — ' + esc(cls.reason) : '') + '</div>';
+                    } else if (evt) {
+                        mainLine = '<div style="margin-bottom:6px;"><strong style="color:var(--accent-gold);">✨ ' + esc(evt.title) + '</strong></div>';
+                    } else if (slot && slot.person) {
+                        var remp = (slot.type === "replacement" && slot.replaced)
+                            ? ' <span class="status-tag replacement">↻ Remplace ' + esc(slot.replaced.name) + '</span>'
+                            : '';
+                        mainLine =
+                            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+                                '<span class="avatar-sm" style="background-color:' + esc(slot.person.color) + ';">' + esc(slot.person.name.charAt(0).toUpperCase()) + '</span>' +
+                                '<span>Repas préparé par <strong>' + esc(slot.person.name) + '</strong></span>' + remp +
+                            '</div>';
+                    } else {
+                        mainLine = '<div style="color:var(--text-muted);font-style:italic;margin-bottom:6px;">Aucun responsable attribué à cette date.</div>';
+                    }
+
+                    var countLine = "";
+                    if (!cls && att.totalCount > 0) {
+                        var presentNames = att.presentPeople.map(function (p) { return esc(p.name); }).join(", ");
+                        countLine +=
+                            '<div style="margin-top:4px;">' +
+                                '<strong>👥 ' + att.presentCount + ' présent' + (att.presentCount > 1 ? 's' : '') + ' sur ' + att.totalCount + '</strong>' +
+                                (presentNames ? '<div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Présents : ' + presentNames + '</div>' : '') +
+                            '</div>';
+
+                        if (att.absentPeople.length > 0) {
+                            var absNames = att.absentPeople.map(function (item) {
+                                return esc(item.person.name) + (item.reason ? " (" + esc(item.reason) + ")" : "");
+                            }).join(", ");
+                            countLine += '<div style="font-size:0.78rem;color:var(--accent-amber);margin-top:5px;">🏖️ Absent' + (att.absentPeople.length > 1 ? 's' : '') + ' (' + att.absentCount + ') : ' + absNames + '</div>';
+                        }
+                    }
+
+                    summaryEl.innerHTML = mainLine + countLine;
 
                     if (!isAdmin) {
                         titleEl.textContent = "Détail de ce vendredi soir";
                         guestBox.style.display = "block";
                         adminBox.style.display = "none";
-
-                        var infoEl = document.getElementById("modal-guest-info");
-                        if (cls) {
-                            infoEl.innerHTML = '<strong style="color:var(--danger);">🏢 Entreprise fermée</strong>' +
-                                (cls.reason ? '<div style="font-size:0.82rem;margin-top:4px;">Motif : ' + esc(cls.reason) + '</div>' : '');
-                        } else if (evt) {
-                            infoEl.innerHTML = '<strong style="color:var(--accent-gold);">✨ ' + esc(evt.title) + '</strong>' +
-                                '<div style="font-size:0.82rem;margin-top:4px;">Événement spécial programmé</div>';
-                        } else {
-                            var startObj = fromIso(state.startDate);
-                            var targetObj = fromIso(iso);
-                            var diffW = Math.max(1, Math.ceil((targetObj - startObj) / (7 * 86400000)) + 2);
-                            var sched = computeSchedule(diffW);
-                            var slot = null;
-                            for (var i = 0; i < sched.length; i++) {
-                                if (sched[i].date === iso) { slot = sched[i]; break; }
-                            }
-                            if (slot && slot.person) {
-                                var remp = (slot.type === "replacement" && slot.replaced)
-                                    ? ' <span class="status-tag replacement">↻ Remplace ' + esc(slot.replaced.name) + '</span>'
-                                    : '';
-                                infoEl.innerHTML =
-                                    '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-                                        '<span class="avatar-sm" style="background-color:' + esc(slot.person.color) + ';">' + esc(slot.person.name.charAt(0).toUpperCase()) + '</span>' +
-                                        '<span>Repas assuré par <strong>' + esc(slot.person.name) + '</strong></span>' + remp +
-                                    '</div>';
-                            } else {
-                                infoEl.innerHTML = '<span style="color:var(--text-muted);font-style:italic;">Aucun participant prévu à cette date.</span>';
-                            }
-                        }
-
                         document.getElementById("modal-friday").classList.add("open");
                         return;
                     }
@@ -2951,22 +3169,40 @@
                     );
                 },
 
+                copyAdminLink: function () {
+                    if (!checkAdmin()) return;
+                    if (!binId) {
+                        createCloudBin(true);
+                        return;
+                    }
+                    var url = getAdminShareUrl();
+                    copyText(
+                        url,
+                        "Lien Admin copié !",
+                        "Lien d'administration",
+                        "Lien complet vers votre espace partagé :"
+                    );
+                },
+
                 copyWhatsApp: function () {
                     var sched = computeSchedule(10);
                     var lines = ["🍽️ *REPAS DU VENDREDI SOIR*", ""];
                     for (var i = 0; i < sched.length; i++) {
                         var s = sched[i];
                         var dStr = formatFrenchDate(s.date, false);
+                        var countStr = (s.attendance && s.attendance.totalCount > 0)
+                            ? " [" + s.attendance.presentCount + "/" + s.attendance.totalCount + " présents]"
+                            : "";
                         if (s.type === "closed") {
                             var r = s.closure && s.closure.reason ? " (" + s.closure.reason + ")" : "";
                             lines.push("🏢 *" + dStr + "* : _Entreprise fermée" + r + "_");
                         } else if (s.type === "event" && s.event) {
-                            lines.push("✨ *" + dStr + "* : *" + s.event.title + "*");
+                            lines.push("✨ *" + dStr + "* : *" + s.event.title + "*" + countStr);
                         } else if (s.person) {
                             var remp = (s.type === "replacement" && s.replaced) ? " _(remplace " + s.replaced.name + ")_" : "";
-                            lines.push("📅 *" + dStr + "* : *" + s.person.name + "*" + remp);
+                            lines.push("📅 *" + dStr + "* : *" + s.person.name + "*" + countStr + remp);
                         } else {
-                            lines.push("📅 *" + dStr + "* : _Aucun participant disponible_");
+                            lines.push("📅 *" + dStr + "* : _Aucun participant disponible_" + countStr);
                         }
                     }
                     if (binId) {
