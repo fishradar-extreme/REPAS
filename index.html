@@ -73,7 +73,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 40px;
+      padding-bottom: 44px;
       transition: background-color 0.2s, color 0.2s;
     }
 
@@ -385,7 +385,7 @@
     }
 
     /* =========================================================
-       6. CALENDRIER MENSUEL (COLONNE VENDREDI ÉLARGIE)
+       6. CALENDRIER MENSUEL (COLONNE VENDREDI ÉLARGIE 1.9fr)
        ========================================================= */
     .cal-toolbar {
       display: flex;
@@ -441,7 +441,7 @@
 
     .cal-weekdays {
       display: grid;
-      grid-template-columns: repeat(4, 0.85fr) 1.95fr repeat(2, 0.85fr);
+      grid-template-columns: repeat(4, 0.85fr) 1.9fr repeat(2, 0.85fr);
       gap: 3px;
       text-align: center;
       font-size: 0.7rem;
@@ -456,7 +456,7 @@
 
     .cal-grid {
       display: grid;
-      grid-template-columns: repeat(4, 0.85fr) 1.95fr repeat(2, 0.85fr);
+      grid-template-columns: repeat(4, 0.85fr) 1.9fr repeat(2, 0.85fr);
       gap: 3px;
     }
 
@@ -794,7 +794,7 @@
     }
 
     /* =========================================================
-       9. MODALES (FERMÉES PAR DÉFAUT) & TOAST
+       9. MODALES (POINTER-EVENTS STRICTEMENT GÉRÉS) & TOAST
        ========================================================= */
     .modal-backdrop {
       position: fixed;
@@ -857,6 +857,7 @@
       z-index: 200;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
       display: none;
+      pointer-events: none;
     }
 
     .toast.show { display: block; }
@@ -876,23 +877,23 @@
             <span id="headerModeBadge" class="mode-pill">🔒 Collègue</span>
           </div>
           <div class="top-actions">
-            <button type="button" id="btnThemeTop" class="btn btn-sm" onclick="window.App.toggleTheme()" title="Changer de thème">🌙</button>
-            <button type="button" id="btnGearSettings" class="btn btn-sm gear-btn" onclick="window.App.openSettingsModal()" title="Réglages, Admin & Synchronisation Cloud">
+            <button type="button" id="btnThemeTop" class="btn btn-sm" title="Changer de thème">🌙</button>
+            <button type="button" id="btnGearSettings" class="btn btn-sm gear-btn" title="Réglages, Admin & Synchronisation Cloud">
               ⚙️ <span id="syncDot" class="sync-dot"></span>
             </button>
           </div>
         </div>
         <nav class="tabs-grid" id="mainTabsBar" aria-label="Navigation principale">
-          <button type="button" class="tab-btn active" data-tab="planning" onclick="window.App.switchTab('planning')">
+          <button type="button" class="tab-btn active" data-tab="planning">
             📅 Planning
           </button>
-          <button type="button" class="tab-btn" data-tab="participants" onclick="window.App.switchTab('participants')">
+          <button type="button" class="tab-btn" data-tab="participants">
             👥 Participants <span class="tab-badge" id="badgeParticipants">0</span>
           </button>
-          <button type="button" class="tab-btn" data-tab="absences" onclick="window.App.switchTab('absences')">
+          <button type="button" class="tab-btn" data-tab="absences">
             🏖️ Absences <span class="tab-badge" id="badgeAbsences">0</span>
           </button>
-          <button type="button" class="tab-btn" data-tab="closures" onclick="window.App.switchTab('closures')">
+          <button type="button" class="tab-btn" data-tab="closures">
             🏢 Fermetures &amp; Événements <span class="tab-badge" id="badgeClosures">0</span>
           </button>
         </nav>
@@ -910,8 +911,8 @@
       <div class="card">
         <div class="cal-toolbar">
           <div class="view-switch">
-            <button type="button" id="btnViewCal" class="active" onclick="window.App.setView('calendar')">🗓️ Calendrier</button>
-            <button type="button" id="btnViewList" onclick="window.App.setView('list')">☰ Liste</button>
+            <button type="button" id="btnViewCal" class="active">🗓️ Calendrier</button>
+            <button type="button" id="btnViewList">☰ Liste</button>
           </div>
           <span class="muted">Touchez un vendredi pour le détail</span>
         </div>
@@ -919,12 +920,12 @@
         <!-- VUE CALENDRIER -->
         <div id="calendarViewContainer">
           <div class="month-nav">
-            <button type="button" id="btnPrevMonth" class="btn btn-sm" onclick="window.App.changeMonth(-1)">◀</button>
+            <button type="button" id="btnPrevMonth" class="btn btn-sm">◀</button>
             <div style="display:flex;align-items:center;gap:8px;">
               <span id="calMonthLabel" class="month-title"></span>
-              <button type="button" id="btnGoToday" class="btn btn-sm" onclick="window.App.goToday()">Aujourd'hui</button>
+              <button type="button" id="btnGoToday" class="btn btn-sm">Aujourd'hui</button>
             </div>
-            <button type="button" id="btnNextMonth" class="btn btn-sm" onclick="window.App.changeMonth(1)">▶</button>
+            <button type="button" id="btnNextMonth" class="btn btn-sm">▶</button>
           </div>
           <div class="cal-weekdays">
             <div>LUN</div><div>MAR</div><div>MER</div><div>JEU</div><div>VENDREDI</div><div>SAM</div><div>DIM</div>
@@ -951,7 +952,7 @@
     <section id="tab-participants" class="tab-panel">
       <div id="participantsLockBanner" class="lock-banner" style="display:none;">
         <span>🔒 Seul l'administrateur peut modifier la liste ou l'ordre des participants.</span>
-        <button type="button" class="btn btn-sm btn-primary" onclick="window.App.openSettingsModal(true)">Connexion Admin (⚙️)</button>
+        <button type="button" class="btn btn-sm btn-primary" data-action="open-admin-login">Connexion Admin (⚙️)</button>
       </div>
 
       <div class="card admin-only">
@@ -959,14 +960,14 @@
         <div class="form-grid">
           <div class="field">
             <label for="newParticipantName">Prénom du participant</label>
-            <input type="text" id="newParticipantName" placeholder="Ex. : Cedric" onkeydown="if(event.key==='Enter') window.App.addParticipant()" />
+            <input type="text" id="newParticipantName" placeholder="Ex. : Cedric" />
           </div>
           <div class="field">
             <label for="startDateInput">1er vendredi de rotation</label>
-            <input type="date" id="startDateInput" onchange="window.App.updateStartDate(this.value)" />
+            <input type="date" id="startDateInput" />
           </div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="window.App.addParticipant()">+ Ajouter à la rotation</button>
+        <button type="button" id="btnAddParticipant" class="btn btn-primary">+ Ajouter à la rotation</button>
       </div>
 
       <div class="card">
@@ -1000,7 +1001,7 @@
             <input type="text" id="absenceReason" placeholder="Ex. : Congés, déplacement..." />
           </div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="window.App.addAbsence()">Enregistrer l'absence</button>
+        <button type="button" id="btnAddAbsence" class="btn btn-primary">Enregistrer l'absence</button>
       </div>
 
       <div class="card">
@@ -1018,7 +1019,7 @@
     <section id="tab-closures" class="tab-panel">
       <div id="closuresLockBanner" class="lock-banner" style="display:none;">
         <span>🔒 Consultation libre pour tous. Seul l'administrateur peut ajouter ou supprimer des fermetures et événements.</span>
-        <button type="button" class="btn btn-sm btn-primary" onclick="window.App.openSettingsModal(true)">Connexion Admin (⚙️)</button>
+        <button type="button" class="btn btn-sm btn-primary" data-action="open-admin-login">Connexion Admin (⚙️)</button>
       </div>
 
       <div class="card admin-only">
@@ -1040,7 +1041,7 @@
             </select>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="window.App.addEvent()">Ajouter l'événement</button>
+        <button type="button" id="btnAddEvent" class="btn btn-primary">Ajouter l'événement</button>
       </div>
 
       <div class="card admin-only">
@@ -1059,7 +1060,7 @@
             <input type="text" id="closureReason" placeholder="Ex. : Congés d'été, Pont..." />
           </div>
         </div>
-        <button type="button" class="btn btn-danger" onclick="window.App.addClosure()">Enregistrer la fermeture</button>
+        <button type="button" id="btnAddClosure" class="btn btn-danger">Enregistrer la fermeture</button>
       </div>
 
       <div class="card">
@@ -1083,11 +1084,11 @@
   <!-- =========================================================
        MODALE 1 : DÉTAIL LIBRE D'UN VENDREDI / ABSENCE / ÉVÉNEMENT / FERMETURE
        ========================================================= -->
-  <div id="dayModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closeModal('dayModal')">
+  <div id="dayModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="dayModalTitle" class="modal-title">Détail</h3>
-        <button type="button" class="btn btn-sm" onclick="window.App.closeModal('dayModal')">✕</button>
+        <button type="button" class="btn btn-sm" data-close-modal="dayModal">✕</button>
       </div>
       <div id="dayModalContent"></div>
     </div>
@@ -1095,16 +1096,16 @@
 
   <!-- =========================================================
        MODALE 2 : MENU RÉGLAGES & OPTIONS (OUVERT VIA LA MOLETTE ⚙️)
-       INCLUT LA CONNEXION / DÉCONNEXION ADMINISTRATEUR
+       INCLUT LA CONNEXION / DÉCONNEXION ADMINISTRATEUR & CLÉ JSONBIN
        ========================================================= -->
-  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closeModal('settingsModal')">
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-header">
         <h3 class="modal-title">
           <span>⚙️ Réglages &amp; Options</span>
           <span id="syncStatusPill" class="sync-status">☁️ Prêt</span>
         </h3>
-        <button type="button" class="btn btn-sm" onclick="window.App.closeModal('settingsModal')">✕</button>
+        <button type="button" class="btn btn-sm" data-close-modal="settingsModal">✕</button>
       </div>
 
       <!-- SECTION ACCÈS ADMINISTRATEUR DIRECTEMENT DANS LES OPTIONS -->
@@ -1118,8 +1119,8 @@
           <div class="field" style="margin-bottom:6px;">
             <label for="settingsAdminPinInput">Connexion Administrateur (code PIN)</label>
             <div style="display:flex;gap:6px;">
-              <input type="password" id="settingsAdminPinInput" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') window.App.verifyAdminPin()" />
-              <button type="button" class="btn btn-sm btn-primary" onclick="window.App.verifyAdminPin()">Se connecter</button>
+              <input type="password" id="settingsAdminPinInput" inputmode="numeric" placeholder="••••" />
+              <button type="button" id="btnVerifyAdminPin" class="btn btn-sm btn-primary">Se connecter</button>
             </div>
           </div>
           <span class="muted" style="font-size:0.73rem;">En mode Collègue, chacun peut consulter tous les détails et déclarer/supprimer des absences.</span>
@@ -1128,7 +1129,7 @@
         <div id="adminLogoutBlock" style="display:none;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <span class="muted" style="font-size:0.78rem;">Accès complet déverrouillé sur cet appareil.</span>
-            <button type="button" class="btn btn-sm btn-danger" onclick="window.App.logoutAdmin()">🔒 Se déconnecter</button>
+            <button type="button" id="btnLogoutAdmin" class="btn btn-sm btn-danger">🔒 Se déconnecter</button>
           </div>
         </div>
       </div>
@@ -1139,24 +1140,30 @@
         <div id="syncErrorBox" class="sync-error-box" style="display:none;"></div>
 
         <div class="field" style="margin-bottom:8px;">
-          <label for="quickBinInput">ID de l'espace JSONBin.io partagé</label>
+          <label for="quickBinInput">ID de l'espace JSONBin.io partagé (Bin ID)</label>
           <div style="display:flex;gap:6px;">
-            <input type="text" id="quickBinInput" placeholder="Collez votre ID JSONBin ici..." />
-            <button type="button" class="btn btn-sm btn-info" onclick="window.App.connectBinId()">Relier</button>
+            <input type="text" id="quickBinInput" placeholder="ID JSONBin partagé..." />
+            <button type="button" id="btnConnectBin" class="btn btn-sm btn-info">Relier</button>
           </div>
           <span class="muted" style="font-size:0.73rem;">Partagez le même ID entre le site web et l'APK Android.</span>
         </div>
+
+        <div class="field" style="margin-bottom:8px;">
+          <label for="jsonBinKeyInput">Clé API JSONBin (X-Master-Key)</label>
+          <input type="text" id="jsonBinKeyInput" placeholder="$2a$10$..." />
+        </div>
+
         <div class="options-grid">
-          <button type="button" class="btn btn-sm btn-primary" onclick="window.App.syncFromCloud(true)">🔄 Actualiser Cloud</button>
-          <button type="button" class="btn btn-sm" onclick="window.App.pushToCloud(true)">☁️ Sauvegarder Cloud</button>
+          <button type="button" id="btnSyncCloud" class="btn btn-sm btn-primary">🔄 Actualiser Cloud</button>
+          <button type="button" id="btnPushCloud" class="btn btn-sm">☁️ Sauvegarder Cloud</button>
         </div>
       </div>
 
       <!-- PARTAGE & APPARENCE (ACCESSIBLE À TOUS) -->
       <div class="options-grid" style="margin-bottom:6px;">
-        <button type="button" class="btn btn-sm btn-primary" onclick="window.App.copyShareLink(true)">🔗 Lien Collègues (Absences)</button>
-        <button type="button" class="btn btn-sm btn-success" onclick="window.App.copyWhatsApp()">💬 Résumé WhatsApp</button>
-        <button type="button" class="btn btn-sm" id="btnThemeModal" onclick="window.App.toggleTheme()">🌙 Thème sombre</button>
+        <button type="button" id="btnCopyGuestLink" class="btn btn-sm btn-primary">🔗 Lien Collègues (Absences)</button>
+        <button type="button" id="btnCopyWhatsApp" class="btn btn-sm btn-success">💬 Résumé WhatsApp</button>
+        <button type="button" id="btnThemeModal" class="btn btn-sm">🌙 Thème sombre</button>
       </div>
 
       <!-- RÉGLAGES AVANCÉS RÉSERVÉS ADMINISTRATEUR -->
@@ -1179,20 +1186,20 @@
         </div>
 
         <div class="options-grid" style="margin-bottom:14px;">
-          <button type="button" class="btn btn-sm" onclick="window.App.copyShareLink(false)">🔗 Copier lien Admin</button>
-          <button type="button" class="btn btn-sm" onclick="window.App.exportJSON()">⬇️ Exporter JSON</button>
-          <button type="button" class="btn btn-sm" onclick="document.getElementById('importFile').click()">⬆️ Importer JSON</button>
-          <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="window.App.importJSON(event)" />
+          <button type="button" id="btnCopyAdminLink" class="btn btn-sm">🔗 Copier lien Admin</button>
+          <button type="button" id="btnExportJSON" class="btn btn-sm">⬇️ Exporter JSON</button>
+          <button type="button" id="btnTriggerImport" class="btn btn-sm">⬆️ Importer JSON</button>
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
         </div>
 
         <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button type="button" class="btn" onclick="window.App.closeModal('settingsModal')">Fermer</button>
-          <button type="button" class="btn btn-primary" onclick="window.App.saveSettings()">Enregistrer les réglages</button>
+          <button type="button" class="btn" data-close-modal="settingsModal">Fermer</button>
+          <button type="button" id="btnSaveSettings" class="btn btn-primary">Enregistrer les réglages</button>
         </div>
       </div>
 
       <div id="guestSettingsFooter" style="display:flex;justify-content:flex-end;margin-top:12px;">
-        <button type="button" class="btn" onclick="window.App.closeModal('settingsModal')">Fermer</button>
+        <button type="button" class="btn" data-close-modal="settingsModal">Fermer</button>
       </div>
     </div>
   </div>
@@ -1204,13 +1211,14 @@
       "use strict";
 
       /* =========================================================
-         1. CONFIGURATION CLOUD JSONBIN.IO
+         1. CONFIGURATION CLOUD JSONBIN.IO & CONSTANTES
          ========================================================= */
-      const JSONBIN_MASTER_KEY = "$2a$10$r/qaOG.g1CdigpD8uHSy8.oaN0aE4aDZb8yQCIw2GaMvj5E6lLPfO";
+      const DEFAULT_JSONBIN_MASTER_KEY = "$2a$10$r/qaOG.g1CdigpD8uHSy8.oaN0aE4aDZb8yQCIw2GaMvj5E6lLPfO";
       const FIXED_BIN_ID = "";
 
-      const STORAGE_DATA_KEY = "repas_vendredi_data_v11";
+      const STORAGE_DATA_KEY = "repas_vendredi_data_v12";
       const STORAGE_BIN_KEY = "repas_vendredi_bin_id";
+      const STORAGE_MASTER_KEY = "repas_vendredi_master_key";
       const STORAGE_THEME_KEY = "repas_vendredi_theme";
       const STORAGE_ADMIN_KEY = "repas_vendredi_is_admin";
       const DEFAULT_ADMIN_PIN = "2007";
@@ -1274,6 +1282,7 @@
         calMonth: new Date().getMonth(),
         isAdmin: false,
         binId: "",
+        masterKey: DEFAULT_JSONBIN_MASTER_KEY,
         lastSyncTime: "",
         lastSyncError: ""
       };
@@ -1317,6 +1326,9 @@
           if (ui.binId) {
             localStorage.setItem(STORAGE_BIN_KEY, ui.binId);
           }
+          if (ui.masterKey) {
+            localStorage.setItem(STORAGE_MASTER_KEY, ui.masterKey);
+          }
         } catch (e) {}
       }
 
@@ -1327,6 +1339,7 @@
             mergeState(JSON.parse(raw));
           } else {
             const legacyKeys = [
+              "repas_vendredi_data_v11",
               "repas_vendredi_data_v10",
               "repas_vendredi_data_v9",
               "repas_vendredi_data_v5",
@@ -1342,6 +1355,13 @@
           }
           const savedBin = localStorage.getItem(STORAGE_BIN_KEY);
           if (savedBin && savedBin.trim()) ui.binId = savedBin.trim();
+
+          const savedKey = localStorage.getItem(STORAGE_MASTER_KEY);
+          if (savedKey && savedKey.trim()) {
+            ui.masterKey = savedKey.trim();
+          } else {
+            ui.masterKey = DEFAULT_JSONBIN_MASTER_KEY;
+          }
 
           const savedAdmin = sessionStorage.getItem(STORAGE_ADMIN_KEY);
           if (savedAdmin === "1") ui.isAdmin = true;
@@ -1393,6 +1413,17 @@
         return trimmed.replace(/[^a-zA-Z0-9_-]/g, "");
       }
 
+      function getActiveMasterKey() {
+        const inp = document.getElementById("jsonBinKeyInput");
+        if (inp && inp.value.trim()) {
+          ui.masterKey = inp.value.trim();
+        }
+        if (!ui.masterKey || !ui.masterKey.trim()) {
+          ui.masterKey = DEFAULT_JSONBIN_MASTER_KEY;
+        }
+        return ui.masterKey;
+      }
+
       async function initCloud() {
         let urlBin = "";
         let urlMode = "";
@@ -1433,7 +1464,7 @@
             cache: "no-store",
             headers: {
               "Content-Type": "application/json",
-              "X-Master-Key": JSONBIN_MASTER_KEY,
+              "X-Master-Key": getActiveMasterKey(),
               "X-Bin-Name": "repas-vendredi-soir",
               "X-Bin-Private": "false"
             },
@@ -1481,7 +1512,7 @@
             mode: "cors",
             cache: "no-store",
             headers: {
-              "X-Master-Key": JSONBIN_MASTER_KEY
+              "X-Master-Key": getActiveMasterKey()
             }
           });
 
@@ -1528,7 +1559,7 @@
             cache: "no-store",
             headers: {
               "Content-Type": "application/json",
-              "X-Master-Key": JSONBIN_MASTER_KEY
+              "X-Master-Key": getActiveMasterKey()
             },
             body: JSON.stringify(state)
           });
@@ -1565,8 +1596,12 @@
       function updateBinInfoDisplay() {
         const el = document.getElementById("binInfoText");
         const quickInput = document.getElementById("quickBinInput");
+        const keyInput = document.getElementById("jsonBinKeyInput");
         if (quickInput && document.activeElement !== quickInput) {
           quickInput.value = ui.binId || "";
+        }
+        if (keyInput && document.activeElement !== keyInput) {
+          keyInput.value = ui.masterKey || DEFAULT_JSONBIN_MASTER_KEY;
         }
         if (!el) return;
         const modeTxt = state.splitMeals ? "Plat + Dessert partagés" : "Repas complet (1 pers.)";
@@ -1932,7 +1967,7 @@
               '<span>' + escapeHTML(formatFrenchDate(targetISO)) + ' :</span>' +
               rightHTML +
             '</div>' +
-            '<button type="button" class="btn btn-sm" onclick="window.App.openDayModal(\'' + targetISO + '\')">' + (ui.isAdmin ? '✏️ Modifier' : '👁️ Détails') + '</button>' +
+            '<button type="button" class="btn btn-sm" data-open-day="' + targetISO + '">' + (ui.isAdmin ? '✏️ Modifier' : '👁️ Détails') + '</button>' +
           '</div>' + subHTML;
       }
 
@@ -2011,8 +2046,8 @@
             }
           }
 
-          const clickAttr = isFriday ? ' onclick="window.App.openDayModal(\'' + iso + '\')"' : '';
-          html += '<div class="' + classes + '"' + clickAttr + '>' + inner + '</div>';
+          const dataAttr = isFriday ? ' data-open-day="' + iso + '"' : '';
+          html += '<div class="' + classes + '"' + dataAttr + '>' + inner + '</div>';
         }
 
         document.getElementById("calGrid").innerHTML = html;
@@ -2124,7 +2159,7 @@
           }
 
           html +=
-            '<div class="list-item" onclick="window.App.openDayModal(\'' + iso + '\')">' +
+            '<div class="list-item" data-open-day="' + iso + '">' +
               '<div>' +
                 '<div class="list-date">' + escapeHTML(formatFrenchDate(iso)) + '</div>' +
                 subHTML +
@@ -2147,9 +2182,9 @@
           list.innerHTML = state.participants.map(function (p, idx) {
             const controls = ui.isAdmin ? (
               '<div style="display:flex;gap:4px;">' +
-                '<button type="button" class="btn btn-sm" ' + (idx === 0 ? 'disabled' : '') + ' onclick="window.App.moveParticipant(' + idx + ',-1)">↑</button>' +
-                '<button type="button" class="btn btn-sm" ' + (idx === state.participants.length - 1 ? 'disabled' : '') + ' onclick="window.App.moveParticipant(' + idx + ',1)">↓</button>' +
-                '<button type="button" class="btn btn-sm btn-danger" onclick="window.App.removeParticipant(\'' + escapeHTML(p.id) + '\')">✕</button>' +
+                '<button type="button" class="btn btn-sm" ' + (idx === 0 ? 'disabled' : '') + ' data-move-participant="' + idx + '" data-dir="-1">↑</button>' +
+                '<button type="button" class="btn btn-sm" ' + (idx === state.participants.length - 1 ? 'disabled' : '') + ' data-move-participant="' + idx + '" data-dir="1">↓</button>' +
+                '<button type="button" class="btn btn-sm btn-danger" data-remove-participant="' + escapeHTML(p.id) + '">✕</button>' +
               '</div>'
             ) : '';
 
@@ -2191,9 +2226,9 @@
             : "Le " + formatFrenchDate(a.start);
 
           return (
-            '<div class="item-row clickable-record" onclick="window.App.openRecordDetail(\'absence\', \'' + escapeHTML(a.id) + '\')">' +
+            '<div class="item-row clickable-record" data-record-kind="absence" data-record-id="' + escapeHTML(a.id) + '">' +
               '<div class="record-main">' +
-                '<div style="display:flex;align-items:center;gap:7px;font-weight:700;">' +
+                '<div style="display:flex;align-items:center;gap:7px;font-weight:700;flex-wrap:wrap;">' +
                   '<span class="avatar" style="background:' + color + '">' + escapeHTML(name.charAt(0).toUpperCase()) + '</span>' +
                   '<span>' + escapeHTML(name) + '</span>' +
                   (a.reason ? '<span class="badge badge-info">' + escapeHTML(a.reason) + '</span>' : '') +
@@ -2201,8 +2236,8 @@
                 '<div class="muted" style="margin-top:3px;">' + escapeHTML(period) + '</div>' +
               '</div>' +
               '<div style="display:flex;align-items:center;gap:6px;">' +
-                '<button type="button" class="btn btn-sm" onclick="event.stopPropagation(); window.App.openRecordDetail(\'absence\', \'' + escapeHTML(a.id) + '\')" title="Voir le détail">👁️</button>' +
-                '<button type="button" class="btn btn-sm btn-danger" onclick="event.stopPropagation(); window.App.removeAbsence(\'' + escapeHTML(a.id) + '\')" title="Supprimer">✕</button>' +
+                '<button type="button" class="btn btn-sm" data-record-kind="absence" data-record-id="' + escapeHTML(a.id) + '" title="Voir le détail">👁️</button>' +
+                '<button type="button" class="btn btn-sm btn-danger" data-remove-absence="' + escapeHTML(a.id) + '" title="Supprimer">✕</button>' +
               '</div>' +
             '</div>'
           );
@@ -2218,17 +2253,17 @@
             const sortedEv = state.events.slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
             evList.innerHTML = sortedEv.map(function (e) {
               const delBtn = ui.isAdmin
-                ? '<button type="button" class="btn btn-sm btn-danger" onclick="event.stopPropagation(); window.App.removeEvent(\'' + escapeHTML(e.id) + '\')" title="Supprimer">✕</button>'
+                ? '<button type="button" class="btn btn-sm btn-danger" data-remove-event="' + escapeHTML(e.id) + '" title="Supprimer">✕</button>'
                 : '';
 
               return (
-                '<div class="item-row clickable-record" onclick="window.App.openRecordDetail(\'event\', \'' + escapeHTML(e.id) + '\')">' +
+                '<div class="item-row clickable-record" data-record-kind="event" data-record-id="' + escapeHTML(e.id) + '">' +
                   '<div class="record-main">' +
                     '<div style="font-weight:700;">✨ ' + escapeHTML(e.title) + '</div>' +
                     '<div class="muted">' + escapeHTML(formatFrenchDate(e.date)) + (e.pauseRotation !== false ? " • Rotation décalée" : " • Tour compté") + '</div>' +
                   '</div>' +
                   '<div style="display:flex;align-items:center;gap:6px;">' +
-                    '<button type="button" class="btn btn-sm" onclick="event.stopPropagation(); window.App.openRecordDetail(\'event\', \'' + escapeHTML(e.id) + '\')" title="Voir le détail">👁️</button>' +
+                    '<button type="button" class="btn btn-sm" data-record-kind="event" data-record-id="' + escapeHTML(e.id) + '" title="Voir le détail">👁️</button>' +
                     delBtn +
                   '</div>' +
                 '</div>'
@@ -2248,17 +2283,17 @@
                 ? "Du " + formatFrenchDate(c.start) + " au " + formatFrenchDate(c.end)
                 : "Le " + formatFrenchDate(c.start);
               const delBtn = ui.isAdmin
-                ? '<button type="button" class="btn btn-sm btn-danger" onclick="event.stopPropagation(); window.App.removeClosure(\'' + escapeHTML(c.id) + '\')" title="Supprimer">✕</button>'
+                ? '<button type="button" class="btn btn-sm btn-danger" data-remove-closure="' + escapeHTML(c.id) + '" title="Supprimer">✕</button>'
                 : '';
 
               return (
-                '<div class="item-row clickable-record" onclick="window.App.openRecordDetail(\'closure\', \'' + escapeHTML(c.id) + '\')">' +
+                '<div class="item-row clickable-record" data-record-kind="closure" data-record-id="' + escapeHTML(c.id) + '">' +
                   '<div class="record-main">' +
                     '<div style="font-weight:700;">🏢 ' + escapeHTML(c.reason || "Fermeture entreprise") + '</div>' +
                     '<div class="muted">' + escapeHTML(period) + '</div>' +
                   '</div>' +
                   '<div style="display:flex;align-items:center;gap:6px;">' +
-                    '<button type="button" class="btn btn-sm" onclick="event.stopPropagation(); window.App.openRecordDetail(\'closure\', \'' + escapeHTML(c.id) + '\')" title="Voir le détail">👁️</button>' +
+                    '<button type="button" class="btn btn-sm" data-record-kind="closure" data-record-id="' + escapeHTML(c.id) + '" title="Voir le détail">👁️</button>' +
                     delBtn +
                   '</div>' +
                 '</div>'
@@ -2269,584 +2304,504 @@
       }
 
       /* =========================================================
-         5. API GLOBALE window.App
+         5. ACTIONS & LOGIQUE MÉTIER
          ========================================================= */
-      window.App = {
-        switchTab: function (tabName) {
-          if (!tabName) return;
-          ui.activeTab = tabName;
-          document.querySelectorAll(".tab-btn").forEach(function (b) {
-            b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
-          });
-          document.querySelectorAll(".tab-panel").forEach(function (p) {
-            p.classList.toggle("active", p.id === "tab-" + tabName);
-          });
-          try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
-        },
+      function switchTab(tabName) {
+        if (!tabName) return;
+        ui.activeTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+        });
+        document.querySelectorAll(".tab-panel").forEach(function (p) {
+          p.classList.toggle("active", p.id === "tab-" + tabName);
+        });
+        try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
+      }
 
-        setView: function (mode) {
-          ui.viewMode = mode;
-          document.getElementById("btnViewCal").classList.toggle("active", mode === "calendar");
-          document.getElementById("btnViewList").classList.toggle("active", mode === "list");
-          document.getElementById("calendarViewContainer").style.display = mode === "calendar" ? "block" : "none";
-          document.getElementById("listViewContainer").style.display = mode === "list" ? "block" : "none";
-        },
+      function setView(mode) {
+        ui.viewMode = mode;
+        document.getElementById("btnViewCal").classList.toggle("active", mode === "calendar");
+        document.getElementById("btnViewList").classList.toggle("active", mode === "list");
+        document.getElementById("calendarViewContainer").style.display = mode === "calendar" ? "block" : "none";
+        document.getElementById("listViewContainer").style.display = mode === "list" ? "block" : "none";
+      }
 
-        changeMonth: function (delta) {
-          const d = new Date(ui.calYear, ui.calMonth + delta, 1);
-          ui.calYear = d.getFullYear();
-          ui.calMonth = d.getMonth();
-          renderCalendar();
-        },
+      function changeMonth(delta) {
+        const d = new Date(ui.calYear, ui.calMonth + delta, 1);
+        ui.calYear = d.getFullYear();
+        ui.calMonth = d.getMonth();
+        renderCalendar();
+      }
 
-        goToday: function () {
-          const now = new Date();
-          ui.calYear = now.getFullYear();
-          ui.calMonth = now.getMonth();
-          renderCalendar();
-        },
+      function goToday() {
+        const now = new Date();
+        ui.calYear = now.getFullYear();
+        ui.calMonth = now.getMonth();
+        renderCalendar();
+      }
 
-        toggleTheme: function () {
-          const isDark = document.documentElement.classList.contains("dark");
-          applyTheme(isDark ? "light" : "dark");
-        },
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.contains("dark");
+        applyTheme(isDark ? "light" : "dark");
+      }
 
-        closeModal: function (id) {
-          const el = document.getElementById(id);
-          if (el) el.classList.remove("open");
-        },
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("open");
+      }
 
-        openSettingsModal: function (focusPin) {
-          updatePermissionsUI();
-          updateBinInfoDisplay();
-          document.getElementById("quickBinInput").value = ui.binId || "";
-          document.getElementById("settingsAdminPinInput").value = "";
-          if (ui.isAdmin) {
-            document.getElementById("splitMealsSelect").value = state.splitMeals ? "true" : "false";
-            document.getElementById("newPinInput").value = state.adminPin;
-          }
-          document.getElementById("settingsModal").classList.add("open");
-          if (focusPin && !ui.isAdmin) {
-            setTimeout(function () {
-              const inp = document.getElementById("settingsAdminPinInput");
-              if (inp) inp.focus();
-            }, 60);
-          }
-        },
+      function openSettingsModal(focusPin) {
+        updatePermissionsUI();
+        updateBinInfoDisplay();
+        document.getElementById("quickBinInput").value = ui.binId || "";
+        document.getElementById("jsonBinKeyInput").value = ui.masterKey || DEFAULT_JSONBIN_MASTER_KEY;
+        document.getElementById("settingsAdminPinInput").value = "";
+        if (ui.isAdmin) {
+          document.getElementById("splitMealsSelect").value = state.splitMeals ? "true" : "false";
+          document.getElementById("newPinInput").value = state.adminPin;
+        }
+        document.getElementById("settingsModal").classList.add("open");
+        if (focusPin && !ui.isAdmin) {
+          setTimeout(function () {
+            const inp = document.getElementById("settingsAdminPinInput");
+            if (inp) inp.focus();
+          }, 60);
+        }
+      }
 
-        verifyAdminPin: function () {
-          const input = document.getElementById("settingsAdminPinInput");
-          const val = input ? input.value.trim() : "";
-          if (val === state.adminPin) {
-            ui.isAdmin = true;
-            if (input) input.value = "";
-            try { sessionStorage.setItem(STORAGE_ADMIN_KEY, "1"); } catch (e) {}
-            renderAll();
-            document.getElementById("splitMealsSelect").value = state.splitMeals ? "true" : "false";
-            document.getElementById("newPinInput").value = state.adminPin;
-            showToast("Mode Administrateur activé");
-          } else {
-            showToast("Code PIN incorrect");
-          }
-        },
-
-        logoutAdmin: function () {
-          ui.isAdmin = false;
-          try { sessionStorage.removeItem(STORAGE_ADMIN_KEY); } catch (e) {}
+      function verifyAdminPin() {
+        const input = document.getElementById("settingsAdminPinInput");
+        const val = input ? input.value.trim() : "";
+        if (val === state.adminPin) {
+          ui.isAdmin = true;
+          if (input) input.value = "";
+          try { sessionStorage.setItem(STORAGE_ADMIN_KEY, "1"); } catch (e) {}
           renderAll();
-          showToast("Déconnecté du mode Administrateur");
-        },
+          document.getElementById("splitMealsSelect").value = state.splitMeals ? "true" : "false";
+          document.getElementById("newPinInput").value = state.adminPin;
+          showToast("Mode Administrateur activé");
+        } else {
+          showToast("Code PIN incorrect");
+        }
+      }
 
-        connectBinId: async function () {
-          const raw = document.getElementById("quickBinInput").value;
-          const cleaned = sanitizeBinId(raw);
-          if (!cleaned) {
-            showToast("Veuillez saisir un ID JSONBin valide");
-            return;
-          }
-          ui.binId = cleaned;
+      function logoutAdmin() {
+        ui.isAdmin = false;
+        try { sessionStorage.removeItem(STORAGE_ADMIN_KEY); } catch (e) {}
+        renderAll();
+        showToast("Déconnecté du mode Administrateur");
+      }
+
+      async function connectBinId() {
+        const raw = document.getElementById("quickBinInput").value;
+        const cleaned = sanitizeBinId(raw);
+        const keyRaw = document.getElementById("jsonBinKeyInput").value.trim();
+        if (keyRaw) {
+          ui.masterKey = keyRaw;
+        }
+        if (!cleaned) {
+          showToast("Veuillez saisir un ID JSONBin valide");
+          return;
+        }
+        ui.binId = cleaned;
+        saveLocal();
+        updateURLWithBin();
+        updateBinInfoDisplay();
+        await syncFromCloud(true);
+      }
+
+      async function saveSettings() {
+        if (!ui.isAdmin) return;
+        state.splitMeals = document.getElementById("splitMealsSelect").value === "true";
+        const newPin = document.getElementById("newPinInput").value.trim();
+        const newBin = sanitizeBinId(document.getElementById("quickBinInput").value);
+        const newKey = document.getElementById("jsonBinKeyInput").value.trim();
+        if (newPin) state.adminPin = newPin;
+        if (newKey) ui.masterKey = newKey;
+
+        if (newBin && newBin !== ui.binId) {
+          ui.binId = newBin;
           saveLocal();
           updateURLWithBin();
-          updateBinInfoDisplay();
+          renderAll();
           await syncFromCloud(true);
-        },
-
-        saveSettings: async function () {
-          if (!ui.isAdmin) return;
-          state.splitMeals = document.getElementById("splitMealsSelect").value === "true";
-          const newPin = document.getElementById("newPinInput").value.trim();
-          const newBin = sanitizeBinId(document.getElementById("quickBinInput").value);
-          if (newPin) state.adminPin = newPin;
-
-          if (newBin && newBin !== ui.binId) {
-            ui.binId = newBin;
-            saveLocal();
-            updateURLWithBin();
-            renderAll();
-            await syncFromCloud(true);
-          } else {
-            renderAll();
-            await pushToCloud(true);
-          }
-          this.closeModal("settingsModal");
-        },
-
-        syncFromCloud: function (notify) {
-          return syncFromCloud(notify);
-        },
-
-        pushToCloud: function (notify) {
-          return pushToCloud(notify);
-        },
-
-        addParticipant: async function () {
-          if (!ui.isAdmin) return;
-          const input = document.getElementById("newParticipantName");
-          const name = input.value.trim();
-          if (!name) return;
-          const color = PALETTE[state.participants.length % PALETTE.length];
-          state.participants.push({
-            id: "p_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-            name: name,
-            color: color
-          });
-          input.value = "";
+        } else {
           renderAll();
-          await pushToCloud(false);
-          showToast(name + " ajouté(e)");
-        },
+          await pushToCloud(true);
+        }
+        closeModal("settingsModal");
+      }
 
-        moveParticipant: async function (index, dir) {
-          if (!ui.isAdmin) return;
-          const target = index + dir;
-          if (target < 0 || target >= state.participants.length) return;
-          const tmp = state.participants[index];
-          state.participants[index] = state.participants[target];
-          state.participants[target] = tmp;
-          renderAll();
-          await pushToCloud(false);
-        },
+      async function addParticipant() {
+        if (!ui.isAdmin) return;
+        const input = document.getElementById("newParticipantName");
+        const name = input.value.trim();
+        if (!name) return;
+        const color = PALETTE[state.participants.length % PALETTE.length];
+        state.participants.push({
+          id: "p_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          name: name,
+          color: color
+        });
+        input.value = "";
+        renderAll();
+        await pushToCloud(false);
+        showToast(name + " ajouté(e)");
+      }
 
-        removeParticipant: async function (id) {
-          if (!ui.isAdmin) return;
-          state.participants = state.participants.filter(function (p) { return p.id !== id; });
-          renderAll();
-          await pushToCloud(false);
-          showToast("Participant retiré");
-        },
+      async function moveParticipant(index, dir) {
+        if (!ui.isAdmin) return;
+        const target = index + dir;
+        if (target < 0 || target >= state.participants.length) return;
+        const tmp = state.participants[index];
+        state.participants[index] = state.participants[target];
+        state.participants[target] = tmp;
+        renderAll();
+        await pushToCloud(false);
+      }
 
-        updateStartDate: async function (val) {
-          if (!ui.isAdmin || !val) return;
-          state.startDate = val;
-          renderAll();
-          await pushToCloud(false);
-        },
+      async function removeParticipant(id) {
+        if (!ui.isAdmin) return;
+        state.participants = state.participants.filter(function (p) { return p.id !== id; });
+        renderAll();
+        await pushToCloud(false);
+        showToast("Participant retiré");
+      }
 
-        addAbsence: async function () {
-          const personId = document.getElementById("absencePerson").value;
-          const start = document.getElementById("absenceStart").value;
-          const end = document.getElementById("absenceEnd").value || start;
-          const reason = document.getElementById("absenceReason").value.trim();
-          if (!personId || !start) {
-            showToast("Choisissez un participant et une date");
-            return;
-          }
-          state.absences.push({
-            id: "abs_" + Date.now(),
-            participantId: personId,
-            start: start,
-            end: end < start ? start : end,
-            reason: reason
-          });
-          document.getElementById("absenceReason").value = "";
-          document.getElementById("absenceEnd").value = "";
-          renderAll();
-          await pushToCloud(false);
-          showToast("Absence enregistrée — échange calculé");
-        },
+      async function updateStartDate(val) {
+        if (!ui.isAdmin || !val) return;
+        state.startDate = val;
+        renderAll();
+        await pushToCloud(false);
+      }
 
-        removeAbsence: async function (id) {
-          state.absences = state.absences.filter(function (a) { return a.id !== id; });
-          this.closeModal("dayModal");
-          renderAll();
-          await pushToCloud(false);
-          showToast("Absence supprimée");
-        },
+      async function addAbsence() {
+        const personId = document.getElementById("absencePerson").value;
+        const start = document.getElementById("absenceStart").value;
+        const end = document.getElementById("absenceEnd").value || start;
+        const reason = document.getElementById("absenceReason").value.trim();
+        if (!personId || !start) {
+          showToast("Choisissez un participant et une date");
+          return;
+        }
+        state.absences.push({
+          id: "abs_" + Date.now(),
+          participantId: personId,
+          start: start,
+          end: end < start ? start : end,
+          reason: reason
+        });
+        document.getElementById("absenceReason").value = "";
+        document.getElementById("absenceEnd").value = "";
+        renderAll();
+        await pushToCloud(false);
+        showToast("Absence enregistrée — échange calculé");
+      }
 
-        addEvent: async function () {
-          if (!ui.isAdmin) return;
-          const date = document.getElementById("eventDate").value;
-          const title = document.getElementById("eventTitle").value.trim();
-          const pause = document.getElementById("eventPauseRotation").value === "true";
-          if (!date || !title) {
-            showToast("Renseignez la date et le titre");
-            return;
-          }
-          state.events = state.events.filter(function (e) { return e.date !== date; });
-          state.events.push({
-            id: "ev_" + Date.now(),
-            date: date,
-            title: title,
-            pauseRotation: pause
-          });
-          document.getElementById("eventTitle").value = "";
-          renderAll();
-          await pushToCloud(false);
-          showToast("Événement ajouté");
-        },
+      async function removeAbsence(id) {
+        state.absences = state.absences.filter(function (a) { return a.id !== id; });
+        closeModal("dayModal");
+        renderAll();
+        await pushToCloud(false);
+        showToast("Absence supprimée");
+      }
 
-        removeEvent: async function (id) {
-          if (!ui.isAdmin) return;
-          state.events = state.events.filter(function (e) { return e.id !== id; });
-          this.closeModal("dayModal");
-          renderAll();
-          await pushToCloud(false);
-          showToast("Événement supprimé");
-        },
+      async function addEvent() {
+        if (!ui.isAdmin) return;
+        const date = document.getElementById("eventDate").value;
+        const title = document.getElementById("eventTitle").value.trim();
+        const pause = document.getElementById("eventPauseRotation").value === "true";
+        if (!date || !title) {
+          showToast("Renseignez la date et le titre");
+          return;
+        }
+        state.events = state.events.filter(function (e) { return e.date !== date; });
+        state.events.push({
+          id: "ev_" + Date.now(),
+          date: date,
+          title: title,
+          pauseRotation: pause
+        });
+        document.getElementById("eventTitle").value = "";
+        renderAll();
+        await pushToCloud(false);
+        showToast("Événement ajouté");
+      }
 
-        addClosure: async function () {
-          if (!ui.isAdmin) return;
-          const start = document.getElementById("closureStart").value;
-          const end = document.getElementById("closureEnd").value || start;
-          const reason = document.getElementById("closureReason").value.trim() || "Entreprise fermée";
-          if (!start) {
-            showToast("Choisissez une date de fermeture");
-            return;
-          }
-          state.closures.push({
-            id: "cl_" + Date.now(),
-            start: start,
-            end: end < start ? start : end,
-            reason: reason
-          });
-          document.getElementById("closureReason").value = "";
-          document.getElementById("closureEnd").value = "";
-          renderAll();
-          await pushToCloud(false);
-          showToast("Fermeture enregistrée");
-        },
+      async function removeEvent(id) {
+        if (!ui.isAdmin) return;
+        state.events = state.events.filter(function (e) { return e.id !== id; });
+        closeModal("dayModal");
+        renderAll();
+        await pushToCloud(false);
+        showToast("Événement supprimé");
+      }
 
-        removeClosure: async function (id) {
-          if (!ui.isAdmin) return;
-          state.closures = state.closures.filter(function (c) { return c.id !== id; });
-          this.closeModal("dayModal");
-          renderAll();
-          await pushToCloud(false);
-          showToast("Fermeture supprimée");
-        },
+      async function addClosure() {
+        if (!ui.isAdmin) return;
+        const start = document.getElementById("closureStart").value;
+        const end = document.getElementById("closureEnd").value || start;
+        const reason = document.getElementById("closureReason").value.trim() || "Entreprise fermée";
+        if (!start) {
+          showToast("Choisissez une date de fermeture");
+          return;
+        }
+        state.closures.push({
+          id: "cl_" + Date.now(),
+          start: start,
+          end: end < start ? start : end,
+          reason: reason
+        });
+        document.getElementById("closureReason").value = "";
+        document.getElementById("closureEnd").value = "";
+        renderAll();
+        await pushToCloud(false);
+        showToast("Fermeture enregistrée");
+      }
 
-        /* DÉTAIL LIBRE POUR TOUS : ABSENCE, ÉVÉNEMENT OU FERMETURE */
-        openRecordDetail: function (kind, id) {
-          const titleEl = document.getElementById("dayModalTitle");
-          const bodyEl = document.getElementById("dayModalContent");
+      async function removeClosure(id) {
+        if (!ui.isAdmin) return;
+        state.closures = state.closures.filter(function (c) { return c.id !== id; });
+        closeModal("dayModal");
+        renderAll();
+        await pushToCloud(false);
+        showToast("Fermeture supprimée");
+      }
 
-          if (kind === "absence") {
-            const abs = state.absences.find(function (a) { return a.id === id; });
-            if (!abs) return;
-            const person = state.participants.find(function (p) { return p.id === abs.participantId; });
-            const name = person ? person.name : "Participant inconnu";
-            const end = abs.end || abs.start;
+      /* DÉTAIL LIBRE POUR TOUS : ABSENCE, ÉVÉNEMENT OU FERMETURE */
+      function openRecordDetail(kind, id) {
+        const titleEl = document.getElementById("dayModalTitle");
+        const bodyEl = document.getElementById("dayModalContent");
 
-            titleEl.textContent = "🏖️ Détail de l'absence";
-            bodyEl.innerHTML =
-              '<div class="detail-box">' +
-                '<div class="detail-line"><strong>Participant :</strong> ' + escapeHTML(name) + '</div>' +
-                '<div class="detail-line"><strong>Début :</strong> ' + escapeHTML(formatFrenchDate(abs.start)) + '</div>' +
-                '<div class="detail-line"><strong>Fin :</strong> ' + escapeHTML(formatFrenchDate(end)) + '</div>' +
-                '<div class="detail-line"><strong>Motif :</strong> ' + escapeHTML(abs.reason || "Aucun motif précisé") + '</div>' +
-              '</div>' +
-              '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
-                '<button type="button" class="btn btn-danger" onclick="window.App.removeAbsence(\'' + escapeHTML(abs.id) + '\')">🗑️ Supprimer cette absence</button>' +
-                '<button type="button" class="btn" onclick="window.App.closeModal(\'dayModal\')">Fermer</button>' +
-              '</div>';
-            document.getElementById("dayModal").classList.add("open");
-            return;
-          }
+        if (kind === "absence") {
+          const abs = state.absences.find(function (a) { return a.id === id; });
+          if (!abs) return;
+          const person = state.participants.find(function (p) { return p.id === abs.participantId; });
+          const name = person ? person.name : "Participant inconnu";
+          const end = abs.end || abs.start;
 
-          if (kind === "event") {
-            const ev = state.events.find(function (e) { return e.id === id; });
-            if (!ev) return;
-            const dateAbs = getAbsencesOnDate(ev.date);
-            const present = Math.max(0, state.participants.length - dateAbs.length);
-            const absNames = dateAbs.map(function (a) {
-              const p = state.participants.find(function (x) { return x.id === a.participantId; });
-              return (p ? p.name : "Participant") + (a.reason ? " (" + a.reason + ")" : "");
-            });
+          titleEl.textContent = "🏖️ Détail de l'absence";
+          bodyEl.innerHTML =
+            '<div class="detail-box">' +
+              '<div class="detail-line"><strong>Participant :</strong> ' + escapeHTML(name) + '</div>' +
+              '<div class="detail-line"><strong>Début :</strong> ' + escapeHTML(formatFrenchDate(abs.start)) + '</div>' +
+              '<div class="detail-line"><strong>Fin :</strong> ' + escapeHTML(formatFrenchDate(end)) + '</div>' +
+              '<div class="detail-line"><strong>Motif :</strong> ' + escapeHTML(abs.reason || "Aucun motif précisé") + '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+              '<button type="button" class="btn btn-danger" data-remove-absence="' + escapeHTML(abs.id) + '">🗑️ Supprimer cette absence</button>' +
+              '<button type="button" class="btn" data-close-modal="dayModal">Fermer</button>' +
+            '</div>';
+          document.getElementById("dayModal").classList.add("open");
+          return;
+        }
 
-            titleEl.textContent = "✨ Détail de l'événement spécial";
-            bodyEl.innerHTML =
-              '<div class="detail-box">' +
-                '<div class="detail-line"><strong>Événement :</strong> ' + escapeHTML(ev.title) + '</div>' +
-                '<div class="detail-line"><strong>Date :</strong> ' + escapeHTML(formatFrenchDate(ev.date)) + '</div>' +
-                '<div class="detail-line"><strong>Impact rotation :</strong> ' + (ev.pauseRotation !== false ? "Rotation mise en pause (tour décalé)" : "Compte comme un tour passé") + '</div>' +
-                '<div class="detail-line"><strong>Effectif prévu :</strong> 👥 ' + present + ' / ' + state.participants.length + ' présents</div>' +
-                (absNames.length > 0 ? '<div class="detail-line muted"><strong>Absents ce jour :</strong> ' + escapeHTML(absNames.join(", ")) + '</div>' : '') +
-              '</div>' +
-              '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
-                (ui.isAdmin ? '<button type="button" class="btn btn-danger" onclick="window.App.removeEvent(\'' + escapeHTML(ev.id) + '\')">🗑️ Supprimer</button>' : '') +
-                '<button type="button" class="btn" onclick="window.App.closeModal(\'dayModal\')">Fermer</button>' +
-              '</div>';
-            document.getElementById("dayModal").classList.add("open");
-            return;
-          }
-
-          if (kind === "closure") {
-            const cl = state.closures.find(function (c) { return c.id === id; });
-            if (!cl) return;
-            const end = cl.end || cl.start;
-
-            titleEl.textContent = "🏢 Détail de la fermeture";
-            bodyEl.innerHTML =
-              '<div class="detail-box">' +
-                '<div class="detail-line"><strong>Motif :</strong> ' + escapeHTML(cl.reason || "Entreprise fermée") + '</div>' +
-                '<div class="detail-line"><strong>Début :</strong> ' + escapeHTML(formatFrenchDate(cl.start)) + '</div>' +
-                '<div class="detail-line"><strong>Fin :</strong> ' + escapeHTML(formatFrenchDate(end)) + '</div>' +
-                '<div class="detail-line"><strong>Impact rotation :</strong> Rotation automatiquement mise en pause</div>' +
-              '</div>' +
-              '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
-                (ui.isAdmin ? '<button type="button" class="btn btn-danger" onclick="window.App.removeClosure(\'' + escapeHTML(cl.id) + '\')">🗑️ Supprimer</button>' : '') +
-                '<button type="button" class="btn" onclick="window.App.closeModal(\'dayModal\')">Fermer</button>' +
-              '</div>';
-            document.getElementById("dayModal").classList.add("open");
-          }
-        },
-
-        /* DÉTAIL LIBRE D'UN VENDREDI (CALENDRIER / LISTE / PROCHAIN VENDREDI) */
-        openDayModal: function (iso) {
-          const map = computeScheduleMap(iso);
-          const info = map[iso];
-          const directClosure = getClosureOnDate(iso);
-          const directEvent = getEventOnDate(iso);
-          const directAbsences = getAbsencesOnDate(iso);
-
-          document.getElementById("dayModalTitle").textContent = formatFrenchDate(iso);
-
-          const absDetails = directAbsences.map(function (a) {
+        if (kind === "event") {
+          const ev = state.events.find(function (e) { return e.id === id; });
+          if (!ev) return;
+          const dateAbs = getAbsencesOnDate(ev.date);
+          const present = Math.max(0, state.participants.length - dateAbs.length);
+          const absNames = dateAbs.map(function (a) {
             const p = state.participants.find(function (x) { return x.id === a.participantId; });
-            return (p ? p.name : "Participant") + (a.reason ? " — " + a.reason : "");
+            return (p ? p.name : "Participant") + (a.reason ? " (" + a.reason + ")" : "");
           });
 
-          let statusBlock = '<div class="detail-box">';
-          if (directClosure || (info && info.type === "closed")) {
-            const reason = directClosure ? (directClosure.reason || "Entreprise fermée") : info.reason;
-            statusBlock += '<div class="detail-line"><span class="badge badge-closed">🏢 ' + escapeHTML(reason) + '</span></div>';
-            statusBlock += '<div class="detail-line muted">Aucun repas prévu : la rotation est mise en pause.</div>';
-          } else if (directEvent || (info && info.type === "event")) {
-            const title = directEvent ? directEvent.title : info.title;
-            const pauseTxt = (directEvent ? directEvent.pauseRotation !== false : info.pauseRotation)
-              ? "Rotation mise en pause"
-              : "Tour compté";
-            const pres = info ? info.presentCount : Math.max(0, state.participants.length - directAbsences.length);
-            statusBlock += '<div class="detail-line"><span class="badge badge-event">✨ ' + escapeHTML(title) + '</span></div>';
-            statusBlock += '<div class="detail-line"><strong>Rotation :</strong> ' + pauseTxt + '</div>';
-            statusBlock += '<div class="detail-line"><strong>Effectif prévu :</strong> 👥 ' + pres + ' / ' + state.participants.length + ' présents</div>';
-          } else if (!info || info.type === "empty") {
-            statusBlock += '<div class="detail-line muted">Aucun participant configuré ou date antérieure au début de rotation.</div>';
-          } else if (info.type === "meal") {
-            if (info.splitMeals) {
-              const mainName = info.main && info.main.person ? info.main.person.name : "Aucun disponible";
-              const dessertName = info.dessert && info.dessert.person ? info.dessert.person.name : "Aucun disponible";
-              statusBlock += '<div class="detail-line"><strong>🍝 Plat :</strong> ' + escapeHTML(mainName) +
-                (info.main.status === "auto" && info.main.replacedPerson
-                  ? ' <span class="muted">(↻ échange avec ' + escapeHTML(info.main.replacedPerson.name) + ')</span>'
-                  : '') + '</div>';
-              statusBlock += '<div class="detail-line"><strong>🍰 Dessert :</strong> ' + escapeHTML(dessertName) +
-                (info.dessert && info.dessert.status === "auto" && info.dessert.replacedPerson
-                  ? ' <span class="muted">(↻ échange avec ' + escapeHTML(info.dessert.replacedPerson.name) + ')</span>'
-                  : '') + '</div>';
-            } else {
-              const mainName = info.main && info.main.person ? info.main.person.name : "Tous absents";
-              statusBlock += '<div class="detail-line"><strong>Responsable du repas :</strong> ' + escapeHTML(mainName) + '</div>';
-              if (info.main && info.main.status === "auto" && info.main.replacedPerson) {
-                statusBlock += '<div class="detail-line muted">↻ Échange de tour avec ' + escapeHTML(info.main.replacedPerson.name) + ' (reprendra sa place dès son retour).</div>';
-              } else if (info.main && info.main.status === "manual") {
-                statusBlock += '<div class="detail-line muted">✋ Attribution manuelle</div>';
-              }
-            }
-            statusBlock += '<div class="detail-line"><strong>Effectif prévu :</strong> 👥 ' + info.presentCount + ' / ' + info.totalCount + ' présents</div>';
-          }
+          titleEl.textContent = "✨ Détail de l'événement spécial";
+          bodyEl.innerHTML =
+            '<div class="detail-box">' +
+              '<div class="detail-line"><strong>Événement :</strong> ' + escapeHTML(ev.title) + '</div>' +
+              '<div class="detail-line"><strong>Date :</strong> ' + escapeHTML(formatFrenchDate(ev.date)) + '</div>' +
+              '<div class="detail-line"><strong>Impact rotation :</strong> ' + (ev.pauseRotation !== false ? "Rotation mise en pause (tour décalé)" : "Compte comme un tour passé") + '</div>' +
+              '<div class="detail-line"><strong>Effectif prévu :</strong> 👥 ' + present + ' / ' + state.participants.length + ' présents</div>' +
+              (absNames.length > 0 ? '<div class="detail-line muted"><strong>Absents ce jour :</strong> ' + escapeHTML(absNames.join(", ")) + '</div>' : '') +
+            '</div>' +
+            '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+              (ui.isAdmin ? '<button type="button" class="btn btn-danger" data-remove-event="' + escapeHTML(ev.id) + '">🗑️ Supprimer</button>' : '') +
+              '<button type="button" class="btn" data-close-modal="dayModal">Fermer</button>' +
+            '</div>';
+          document.getElementById("dayModal").classList.add("open");
+          return;
+        }
 
-          if (absDetails.length > 0) {
-            statusBlock += '<div class="detail-line" style="margin-top:8px;"><strong>🏖️ Absents ce jour (' + absDetails.length + ') :</strong><br/>' +
-              absDetails.map(function (txt) { return "• " + escapeHTML(txt); }).join("<br/>") + '</div>';
+        if (kind === "closure") {
+          const cl = state.closures.find(function (c) { return c.id === id; });
+          if (!cl) return;
+          const end = cl.end || cl.start;
+
+          titleEl.textContent = "🏢 Détail de la fermeture";
+          bodyEl.innerHTML =
+            '<div class="detail-box">' +
+              '<div class="detail-line"><strong>Motif :</strong> ' + escapeHTML(cl.reason || "Entreprise fermée") + '</div>' +
+              '<div class="detail-line"><strong>Début :</strong> ' + escapeHTML(formatFrenchDate(cl.start)) + '</div>' +
+              '<div class="detail-line"><strong>Fin :</strong> ' + escapeHTML(formatFrenchDate(end)) + '</div>' +
+              '<div class="detail-line"><strong>Impact rotation :</strong> Rotation automatiquement mise en pause</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+              (ui.isAdmin ? '<button type="button" class="btn btn-danger" data-remove-closure="' + escapeHTML(cl.id) + '">🗑️ Supprimer</button>' : '') +
+              '<button type="button" class="btn" data-close-modal="dayModal">Fermer</button>' +
+            '</div>';
+          document.getElementById("dayModal").classList.add("open");
+        }
+      }
+
+      /* DÉTAIL LIBRE D'UN VENDREDI (CALENDRIER / LISTE / PROCHAIN VENDREDI) */
+      function openDayModal(iso) {
+        const map = computeScheduleMap(iso);
+        const info = map[iso];
+        const directClosure = getClosureOnDate(iso);
+        const directEvent = getEventOnDate(iso);
+        const directAbsences = getAbsencesOnDate(iso);
+
+        document.getElementById("dayModalTitle").textContent = formatFrenchDate(iso);
+
+        const absDetails = directAbsences.map(function (a) {
+          const p = state.participants.find(function (x) { return x.id === a.participantId; });
+          return (p ? p.name : "Participant") + (a.reason ? " — " + a.reason : "");
+        });
+
+        let statusBlock = '<div class="detail-box">';
+        if (directClosure || (info && info.type === "closed")) {
+          const reason = directClosure ? (directClosure.reason || "Entreprise fermée") : info.reason;
+          statusBlock += '<div class="detail-line"><span class="badge badge-closed">🏢 ' + escapeHTML(reason) + '</span></div>';
+          statusBlock += '<div class="detail-line muted">Aucun repas prévu : la rotation est mise en pause.</div>';
+        } else if (directEvent || (info && info.type === "event")) {
+          const title = directEvent ? directEvent.title : info.title;
+          const pauseTxt = (directEvent ? directEvent.pauseRotation !== false : info.pauseRotation)
+            ? "Rotation mise en pause"
+            : "Tour compté";
+          const pres = info ? info.presentCount : Math.max(0, state.participants.length - directAbsences.length);
+          statusBlock += '<div class="detail-line"><span class="badge badge-event">✨ ' + escapeHTML(title) + '</span></div>';
+          statusBlock += '<div class="detail-line"><strong>Rotation :</strong> ' + pauseTxt + '</div>';
+          statusBlock += '<div class="detail-line"><strong>Effectif prévu :</strong> 👥 ' + pres + ' / ' + state.participants.length + ' présents</div>';
+        } else if (!info || info.type === "empty") {
+          statusBlock += '<div class="detail-line muted">Aucun participant configuré ou date antérieure au début de rotation.</div>';
+        } else if (info.type === "meal") {
+          if (info.splitMeals) {
+            const mainName = info.main && info.main.person ? info.main.person.name : "Aucun disponible";
+            const dessertName = info.dessert && info.dessert.person ? info.dessert.person.name : "Aucun disponible";
+            statusBlock += '<div class="detail-line"><strong>🍝 Plat :</strong> ' + escapeHTML(mainName) +
+              (info.main.status === "auto" && info.main.replacedPerson
+                ? ' <span class="muted">(↻ échange avec ' + escapeHTML(info.main.replacedPerson.name) + ')</span>'
+                : '') + '</div>';
+            statusBlock += '<div class="detail-line"><strong>🍰 Dessert :</strong> ' + escapeHTML(dessertName) +
+              (info.dessert && info.dessert.status === "auto" && info.dessert.replacedPerson
+                ? ' <span class="muted">(↻ échange avec ' + escapeHTML(info.dessert.replacedPerson.name) + ')</span>'
+                : '') + '</div>';
           } else {
-            statusBlock += '<div class="detail-line muted">Aucune absence déclarée pour cette date.</div>';
+            const mainName = info.main && info.main.person ? info.main.person.name : "Tous absents";
+            statusBlock += '<div class="detail-line"><strong>Responsable du repas :</strong> ' + escapeHTML(mainName) + '</div>';
+            if (info.main && info.main.status === "auto" && info.main.replacedPerson) {
+              statusBlock += '<div class="detail-line muted">↻ Échange de tour avec ' + escapeHTML(info.main.replacedPerson.name) + ' (reprendra sa place dès son retour).</div>';
+            } else if (info.main && info.main.status === "manual") {
+              statusBlock += '<div class="detail-line muted">✋ Attribution manuelle</div>';
+            }
           }
-          statusBlock += '</div>';
+          statusBlock += '<div class="detail-line"><strong>Effectif prévu :</strong> 👥 ' + info.presentCount + ' / ' + info.totalCount + ' présents</div>';
+        }
 
-          let actionsHTML =
-            '<div style="display:flex;flex-direction:column;gap:8px;">' +
-              '<button type="button" class="btn btn-primary" onclick="window.App.quickDeclareAbsence(\'' + escapeHTML(iso) + '\')">🏖️ Déclarer une absence pour cette date</button>';
+        if (absDetails.length > 0) {
+          statusBlock += '<div class="detail-line" style="margin-top:8px;"><strong>🏖️ Absents ce jour (' + absDetails.length + ') :</strong><br/>' +
+            absDetails.map(function (txt) { return "• " + escapeHTML(txt); }).join("<br/>") + '</div>';
+        } else {
+          statusBlock += '<div class="detail-line muted">Aucune absence déclarée pour cette date.</div>';
+        }
+        statusBlock += '</div>';
 
-          if (ui.isAdmin && state.participants.length > 0) {
-            const optsMain = state.participants.map(function (p) {
-              const sel = state.overrides[iso] === p.id ? "selected" : "";
+        let actionsHTML =
+          '<div style="display:flex;flex-direction:column;gap:8px;">' +
+            '<button type="button" class="btn btn-primary" data-quick-absence="' + escapeHTML(iso) + '">🏖️ Déclarer une absence pour cette date</button>';
+
+        if (ui.isAdmin && state.participants.length > 0) {
+          const optsMain = state.participants.map(function (p) {
+            const sel = state.overrides[iso] === p.id ? "selected" : "";
+            return '<option value="' + escapeHTML(p.id) + '" ' + sel + '>' + escapeHTML(p.name) + '</option>';
+          }).join("");
+
+          actionsHTML +=
+            '<hr class="modal-section-divider" style="margin:6px 0;">' +
+            '<div class="field">' +
+              '<label>' + (state.splitMeals ? 'Admin : Forcer le responsable du Plat (🍝)' : 'Admin : Forcer un participant ce vendredi') + '</label>' +
+              '<select id="modalOverrideSelect">' +
+                '<option value="">-- Rotation automatique --</option>' +
+                optsMain +
+              '</select>' +
+            '</div>';
+
+          if (state.splitMeals && state.participants.length >= 2) {
+            const optsDessert = state.participants.map(function (p) {
+              const sel = state.dessertOverrides[iso] === p.id ? "selected" : "";
               return '<option value="' + escapeHTML(p.id) + '" ' + sel + '>' + escapeHTML(p.name) + '</option>';
             }).join("");
 
             actionsHTML +=
-              '<hr class="modal-section-divider" style="margin:6px 0;">' +
               '<div class="field">' +
-                '<label>' + (state.splitMeals ? 'Admin : Forcer le responsable du Plat (🍝)' : 'Admin : Forcer un participant ce vendredi') + '</label>' +
-                '<select id="modalOverrideSelect">' +
+                '<label>Admin : Forcer le responsable du Dessert (🍰)</label>' +
+                '<select id="modalDessertOverrideSelect">' +
                   '<option value="">-- Rotation automatique --</option>' +
-                  optsMain +
+                  optsDessert +
                 '</select>' +
               '</div>';
-
-            if (state.splitMeals && state.participants.length >= 2) {
-              const optsDessert = state.participants.map(function (p) {
-                const sel = state.dessertOverrides[iso] === p.id ? "selected" : "";
-                return '<option value="' + escapeHTML(p.id) + '" ' + sel + '>' + escapeHTML(p.name) + '</option>';
-              }).join("");
-
-              actionsHTML +=
-                '<div class="field">' +
-                  '<label>Admin : Forcer le responsable du Dessert (🍰)</label>' +
-                  '<select id="modalDessertOverrideSelect">' +
-                    '<option value="">-- Rotation automatique --</option>' +
-                    optsDessert +
-                  '</select>' +
-                '</div>';
-            }
-
-            actionsHTML += '<button type="button" class="btn btn-info" onclick="window.App.saveOverride(\'' + escapeHTML(iso) + '\')">Enregistrer l\'attribution</button>';
           }
-          actionsHTML += '</div>';
 
-          document.getElementById("dayModalContent").innerHTML = statusBlock + actionsHTML;
-          document.getElementById("dayModal").classList.add("open");
-        },
-
-        quickDeclareAbsence: function (iso) {
-          this.closeModal("dayModal");
-          this.switchTab("absences");
-          document.getElementById("absenceStart").value = iso;
-          document.getElementById("absenceEnd").value = "";
-        },
-
-        saveOverride: async function (iso) {
-          if (!ui.isAdmin) return;
-          const val = document.getElementById("modalOverrideSelect").value;
-          if (val) {
-            state.overrides[iso] = val;
-          } else {
-            delete state.overrides[iso];
-          }
-          const desEl = document.getElementById("modalDessertOverrideSelect");
-          if (desEl) {
-            if (desEl.value) {
-              state.dessertOverrides[iso] = desEl.value;
-            } else {
-              delete state.dessertOverrides[iso];
-            }
-          }
-          this.closeModal("dayModal");
-          renderAll();
-          await pushToCloud(false);
-          showToast("Attribution mise à jour");
-        },
-
-        getShareURL: function (guestOnly) {
-          let base = window.location.href.split("?")[0];
-          if (!base.startsWith("http")) {
-            base = "https://votre-pseudo.github.io/votre-depot/";
-          }
-          const url = new URL(base);
-          if (ui.binId) url.searchParams.set("bin", ui.binId);
-          if (guestOnly) url.searchParams.set("mode", "guest");
-          return url.toString();
-        },
-
-        copyText: function (text, successMsg) {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              showToast(successMsg);
-            }).catch(function () {
-              fallbackCopy(text, successMsg);
-            });
-          } else {
-            fallbackCopy(text, successMsg);
-          }
-        },
-
-        copyShareLink: function (guestOnly) {
-          const link = this.getShareURL(guestOnly);
-          this.copyText(link, guestOnly ? "Lien Collègues copié !" : "Lien Admin copié !");
-        },
-
-        copyWhatsApp: function () {
-          const start = getNextOrCurrentFriday(new Date());
-          const end = new Date(start);
-          end.setDate(end.getDate() + 5 * 7);
-          const map = computeScheduleMap(toISO(end));
-
-          const lines = ["🍽️ *Planning Repas du Vendredi Soir*", ""];
-          for (let i = 0; i < 6; i++) {
-            const d = new Date(start);
-            d.setDate(d.getDate() + i * 7);
-            const iso = toISO(d);
-            const info = map[iso];
-            const dateStr = d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
-
-            if (!info || info.type === "empty") {
-              lines.push("• " + dateStr + " : Non défini");
-            } else if (info.type === "closed") {
-              lines.push("• " + dateStr + " : 🏢 " + info.reason);
-            } else if (info.type === "event") {
-              lines.push("• " + dateStr + " : ✨ " + info.title + " [" + info.presentCount + "/" + info.totalCount + " présents]");
-            } else if (info.type === "meal") {
-              if (info.splitMeals) {
-                const mName = info.main && info.main.person ? info.main.person.name : "Absent";
-                const dName = info.dessert && info.dessert.person ? info.dessert.person.name : "Absent";
-                lines.push("• " + dateStr + " : 🍝 *" + mName + "* + 🍰 *" + dName + "* [" + info.presentCount + "/" + info.totalCount + " présents]");
-              } else {
-                const name = info.main && info.main.person ? info.main.person.name : "Tous absents";
-                lines.push("• " + dateStr + " : *" + name + "* [" + info.presentCount + "/" + info.totalCount + " présents]");
-              }
-            }
-          }
-          lines.push("", "👉 Déclarer une absence / voir le calendrier :", this.getShareURL(true));
-          this.copyText(lines.join("\n"), "Résumé WhatsApp copié !");
-        },
-
-        exportJSON: function () {
-          const jsonStr = JSON.stringify(state, null, 2);
-          try {
-            const blob = new Blob([jsonStr], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "repas-vendredi-sauvegarde.json";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast("Sauvegarde JSON téléchargée");
-          } catch (e) {
-            this.copyText(jsonStr, "JSON copié dans le presse-papiers");
-          }
-        },
-
-        importJSON: async function (event) {
-          if (!ui.isAdmin) return;
-          const file = event.target.files && event.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = async function (e) {
-            try {
-              const data = JSON.parse(e.target.result);
-              mergeState(data);
-              renderAll();
-              await pushToCloud(true);
-            } catch (err) {
-              showToast("Fichier JSON invalide");
-            }
-          };
-          reader.readAsText(file);
-          event.target.value = "";
+          actionsHTML += '<button type="button" class="btn btn-info" data-save-override="' + escapeHTML(iso) + '">Enregistrer l\'attribution</button>';
         }
-      };
+        actionsHTML += '</div>';
+
+        document.getElementById("dayModalContent").innerHTML = statusBlock + actionsHTML;
+        document.getElementById("dayModal").classList.add("open");
+      }
+
+      function quickDeclareAbsence(iso) {
+        closeModal("dayModal");
+        switchTab("absences");
+        document.getElementById("absenceStart").value = iso;
+        document.getElementById("absenceEnd").value = "";
+      }
+
+      async function saveOverride(iso) {
+        if (!ui.isAdmin) return;
+        const val = document.getElementById("modalOverrideSelect").value;
+        if (val) {
+          state.overrides[iso] = val;
+        } else {
+          delete state.overrides[iso];
+        }
+        const desEl = document.getElementById("modalDessertOverrideSelect");
+        if (desEl) {
+          if (desEl.value) {
+            state.dessertOverrides[iso] = desEl.value;
+          } else {
+            delete state.dessertOverrides[iso];
+          }
+        }
+        closeModal("dayModal");
+        renderAll();
+        await pushToCloud(false);
+        showToast("Attribution mise à jour");
+      }
+
+      function getShareURL(guestOnly) {
+        let base = window.location.href.split("?")[0];
+        if (!base.startsWith("http")) {
+          base = "https://votre-pseudo.github.io/votre-depot/";
+        }
+        const url = new URL(base);
+        if (ui.binId) url.searchParams.set("bin", ui.binId);
+        if (guestOnly) url.searchParams.set("mode", "guest");
+        return url.toString();
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
 
       function fallbackCopy(text, msg) {
         const ta = document.createElement("textarea");
@@ -2864,9 +2819,231 @@
         document.body.removeChild(ta);
       }
 
+      function copyShareLink(guestOnly) {
+        copyText(getShareURL(guestOnly), guestOnly ? "Lien Collègues copié !" : "Lien Admin copié !");
+      }
+
+      function copyWhatsApp() {
+        const start = getNextOrCurrentFriday(new Date());
+        const end = new Date(start);
+        end.setDate(end.getDate() + 5 * 7);
+        const map = computeScheduleMap(toISO(end));
+
+        const lines = ["🍽️ *Planning Repas du Vendredi Soir*", ""];
+        for (let i = 0; i < 6; i++) {
+          const d = new Date(start);
+          d.setDate(d.getDate() + i * 7);
+          const iso = toISO(d);
+          const info = map[iso];
+          const dateStr = d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
+
+          if (!info || info.type === "empty") {
+            lines.push("• " + dateStr + " : Non défini");
+          } else if (info.type === "closed") {
+            lines.push("• " + dateStr + " : 🏢 " + info.reason);
+          } else if (info.type === "event") {
+            lines.push("• " + dateStr + " : ✨ " + info.title + " [" + info.presentCount + "/" + info.totalCount + " présents]");
+          } else if (info.type === "meal") {
+            if (info.splitMeals) {
+              const mName = info.main && info.main.person ? info.main.person.name : "Absent";
+              const dName = info.dessert && info.dessert.person ? info.dessert.person.name : "Absent";
+              lines.push("• " + dateStr + " : 🍝 *" + mName + "* + 🍰 *" + dName + "* [" + info.presentCount + "/" + info.totalCount + " présents]");
+            } else {
+              const name = info.main && info.main.person ? info.main.person.name : "Tous absents";
+              lines.push("• " + dateStr + " : *" + name + "* [" + info.presentCount + "/" + info.totalCount + " présents]");
+            }
+          }
+        }
+        lines.push("", "👉 Déclarer une absence / voir le calendrier :", getShareURL(true));
+        copyText(lines.join("\n"), "Résumé WhatsApp copié !");
+      }
+
+      function exportJSON() {
+        const jsonStr = JSON.stringify(state, null, 2);
+        try {
+          const blob = new Blob([jsonStr], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "repas-vendredi-sauvegarde.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast("Sauvegarde JSON téléchargée");
+        } catch (e) {
+          copyText(jsonStr, "JSON copié dans le presse-papiers");
+        }
+      }
+
+      function importJSON(event) {
+        if (!ui.isAdmin) return;
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async function (e) {
+          try {
+            const data = JSON.parse(e.target.result);
+            mergeState(data);
+            renderAll();
+            await pushToCloud(true);
+          } catch (err) {
+            showToast("Fichier JSON invalide");
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = "";
+      }
+
+      /* =========================================================
+         6. DÉLÉGATION D'ÉVÉNEMENTS CENTRALISÉE (AUCUN CONFLIT)
+         ========================================================= */
+      function bindEvents() {
+        document.addEventListener("click", function (e) {
+          const target = e.target;
+
+          // Fermeture modale au clic sur le backdrop
+          if (target.classList.contains("modal-backdrop")) {
+            target.classList.remove("open");
+            return;
+          }
+
+          // Bouton fermeture modale
+          const closeModalBtn = target.closest("[data-close-modal]");
+          if (closeModalBtn) {
+            closeModal(closeModalBtn.getAttribute("data-close-modal"));
+            return;
+          }
+
+          // Navigation onglets
+          const tabBtn = target.closest(".tab-btn[data-tab]");
+          if (tabBtn) {
+            switchTab(tabBtn.getAttribute("data-tab"));
+            return;
+          }
+
+          // Boutons de suppression prioritaire avant clic sur carte
+          const remAbs = target.closest("[data-remove-absence]");
+          if (remAbs) {
+            e.stopPropagation();
+            removeAbsence(remAbs.getAttribute("data-remove-absence"));
+            return;
+          }
+
+          const remEv = target.closest("[data-remove-event]");
+          if (remEv) {
+            e.stopPropagation();
+            removeEvent(remEv.getAttribute("data-remove-event"));
+            return;
+          }
+
+          const remCl = target.closest("[data-remove-closure]");
+          if (remCl) {
+            e.stopPropagation();
+            removeClosure(remCl.getAttribute("data-remove-closure"));
+            return;
+          }
+
+          // Ouverture détail libre d'une absence, événement ou fermeture
+          const recordEl = target.closest("[data-record-kind][data-record-id]");
+          if (recordEl) {
+            openRecordDetail(
+              recordEl.getAttribute("data-record-kind"),
+              recordEl.getAttribute("data-record-id")
+            );
+            return;
+          }
+
+          // Ouverture détail d'un vendredi
+          const openDayEl = target.closest("[data-open-day]");
+          if (openDayEl) {
+            openDayModal(openDayEl.getAttribute("data-open-day"));
+            return;
+          }
+
+          // Déplacement / Suppression participant
+          const movePartEl = target.closest("[data-move-participant]");
+          if (movePartEl) {
+            moveParticipant(
+              parseInt(movePartEl.getAttribute("data-move-participant"), 10),
+              parseInt(movePartEl.getAttribute("data-dir"), 10)
+            );
+            return;
+          }
+
+          const remPartEl = target.closest("[data-remove-participant]");
+          if (remPartEl) {
+            removeParticipant(remPartEl.getAttribute("data-remove-participant"));
+            return;
+          }
+
+          // Actions dans la modale vendredi
+          const quickAbsEl = target.closest("[data-quick-absence]");
+          if (quickAbsEl) {
+            quickDeclareAbsence(quickAbsEl.getAttribute("data-quick-absence"));
+            return;
+          }
+
+          const saveOvrEl = target.closest("[data-save-override]");
+          if (saveOvrEl) {
+            saveOverride(saveOvrEl.getAttribute("data-save-override"));
+            return;
+          }
+
+          // Ouverture rapide connexion admin depuis bannière
+          const openAdminEl = target.closest("[data-action='open-admin-login']");
+          if (openAdminEl) {
+            openSettingsModal(true);
+            return;
+          }
+        });
+
+        document.getElementById("btnThemeTop").addEventListener("click", toggleTheme);
+        document.getElementById("btnThemeModal").addEventListener("click", toggleTheme);
+        document.getElementById("btnGearSettings").addEventListener("click", function () { openSettingsModal(false); });
+        document.getElementById("btnViewCal").addEventListener("click", function () { setView("calendar"); });
+        document.getElementById("btnViewList").addEventListener("click", function () { setView("list"); });
+        document.getElementById("btnPrevMonth").addEventListener("click", function () { changeMonth(-1); });
+        document.getElementById("btnNextMonth").addEventListener("click", function () { changeMonth(1); });
+        document.getElementById("btnGoToday").addEventListener("click", goToday);
+
+        document.getElementById("btnAddParticipant").addEventListener("click", addParticipant);
+        document.getElementById("newParticipantName").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") addParticipant();
+        });
+        document.getElementById("startDateInput").addEventListener("change", function (e) {
+          updateStartDate(e.target.value);
+        });
+
+        document.getElementById("btnAddAbsence").addEventListener("click", addAbsence);
+        document.getElementById("btnAddEvent").addEventListener("click", addEvent);
+        document.getElementById("btnAddClosure").addEventListener("click", addClosure);
+
+        document.getElementById("btnVerifyAdminPin").addEventListener("click", verifyAdminPin);
+        document.getElementById("settingsAdminPinInput").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") verifyAdminPin();
+        });
+        document.getElementById("btnLogoutAdmin").addEventListener("click", logoutAdmin);
+
+        document.getElementById("btnConnectBin").addEventListener("click", connectBinId);
+        document.getElementById("btnSyncCloud").addEventListener("click", function () { syncFromCloud(true); });
+        document.getElementById("btnPushCloud").addEventListener("click", function () { pushToCloud(true); });
+
+        document.getElementById("btnCopyGuestLink").addEventListener("click", function () { copyShareLink(true); });
+        document.getElementById("btnCopyAdminLink").addEventListener("click", function () { copyShareLink(false); });
+        document.getElementById("btnCopyWhatsApp").addEventListener("click", copyWhatsApp);
+        document.getElementById("btnExportJSON").addEventListener("click", exportJSON);
+        document.getElementById("btnTriggerImport").addEventListener("click", function () {
+          document.getElementById("importFile").click();
+        });
+        document.getElementById("importFile").addEventListener("change", importJSON);
+        document.getElementById("btnSaveSettings").addEventListener("click", saveSettings);
+      }
+
       /* INITIALISATION */
       initTheme();
       loadLocal();
+      bindEvents();
       renderAll();
       initCloud();
     })();
