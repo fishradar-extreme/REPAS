@@ -498,7 +498,7 @@
         }
 
         /* =========================================================
-           7. CALENDRIER MENSUEL & VUE LISTE
+           7. CALENDRIER MENSUEL (COLONNE VENDREDI ÉLARGIE 1.9fr) & VUE LISTE
            ========================================================= */
         .view-toggle-group {
             display: inline-flex;
@@ -544,14 +544,14 @@
 
         .calendar-weekdays {
             display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 5px;
+            grid-template-columns: repeat(4, 0.85fr) 1.9fr repeat(2, 0.85fr);
+            gap: 4px;
             margin-bottom: 6px;
             text-align: center;
         }
 
         .weekday-cell {
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-weight: 800;
             text-transform: uppercase;
             color: var(--text-muted);
@@ -564,8 +564,8 @@
 
         .calendar-grid {
             display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 5px;
+            grid-template-columns: repeat(4, 0.85fr) 1.9fr repeat(2, 0.85fr);
+            gap: 4px;
         }
 
         .cal-day {
@@ -573,16 +573,17 @@
             border-radius: var(--radius-sm);
             border: 1px solid var(--border-color);
             background-color: var(--bg-card);
-            padding: 5px;
+            padding: 5px 4px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            min-width: 0;
         }
 
         @media (min-width: 680px) {
             .cal-day {
                 min-height: 110px;
-                padding: 8px;
+                padding: 7px 6px;
             }
         }
 
@@ -601,6 +602,7 @@
             border-color: var(--cal-fri-border);
             cursor: pointer;
             transition: transform 0.1s ease, border-color 0.15s ease;
+            padding: 5px 6px;
         }
 
         .cal-day.is-friday:hover {
@@ -623,7 +625,7 @@
         }
 
         .cal-day.is-friday.is-past {
-            opacity: 0.66;
+            opacity: 0.68;
         }
 
         .cal-day-top {
@@ -658,23 +660,33 @@
             color: var(--accent-indigo);
         }
 
-        .cal-person-badge {
+        .cal-pills-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
             margin-top: 4px;
-            padding: 4px 6px;
+            width: 100%;
+        }
+
+        /* Prénoms 100 % lisibles sans troncature */
+        .cal-person-badge {
+            padding: 4px 5px;
             border-radius: 6px;
             color: #ffffff;
             font-size: 0.74rem;
             font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            line-height: 1.2;
+            text-align: center;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
             box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18);
         }
 
         @media (min-width: 680px) {
             .cal-person-badge {
                 font-size: 0.82rem;
-                padding: 5px 8px;
+                padding: 5px 7px;
             }
         }
 
@@ -684,12 +696,11 @@
             border-radius: 6px;
             background-color: var(--danger);
             color: #ffffff;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             font-weight: 800;
             text-align: center;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            white-space: normal;
+            word-break: break-word;
         }
 
         .cal-event-badge {
@@ -698,11 +709,11 @@
             border-radius: 6px;
             background-color: var(--accent-gold-solid);
             color: #17202e;
-            font-size: 0.72rem;
+            font-size: 0.73rem;
             font-weight: 800;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            text-align: center;
+            white-space: normal;
+            word-break: break-word;
         }
 
         .cal-count-chip {
@@ -719,8 +730,6 @@
             color: var(--accent-blue);
             border: 1px solid var(--accent-blue-border);
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
         .cal-count-chip.is-zero {
@@ -732,9 +741,9 @@
         .cal-note {
             font-size: 0.65rem;
             color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            text-align: center;
+            white-space: normal;
+            word-break: break-word;
             margin-top: 2px;
         }
 
@@ -747,6 +756,66 @@
             margin-top: 12px;
             font-size: 0.78rem;
             color: var(--text-secondary);
+        }
+
+        /* =========================================================
+           7B. COMPTEUR DISCRET "BILAN DES APPORTS" SOUS LE CALENDRIER
+           ========================================================= */
+        .counter-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin-top: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .counter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+            font-size: 0.77rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+        }
+
+        .counter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .counter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            padding: 3px 10px 3px 4px;
+            font-size: 0.77rem;
+        }
+
+        .counter-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .counter-val {
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 0.73rem;
         }
 
         /* Vue Liste */
@@ -816,6 +885,18 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+        }
+
+        .role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 9px 3px 4px;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            font-size: 0.84rem;
+            font-weight: 700;
         }
 
         .status-tag {
@@ -1015,6 +1096,16 @@
             background-color: var(--bg-card);
         }
 
+        .record-row.clickable {
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.15s ease;
+        }
+
+        .record-row.clickable:hover {
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-1px);
+        }
+
         .record-row.absence {
             background-color: var(--accent-amber-bg);
             border-color: var(--accent-amber-border);
@@ -1102,6 +1193,7 @@
             border: 1px solid var(--border-color);
             margin-bottom: 14px;
             font-size: 0.85rem;
+            line-height: 1.55;
         }
 
         .modal-tabs {
@@ -1242,7 +1334,7 @@
                         <div class="weekday-cell">Mar</div>
                         <div class="weekday-cell">Mer</div>
                         <div class="weekday-cell">Jeu</div>
-                        <div class="weekday-cell fri">Ven</div>
+                        <div class="weekday-cell fri">Vendredi</div>
                         <div class="weekday-cell">Sam</div>
                         <div class="weekday-cell">Dim</div>
                     </div>
@@ -1250,8 +1342,8 @@
                     <div id="cal-grid" class="calendar-grid"></div>
 
                     <div class="calendar-legend">
-                        <span>💡 <strong>👥 X/Y</strong> : participants présents / total. Touchez un vendredi pour voir les absents.</span>
-                        <span><strong>↻</strong> Remplacement • <strong>✋</strong> Manuel • <strong>✨</strong> Événement</span>
+                        <span id="cal-legend-left">💡 <strong>👥 X/Y</strong> : participants présents / total. Touchez un vendredi pour voir les absents.</span>
+                        <span><strong>↻</strong> Échange de tour • <strong>✋</strong> Manuel • <strong>✨</strong> Événement</span>
                     </div>
                 </div>
 
@@ -1266,7 +1358,10 @@
                 </div>
             </div>
 
-            <!-- 3. CARTE OPTIONS & PARTAGE SOUS LE CALENDRIER -->
+            <!-- 3. COMPTEUR DISCRET "BILAN DES APPORTS" JUSTE SOUS LE CALENDRIER -->
+            <div id="contribution-counter-container"></div>
+
+            <!-- 4. CARTE OPTIONS & PARTAGE SOUS LE CALENDRIER -->
             <div class="card">
                 <div class="card-header" style="margin-bottom: 10px;">
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -1296,7 +1391,7 @@
                             🔗 Lien Admin
                         </button>
                         <button type="button" class="btn btn-outline admin-only is-locked" style="padding: 6px 11px; font-size: 0.78rem;" onclick="window.App.toggleAdminDrawer()">
-                            ⚙️ PIN &amp; Espace
+                            ⚙️ Réglages Admin
                         </button>
                         <button type="button" class="btn btn-outline admin-only is-locked" style="padding: 6px 11px; font-size: 0.78rem;" onclick="window.App.exportJSON()">
                             💾 Exporter JSON
@@ -1308,8 +1403,21 @@
                     </div>
                 </div>
 
-                <!-- TIROIR PARAMÈTRES ADMIN (PIN & ID BIN) -->
+                <!-- TIROIR PARAMÈTRES ADMIN (MODE PLAT/DESSERT, PIN & ID BIN) -->
                 <div id="admin-cloud-drawer" class="admin-drawer admin-only is-locked">
+                    <div class="sub-box">
+                        <div class="form-field">
+                            <label for="select-split-meals">Mode de répartition des repas :</label>
+                            <select id="select-split-meals" onchange="window.App.updateSplitMeals(this.value)">
+                                <option value="false">1 personne — Repas complet (Plat + Dessert)</option>
+                                <option value="true">2 personnes — Partagé (🍝 Plat + 🍰 Dessert décalé d'un demi-groupe)</option>
+                            </select>
+                            <p style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 5px;">
+                                En mode partagé, une personne apporte le plat et une autre personne (décalée d'un demi-groupe) apporte le dessert.
+                            </p>
+                        </div>
+                    </div>
+
                     <div class="two-col-grid">
                         <div class="sub-box" style="margin-bottom: 0;">
                             <div class="form-field">
@@ -1376,8 +1484,8 @@
             <div class="card" style="max-width: 720px; margin: 0 auto;">
                 <div class="card-header">
                     <div>
-                        <h2 class="card-title">🏖️ Absences &amp; remplacements automatiques</h2>
-                        <p class="card-subtitle">Tout le monde peut déclarer une absence : le décompte des présents et le remplacement se mettent à jour automatiquement</p>
+                        <h2 class="card-title">🏖️ Absences &amp; échanges de tour</h2>
+                        <p class="card-subtitle">Si quelqu'un remplace un absent, la personne remplacée reprend sa place dès son retour sans jamais apporter deux vendredis consécutifs</p>
                     </div>
                 </div>
 
@@ -1408,19 +1516,22 @@
                     </button>
                 </form>
 
-                <h3 style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;">
-                    Absences enregistrées
-                </h3>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                    <h3 style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted);">
+                        Absences enregistrées
+                    </h3>
+                    <span style="font-size: 0.75rem; color: var(--text-secondary);">Touchez une absence pour le détail</span>
+                </div>
                 <div id="list-absences" class="list-stack"></div>
             </div>
         </section>
 
         <!-- =========================================================
-             ONGLET 4 : FERMETURES & ÉVÉNEMENTS SPÉCIAUX (ADMIN POUR MODIFIER)
+             ONGLET 4 : FERMETURES & ÉVÉNEMENTS SPÉCIAUX (CONSULTATION LIBRE POUR TOUS)
              ========================================================= -->
         <section id="panel-special" class="tab-panel">
             <div id="lock-notice-special" class="admin-lock-notice">
-                <span>🔒 Mode Collègue : consultation uniquement.</span>
+                <span>🔒 Mode Collègue : consultation libre pour tous. Ajout/suppression réservés à l'admin.</span>
                 <button type="button" class="btn btn-dark" style="padding: 5px 11px; font-size: 0.78rem;" onclick="window.App.openPinModal()">
                     🔓 Déverrouiller Admin
                 </button>
@@ -1432,7 +1543,7 @@
                     <div class="card-header">
                         <div>
                             <h2 class="card-title">🏢 Fermetures d'entreprise</h2>
-                            <p class="card-subtitle">Annule le repas et met automatiquement la rotation en pause</p>
+                            <p class="card-subtitle">Touchez une ligne pour consulter le détail complet</p>
                         </div>
                     </div>
 
@@ -1464,7 +1575,7 @@
                     <div class="card-header">
                         <div>
                             <h2 class="card-title">✨ Événements spéciaux</h2>
-                            <p class="card-subtitle">Noël, Restaurant, Galette... à la place d'un tour</p>
+                            <p class="card-subtitle">Touchez une ligne pour consulter le détail complet</p>
                         </div>
                     </div>
 
@@ -1511,7 +1622,7 @@
             <!-- ACTIONS COLLÈGUE -->
             <div id="modal-friday-guest">
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">
-                    En mode Collègue, vous pouvez déclarer votre absence pour cette date afin de mettre à jour le nombre de présents et déclencher un remplacement automatique.
+                    En mode Collègue, vous pouvez déclarer votre absence pour cette date afin de mettre à jour le nombre de présents et déclencher un échange de tour automatique.
                 </p>
                 <div class="modal-footer" style="justify-content: space-between;">
                     <button type="button" class="btn btn-sage" onclick="window.App.declareAbsenceFromModal()">
@@ -1524,15 +1635,19 @@
             <!-- ACTIONS ADMIN -->
             <div id="modal-friday-admin" style="display: none;">
                 <div class="modal-tabs">
-                    <button type="button" id="m-tab-person" class="modal-tab-btn active" onclick="window.App.switchModalTab('person')">👤 Participant</button>
+                    <button type="button" id="m-tab-person" class="modal-tab-btn active" onclick="window.App.switchModalTab('person')">👤 Attribution</button>
                     <button type="button" id="m-tab-event" class="modal-tab-btn" onclick="window.App.switchModalTab('event')">✨ Événement</button>
                     <button type="button" id="m-tab-closure" class="modal-tab-btn" onclick="window.App.switchModalTab('closure')">🏢 Fermeture</button>
                 </div>
 
                 <div id="m-pane-person">
                     <div class="form-field">
-                        <label for="modal-select-person">Attribution pour ce vendredi :</label>
+                        <label id="label-modal-select-person" for="modal-select-person">Attribution pour ce vendredi :</label>
                         <select id="modal-select-person"></select>
+                    </div>
+                    <div id="modal-dessert-field" class="form-field" style="display: none;">
+                        <label for="modal-select-dessert">Attribution du Dessert (🍰) :</label>
+                        <select id="modal-select-dessert"></select>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-outline" style="margin-right: auto;" onclick="window.App.resetFridayAuto()">🔄 Auto</button>
@@ -1573,7 +1688,21 @@
     </div>
 
     <!-- =========================================================
-         MODALE 2 : DÉVERROUILLAGE CODE PIN ADMIN
+         MODALE 2 : DÉTAIL LIBRE (ABSENCE / FERMETURE / ÉVÉNEMENT)
+         ========================================================= -->
+    <div id="modal-record-detail" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closeRecordModal()">
+        <div class="modal-box" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3 id="modal-record-title" class="modal-title">Détail</h3>
+                <button type="button" class="btn-icon" onclick="window.App.closeRecordModal()" aria-label="Fermer">✕</button>
+            </div>
+            <div id="modal-record-body" class="modal-summary-box"></div>
+            <div id="modal-record-footer" class="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODALE 3 : DÉVERROUILLAGE CODE PIN ADMIN
          ========================================================= -->
     <div id="modal-pin" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closePinModal()">
         <div class="modal-box" style="max-width: 380px;">
@@ -1598,7 +1727,7 @@
     </div>
 
     <!-- =========================================================
-         MODALE 3 : COPIE DE SECOURS (PRESSE-PAPIERS)
+         MODALE 4 : COPIE DE SECOURS (PRESSE-PAPIERS)
          ========================================================= -->
     <div id="modal-copy" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closeCopyModal()">
         <div class="modal-box">
@@ -1641,11 +1770,13 @@
             var state = {
                 startDate: "2026-12-04",
                 adminPin: "2007",
+                splitMeals: false,
                 participants: [],
                 absences: [],
                 closures: [],
                 specialEvents: [],
-                overrides: {}
+                overrides: {},
+                dessertOverrides: {}
             };
 
             var viewMode = "calendar";
@@ -1776,6 +1907,11 @@
                 var lockSpec = document.getElementById("lock-notice-special");
                 if (lockPart) lockPart.style.display = isAdmin ? "none" : "flex";
                 if (lockSpec) lockSpec.style.display = isAdmin ? "none" : "flex";
+
+                var splitSel = document.getElementById("select-split-meals");
+                if (splitSel) {
+                    splitSel.value = state.splitMeals ? "true" : "false";
+                }
             }
 
             function initAccess() {
@@ -1841,7 +1977,8 @@
                 if (!binId) return;
                 var info = document.getElementById("cloud-bin-info");
                 if (info) {
-                    info.innerHTML = "☁️ Espace partagé en ligne : <strong>" + esc(binId) + "</strong>";
+                    var modeTxt = state.splitMeals ? "Plat + Dessert partagés" : "Repas complet (1 pers.)";
+                    info.innerHTML = "☁️ Espace partagé en ligne : <strong>" + esc(binId) + "</strong> • Mode : <strong>" + esc(modeTxt) + "</strong>";
                 }
                 try {
                     var params = new URLSearchParams(window.location.search);
@@ -1863,6 +2000,7 @@
 
             function persistState() {
                 saveLocal();
+                updateBinUrl();
                 if (saveTimer) clearTimeout(saveTimer);
                 saveTimer = setTimeout(function () {
                     if (binId) {
@@ -1950,14 +2088,17 @@
                         state = {
                             startDate: rec.startDate || "2026-12-04",
                             adminPin: rec.adminPin || state.adminPin || "2007",
+                            splitMeals: Boolean(rec.splitMeals),
                             participants: rec.participants || [],
                             absences: rec.absences || [],
                             closures: rec.closures || [],
                             specialEvents: rec.specialEvents || [],
-                            overrides: rec.overrides || {}
+                            overrides: rec.overrides || {},
+                            dessertOverrides: rec.dessertOverrides || {}
                         };
                         saveLocal();
                         updateBinUrl();
+                        updateAccessUI();
                         var startInp = document.getElementById("input-rotation-start");
                         if (startInp) startInp.value = state.startDate;
                         setSyncBadge("synced", "☁️ Synchronisé");
@@ -1999,6 +2140,7 @@
                 state = {
                     startDate: defaultStart,
                     adminPin: "2007",
+                    splitMeals: false,
                     participants: [
                         { id: "p_1", name: "Camille", color: PALETTE[0] },
                         { id: "p_2", name: "Thomas", color: PALETTE[1] },
@@ -2014,13 +2156,14 @@
                     specialEvents: [
                         { id: "evt_1", date: fridays[3], title: "Repas de Noël", pauseRotation: true }
                     ],
-                    overrides: {}
+                    overrides: {},
+                    dessertOverrides: {}
                 };
                 saveLocal();
             }
 
             /* =========================================================
-               5. MOTEUR DE ROTATION & CALCUL DES PRÉSENTS / ABSENTS
+               5. MOTEUR DE ROTATION (ÉCHANGE DE TOUR + ANTI-CONSÉCUTIVITÉ)
                ========================================================= */
             function findClosure(iso) {
                 for (var i = 0; i < state.closures.length; i++) {
@@ -2071,15 +2214,119 @@
                 };
             }
 
+            /* Sélectionne le contributeur en tête de file :
+               - Si la tête de file est absente, le premier remplaçant disponible prend son tour à l'avance
+                 et passe en fin de file ; l'absent conserve sa place en tête de file pour reprendre son tour dès son retour.
+               - Aucun participant ne contribue deux vendredis consécutifs (sauf cas extrême où tout le monde est absent). */
+            function pickFromQueue(queue, participantMap, overrideId, absentMap, lastWeekMap, thisWeekMap) {
+                if (queue.length === 0) {
+                    return { status: "empty", person: null, replaced: null };
+                }
+
+                var headId = queue[0];
+                var headPerson = participantMap[headId] || null;
+
+                if (overrideId && participantMap[overrideId]) {
+                    var forcedPerson = participantMap[overrideId];
+                    var idxManual = queue.indexOf(overrideId);
+                    if (idxManual !== -1) {
+                        queue.splice(idxManual, 1);
+                        queue.push(overrideId);
+                    }
+                    return {
+                        status: "manual",
+                        person: forcedPerson,
+                        replaced: null
+                    };
+                }
+
+                if (!absentMap[headId] && !thisWeekMap[headId] && !lastWeekMap[headId]) {
+                    queue.shift();
+                    queue.push(headId);
+                    return {
+                        status: "normal",
+                        person: headPerson,
+                        replaced: null
+                    };
+                }
+
+                var chosenIdx = -1;
+                for (var i = 1; i < queue.length; i++) {
+                    var cid = queue[i];
+                    if (!absentMap[cid] && !thisWeekMap[cid] && !lastWeekMap[cid]) {
+                        chosenIdx = i;
+                        break;
+                    }
+                }
+
+                if (chosenIdx === -1) {
+                    for (var j = 0; j < queue.length; j++) {
+                        var cidFallback = queue[j];
+                        if (!absentMap[cidFallback] && !thisWeekMap[cidFallback]) {
+                            chosenIdx = j;
+                            break;
+                        }
+                    }
+                }
+
+                if (chosenIdx !== -1) {
+                    var chosenId = queue[chosenIdx];
+                    var chosenPerson = participantMap[chosenId] || null;
+                    queue.splice(chosenIdx, 1);
+                    queue.push(chosenId);
+
+                    if (chosenId === headId) {
+                        return {
+                            status: "normal",
+                            person: chosenPerson,
+                            replaced: null
+                        };
+                    }
+
+                    return {
+                        status: "replacement",
+                        person: chosenPerson,
+                        replaced: headPerson
+                    };
+                }
+
+                return {
+                    status: "all-absent",
+                    person: null,
+                    replaced: headPerson
+                };
+            }
+
             function computeSchedule(count) {
                 var fridays = listFridays(state.startDate, count);
                 var people = state.participants;
+                var total = people.length;
                 var result = [];
-                var idx = 0;
+
+                var participantMap = {};
+                var mainQueue = [];
+                for (var pIdx = 0; pIdx < total; pIdx++) {
+                    participantMap[people[pIdx].id] = people[pIdx];
+                    mainQueue.push(people[pIdx].id);
+                }
+
+                var dessertQueue = [];
+                if (total > 0) {
+                    var offset = Math.max(1, Math.floor(total / 2));
+                    for (var dIdx = 0; dIdx < total; dIdx++) {
+                        dessertQueue.push(people[(dIdx + offset) % total].id);
+                    }
+                }
+
+                var lastWeekContributors = {};
 
                 for (var i = 0; i < fridays.length; i++) {
                     var iso = fridays[i];
                     var attendance = getAttendanceForDate(iso);
+                    var absentMap = {};
+                    for (var aIdx = 0; aIdx < attendance.absentPeople.length; aIdx++) {
+                        absentMap[attendance.absentPeople[aIdx].person.id] = true;
+                    }
 
                     var closure = findClosure(iso);
                     if (closure) {
@@ -2088,8 +2335,12 @@
                             type: "closed",
                             closure: closure,
                             event: null,
+                            splitMeals: false,
                             person: null,
                             replaced: null,
+                            dessertPerson: null,
+                            dessertReplaced: null,
+                            dessertStatus: null,
                             attendance: attendance
                         });
                         continue;
@@ -2097,95 +2348,88 @@
 
                     var evt = findEvent(iso);
                     if (evt) {
-                        if (evt.pauseRotation === false && people.length > 0) {
-                            idx = (idx + 1) % people.length;
+                        if (evt.pauseRotation === false && mainQueue.length > 0) {
+                            mainQueue.push(mainQueue.shift());
+                            if (dessertQueue.length > 0) dessertQueue.push(dessertQueue.shift());
                         }
                         result.push({
                             date: iso,
                             type: "event",
                             closure: null,
                             event: evt,
+                            splitMeals: false,
                             person: null,
                             replaced: null,
+                            dessertPerson: null,
+                            dessertReplaced: null,
+                            dessertStatus: null,
                             attendance: attendance
                         });
                         continue;
                     }
 
-                    var overrideId = state.overrides[iso];
-                    if (overrideId) {
-                        var forced = null;
-                        for (var m = 0; m < people.length; m++) {
-                            if (people[m].id === overrideId) {
-                                forced = people[m];
-                                break;
-                            }
-                        }
-                        if (forced) {
-                            result.push({
-                                date: iso,
-                                type: "manual",
-                                closure: null,
-                                event: null,
-                                person: forced,
-                                replaced: null,
-                                attendance: attendance
-                            });
-                            continue;
-                        }
-                    }
-
-                    if (people.length === 0) {
+                    if (total === 0) {
                         result.push({
                             date: iso,
                             type: "empty",
                             closure: null,
                             event: null,
+                            splitMeals: false,
                             person: null,
                             replaced: null,
+                            dessertPerson: null,
+                            dessertReplaced: null,
+                            dessertStatus: null,
                             attendance: attendance
                         });
                         continue;
                     }
 
-                    var total = people.length;
-                    var planned = people[idx % total];
-                    var assigned = null;
-                    var replaced = null;
+                    var thisWeekContributors = {};
+                    var mainPick = pickFromQueue(
+                        mainQueue,
+                        participantMap,
+                        state.overrides[iso],
+                        absentMap,
+                        lastWeekContributors,
+                        thisWeekContributors
+                    );
 
-                    for (var step = 0; step < total; step++) {
-                        var candIdx = (idx + step) % total;
-                        var cand = people[candIdx];
-                        if (!findAbsence(cand.id, iso)) {
-                            assigned = cand;
-                            if (step > 0) replaced = planned;
-                            idx = (candIdx + 1) % total;
-                            break;
+                    if (mainPick.person) {
+                        thisWeekContributors[mainPick.person.id] = true;
+                    }
+
+                    var isSplit = Boolean(state.splitMeals && total >= 2);
+                    var dessertPick = null;
+                    if (isSplit) {
+                        dessertPick = pickFromQueue(
+                            dessertQueue,
+                            participantMap,
+                            (state.dessertOverrides || {})[iso],
+                            absentMap,
+                            lastWeekContributors,
+                            thisWeekContributors
+                        );
+                        if (dessertPick.person) {
+                            thisWeekContributors[dessertPick.person.id] = true;
                         }
                     }
 
-                    if (assigned) {
-                        result.push({
-                            date: iso,
-                            type: replaced ? "replacement" : "normal",
-                            closure: null,
-                            event: null,
-                            person: assigned,
-                            replaced: replaced,
-                            attendance: attendance
-                        });
-                    } else {
-                        idx = (idx + 1) % total;
-                        result.push({
-                            date: iso,
-                            type: "all-absent",
-                            closure: null,
-                            event: null,
-                            person: null,
-                            replaced: null,
-                            attendance: attendance
-                        });
-                    }
+                    lastWeekContributors = thisWeekContributors;
+
+                    result.push({
+                        date: iso,
+                        type: mainPick.status,
+                        closure: null,
+                        event: null,
+                        splitMeals: isSplit,
+                        person: mainPick.person,
+                        replaced: mainPick.replaced,
+                        dessertPerson: dessertPick ? dessertPick.person : null,
+                        dessertReplaced: dessertPick ? dessertPick.replaced : null,
+                        dessertStatus: dessertPick ? dessertPick.status : null,
+                        attendance: attendance
+                    });
                 }
 
                 return result;
@@ -2196,8 +2440,11 @@
                ========================================================= */
             function renderAll() {
                 var startObj = fromIso(state.startDate);
-                var calEnd = new Date(calMonthDate.getFullYear(), calMonthDate.getMonth() + 1, 7);
-                var weeksNeeded = Math.max(weeksToDisplay, Math.ceil((calEnd - startObj) / (7 * 86400000)) + 2);
+                var todayObj = new Date();
+                var maxTarget = new Date(
+                    Math.max(calMonthDate.getTime(), todayObj.getTime()) + 14 * 86400000
+                );
+                var weeksNeeded = Math.max(weeksToDisplay, Math.ceil((maxTarget - startObj) / (7 * 86400000)) + 2);
                 var schedule = computeSchedule(weeksNeeded);
 
                 document.getElementById("badge-participants").textContent = String(state.participants.length);
@@ -2209,8 +2456,16 @@
                 document.getElementById("btn-view-cal").classList.toggle("active", viewMode === "calendar");
                 document.getElementById("btn-view-list").classList.toggle("active", viewMode === "list");
 
+                var legendLeft = document.getElementById("cal-legend-left");
+                if (legendLeft) {
+                    legendLeft.innerHTML = state.splitMeals
+                        ? '💡 <strong>🍝 Plat</strong> • <strong>🍰 Dessert</strong> • <strong>👥 X/Y</strong> : présents / total.'
+                        : '💡 <strong>👥 X/Y</strong> : participants présents / total. Touchez un vendredi pour voir les absents.';
+                }
+
                 renderNextFriday(schedule);
                 renderCalendar(schedule);
+                renderContributionCounter(schedule);
                 renderList(schedule.slice(0, weeksToDisplay));
                 renderParticipants();
                 renderAbsences();
@@ -2254,10 +2509,23 @@
                             '<strong style="color: var(--accent-gold);">✨ ' + esc(upcoming.event.title) + '</strong>' +
                             presentPill +
                         '</span>';
+                } else if (upcoming.splitMeals) {
+                    var platPart = upcoming.person
+                        ? '<span class="role-pill"><span>🍝</span><span class="avatar-sm" style="background-color:' + esc(upcoming.person.color) + ';width:22px;height:22px;font-size:0.74rem;">' + esc(upcoming.person.name.charAt(0).toUpperCase()) + '</span><strong>' + esc(upcoming.person.name) + '</strong>' + (upcoming.type === "replacement" ? ' <span title="Échange de tour">↻</span>' : '') + '</span>'
+                        : '<span class="status-tag closed">🍝 Aucun dispo</span>';
+
+                    var dessertPart = upcoming.dessertPerson
+                        ? '<span class="role-pill"><span>🍰</span><span class="avatar-sm" style="background-color:' + esc(upcoming.dessertPerson.color) + ';width:22px;height:22px;font-size:0.74rem;">' + esc(upcoming.dessertPerson.name.charAt(0).toUpperCase()) + '</span><strong>' + esc(upcoming.dessertPerson.name) + '</strong>' + (upcoming.dessertStatus === "replacement" ? ' <span title="Échange de tour">↻</span>' : '') + '</span>'
+                        : '<span class="status-tag closed">🍰 Aucun dispo</span>';
+
+                    contentHtml =
+                        '<span style="display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap;">' +
+                            platPart + dessertPart + presentPill +
+                        '</span>';
                 } else if (upcoming.person) {
                     var p = upcoming.person;
                     var remp = (upcoming.type === "replacement" && upcoming.replaced)
-                        ? ' <span class="status-tag replacement">↻ Remplace ' + esc(upcoming.replaced.name) + '</span>'
+                        ? ' <span class="status-tag replacement">↻ Échange avec ' + esc(upcoming.replaced.name) + '</span>'
                         : '';
                     contentHtml =
                         '<span style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">' +
@@ -2360,15 +2628,33 @@
                         var activeEvt = evt || slot.event;
                         body = '<div class="cal-event-badge">✨ ' + esc(activeEvt.title) + '</div>' + countChip;
                     } else if (slot) {
-                        if (slot.type === "replacement") tag = '<span class="cal-mini-tag" title="Remplacement auto">↻</span>';
-                        else if (slot.type === "manual") tag = '<span class="cal-mini-tag manual" title="Choix manuel">✋</span>';
-
-                        if (slot.person) {
-                            body = '<div class="cal-person-badge" style="background-color:' + esc(slot.person.color) + ';">' + esc(slot.person.name) + '</div>' + countChip;
-                        } else if (slot.type === "all-absent") {
-                            body = '<div class="cal-person-badge" style="background-color:var(--danger);">Aucun dispo</div>' + countChip;
+                        if (slot.splitMeals) {
+                            var stackHtml = '<div class="cal-pills-stack">';
+                            if (slot.person) {
+                                var mTag = slot.type === "replacement" ? " ↻" : (slot.type === "manual" ? " ✋" : "");
+                                stackHtml += '<div class="cal-person-badge" style="background-color:' + esc(slot.person.color) + ';">🍝 ' + esc(slot.person.name) + mTag + '</div>';
+                            } else {
+                                stackHtml += '<div class="cal-person-badge" style="background-color:var(--danger);">🍝 Absent</div>';
+                            }
+                            if (slot.dessertPerson) {
+                                var dTag = slot.dessertStatus === "replacement" ? " ↻" : (slot.dessertStatus === "manual" ? " ✋" : "");
+                                stackHtml += '<div class="cal-person-badge" style="background-color:' + esc(slot.dessertPerson.color) + ';">🍰 ' + esc(slot.dessertPerson.name) + dTag + '</div>';
+                            } else {
+                                stackHtml += '<div class="cal-person-badge" style="background-color:var(--danger);">🍰 Absent</div>';
+                            }
+                            stackHtml += '</div>';
+                            body = stackHtml + countChip;
                         } else {
-                            body = countChip;
+                            if (slot.type === "replacement") tag = '<span class="cal-mini-tag" title="Échange de tour">↻</span>';
+                            else if (slot.type === "manual") tag = '<span class="cal-mini-tag manual" title="Choix manuel">✋</span>';
+
+                            if (slot.person) {
+                                body = '<div class="cal-pills-stack"><div class="cal-person-badge" style="background-color:' + esc(slot.person.color) + ';">' + esc(slot.person.name) + '</div></div>' + countChip;
+                            } else if (slot.type === "all-absent") {
+                                body = '<div class="cal-pills-stack"><div class="cal-person-badge" style="background-color:var(--danger);">Aucun dispo</div></div>' + countChip;
+                            } else {
+                                body = countChip;
+                            }
                         }
                     } else if (isFri) {
                         body = '<div class="cal-note">Avant début</div>';
@@ -2386,6 +2672,68 @@
                 }
 
                 grid.innerHTML = html.join("");
+            }
+
+            /* =========================================================
+               COMPTEUR DISCRET "BILAN DES APPORTS" SOUS LE CALENDRIER
+               ========================================================= */
+            function renderContributionCounter(schedule) {
+                var box = document.getElementById("contribution-counter-container");
+                if (!box) return;
+
+                if (state.participants.length === 0) {
+                    box.innerHTML = "";
+                    return;
+                }
+
+                var todayIso = toIso(new Date());
+                var stats = {};
+                for (var pIdx = 0; pIdx < state.participants.length; pIdx++) {
+                    stats[state.participants[pIdx].id] = { full: 0, main: 0, dessert: 0 };
+                }
+
+                var countedFridays = 0;
+                for (var i = 0; i < schedule.length; i++) {
+                    var s = schedule[i];
+                    if (s.date > todayIso) break;
+                    if (s.type === "closed" || s.type === "event" || s.type === "empty") continue;
+
+                    countedFridays++;
+                    if (s.splitMeals) {
+                        if (s.person && stats[s.person.id]) stats[s.person.id].main++;
+                        if (s.dessertPerson && stats[s.dessertPerson.id]) stats[s.dessertPerson.id].dessert++;
+                    } else if (s.person && stats[s.person.id]) {
+                        stats[s.person.id].full++;
+                    }
+                }
+
+                var chipsHtml = state.participants.map(function (p) {
+                    var st = stats[p.id];
+                    var valTxt = state.splitMeals
+                        ? "🍝 " + st.main + " • 🍰 " + st.dessert
+                        : st.full + " repas";
+
+                    return (
+                        '<div class="counter-chip">' +
+                            '<span class="counter-dot" style="background-color:' + esc(p.color) + ';">' + esc(p.name.charAt(0).toUpperCase()) + '</span>' +
+                            '<strong>' + esc(p.name) + '</strong>' +
+                            '<span class="counter-val">' + esc(valTxt) + '</span>' +
+                        '</div>'
+                    );
+                }).join("");
+
+                var subTxt = countedFridays > 0
+                    ? countedFridays + " vendredi" + (countedFridays > 1 ? "s" : "") + " écoulé" + (countedFridays > 1 ? "s" : "")
+                    : "Début le " + formatFrenchDate(state.startDate, false);
+
+                box.innerHTML =
+                    '<div class="counter-card">' +
+                        '<div class="counter-header">' +
+                            '<span>📊 Bilan des apports</span>' +
+                            '<span style="font-weight:600;color:var(--text-muted);">' + esc(subTxt) + '</span>' +
+                        '</div>' +
+                        '<div class="counter-chips">' + chipsHtml + '</div>' +
+                    '</div>';
             }
 
             function renderList(schedule) {
@@ -2435,9 +2783,25 @@
                                     absentLine +
                                 '</div>' +
                             '</div>';
+                    } else if (s.splitMeals) {
+                        var platHtml = s.person
+                            ? '<span class="role-pill"><span>🍝</span><span class="avatar-sm" style="background-color:' + esc(s.person.color) + ';width:22px;height:22px;font-size:0.74rem;">' + esc(s.person.name.charAt(0).toUpperCase()) + '</span><strong>' + esc(s.person.name) + '</strong>' + (s.type === "replacement" && s.replaced ? ' <span class="status-tag replacement" style="padding:1px 6px;">↻ ' + esc(s.replaced.name) + '</span>' : '') + '</span>'
+                            : '<span class="status-tag closed">🍝 Aucun dispo</span>';
+
+                        var desHtml = s.dessertPerson
+                            ? '<span class="role-pill"><span>🍰</span><span class="avatar-sm" style="background-color:' + esc(s.dessertPerson.color) + ';width:22px;height:22px;font-size:0.74rem;">' + esc(s.dessertPerson.name.charAt(0).toUpperCase()) + '</span><strong>' + esc(s.dessertPerson.name) + '</strong>' + (s.dessertStatus === "replacement" && s.dessertReplaced ? ' <span class="status-tag replacement" style="padding:1px 6px;">↻ ' + esc(s.dessertReplaced.name) + '</span>' : '') + '</span>'
+                            : '<span class="status-tag closed">🍰 Aucun dispo</span>';
+
+                        body =
+                            '<div>' +
+                                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                                    platHtml + desHtml + presentBadge +
+                                '</div>' +
+                                absentLine +
+                            '</div>';
                     } else if (s.person) {
                         var badge = "";
-                        if (s.type === "replacement" && s.replaced) badge = ' <span class="status-tag replacement">↻ Remplace ' + esc(s.replaced.name) + '</span>';
+                        if (s.type === "replacement" && s.replaced) badge = ' <span class="status-tag replacement">↻ Échange avec ' + esc(s.replaced.name) + '</span>';
                         else if (s.type === "manual") badge = ' <span class="status-tag manual">✋ Choix manuel</span>';
 
                         body =
@@ -2542,7 +2906,7 @@
                         : "Du " + formatFrenchDate(a.startDate, true) + " au " + formatFrenchDate(end, true);
 
                     return (
-                        '<div class="record-row absence">' +
+                        '<div class="record-row absence clickable" onclick="window.App.openRecordDetail(\'absence\', \'' + esc(a.id) + '\')">' +
                             '<div style="display:flex;align-items:center;gap:10px;">' +
                                 '<span style="width:10px;height:10px;border-radius:50%;background:' + esc(color) + ';flex-shrink:0;"></span>' +
                                 '<div>' +
@@ -2550,7 +2914,10 @@
                                     '<div style="font-size:0.78rem;color:var(--accent-amber);">' + esc(dateTxt) + (a.reason ? ' • ' + esc(a.reason) : '') + '</div>' +
                                 '</div>' +
                             '</div>' +
-                            '<button type="button" class="btn-icon danger" onclick="window.App.removeAbsence(\'' + esc(a.id) + '\')" title="Supprimer">✕</button>' +
+                            '<div style="display:flex;align-items:center;gap:4px;">' +
+                                '<button type="button" class="btn-icon" onclick="event.stopPropagation(); window.App.openRecordDetail(\'absence\', \'' + esc(a.id) + '\')" title="Voir le détail">👁️</button>' +
+                                '<button type="button" class="btn-icon danger" onclick="event.stopPropagation(); window.App.removeAbsence(\'' + esc(a.id) + '\')" title="Supprimer">✕</button>' +
+                            '</div>' +
                         '</div>'
                     );
                 }).join("");
@@ -2567,14 +2934,17 @@
                         var dateTxt = c.startDate === end
                             ? "Le " + formatFrenchDate(c.startDate, true)
                             : "Du " + formatFrenchDate(c.startDate, true) + " au " + formatFrenchDate(end, true);
-                        var del = isAdmin ? '<button type="button" class="btn-icon danger" onclick="window.App.removeClosure(\'' + esc(c.id) + '\')" title="Supprimer">✕</button>' : '';
+                        var del = isAdmin ? '<button type="button" class="btn-icon danger" onclick="event.stopPropagation(); window.App.removeClosure(\'' + esc(c.id) + '\')" title="Supprimer">✕</button>' : '';
                         return (
-                            '<div class="record-row closure">' +
+                            '<div class="record-row closure clickable" onclick="window.App.openRecordDetail(\'closure\', \'' + esc(c.id) + '\')">' +
                                 '<div>' +
                                     '<strong>🏢 ' + esc(c.reason || "Fermeture entreprise") + '</strong>' +
                                     '<div style="font-size:0.78rem;color:var(--danger);">' + esc(dateTxt) + '</div>' +
                                 '</div>' +
-                                del +
+                                '<div style="display:flex;align-items:center;gap:4px;">' +
+                                    '<button type="button" class="btn-icon" onclick="event.stopPropagation(); window.App.openRecordDetail(\'closure\', \'' + esc(c.id) + '\')" title="Voir le détail">👁️</button>' +
+                                    del +
+                                '</div>' +
                             '</div>'
                         );
                     }).join("");
@@ -2587,14 +2957,17 @@
                     var sortedEvt = state.specialEvents.slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
                     evtList.innerHTML = sortedEvt.map(function (e) {
                         var pauseTxt = e.pauseRotation !== false ? "Rotation en pause" : "Compte comme un tour";
-                        var del = isAdmin ? '<button type="button" class="btn-icon danger" onclick="window.App.removeSpecialEvent(\'' + esc(e.id) + '\')" title="Supprimer">✕</button>' : '';
+                        var del = isAdmin ? '<button type="button" class="btn-icon danger" onclick="event.stopPropagation(); window.App.removeSpecialEvent(\'' + esc(e.id) + '\')" title="Supprimer">✕</button>' : '';
                         return (
-                            '<div class="record-row event">' +
+                            '<div class="record-row event clickable" onclick="window.App.openRecordDetail(\'event\', \'' + esc(e.id) + '\')">' +
                                 '<div>' +
                                     '<strong>✨ ' + esc(e.title) + '</strong>' +
                                     '<div style="font-size:0.78rem;color:var(--accent-gold);">Le ' + esc(formatFrenchDate(e.date, false)) + ' • ' + pauseTxt + '</div>' +
                                 '</div>' +
-                                del +
+                                '<div style="display:flex;align-items:center;gap:4px;">' +
+                                    '<button type="button" class="btn-icon" onclick="event.stopPropagation(); window.App.openRecordDetail(\'event\', \'' + esc(e.id) + '\')" title="Voir le détail">👁️</button>' +
+                                    del +
+                                '</div>' +
                             '</div>'
                         );
                     }).join("");
@@ -2699,7 +3072,7 @@
                     if (el && (!el.value || el.value < startVal)) el.value = startVal;
                 },
 
-                /* --- DROITS D'ACCÈS & PIN --- */
+                /* --- DROITS D'ACCÈS, MODE REPAS & PIN --- */
                 handleAccessClick: function () {
                     if (isAdmin) {
                         isAdmin = false;
@@ -2745,6 +3118,14 @@
                         showToast("Code PIN incorrect.", "error");
                         document.getElementById("input-pin-code").select();
                     }
+                },
+
+                updateSplitMeals: function (val) {
+                    if (!checkAdmin()) return;
+                    state.splitMeals = (val === "true");
+                    persistState();
+                    renderAll();
+                    showToast(state.splitMeals ? "Mode Plat + Dessert activé 🍝🍰" : "Mode Repas complet (1 personne) activé", "success");
                 },
 
                 saveNewPin: function () {
@@ -2802,6 +3183,9 @@
                     Object.keys(state.overrides).forEach(function (k) {
                         if (state.overrides[k] === id) delete state.overrides[k];
                     });
+                    Object.keys(state.dessertOverrides).forEach(function (k) {
+                        if (state.dessertOverrides[k] === id) delete state.dessertOverrides[k];
+                    });
                     persistState();
                     renderAll();
                     showToast("Participant supprimé.");
@@ -2849,11 +3233,12 @@
                     document.getElementById("input-abs-reason").value = "";
                     persistState();
                     renderAll();
-                    showToast("Absence enregistrée, effectif et remplacement mis à jour !", "success");
+                    showToast("Absence enregistrée, effectif et échange de tour mis à jour !", "success");
                 },
 
                 removeAbsence: function (id) {
                     state.absences = state.absences.filter(function (a) { return a.id !== id; });
+                    window.App.closeRecordModal();
                     persistState();
                     renderAll();
                     showToast("Absence supprimée.");
@@ -2897,6 +3282,7 @@
                 removeClosure: function (id) {
                     if (!checkAdmin()) return;
                     state.closures = state.closures.filter(function (c) { return c.id !== id; });
+                    window.App.closeRecordModal();
                     persistState();
                     renderAll();
                     showToast("Fermeture supprimée.");
@@ -2933,9 +3319,89 @@
                 removeSpecialEvent: function (id) {
                     if (!checkAdmin()) return;
                     state.specialEvents = state.specialEvents.filter(function (ev) { return ev.id !== id; });
+                    window.App.closeRecordModal();
                     persistState();
                     renderAll();
                     showToast("Événement supprimé.");
+                },
+
+                /* --- MODALE DÉTAIL LIBRE (ABSENCE / FERMETURE / ÉVÉNEMENT) --- */
+                openRecordDetail: function (kind, id) {
+                    var titleEl = document.getElementById("modal-record-title");
+                    var bodyEl = document.getElementById("modal-record-body");
+                    var footerEl = document.getElementById("modal-record-footer");
+
+                    if (kind === "absence") {
+                        var abs = null;
+                        for (var i = 0; i < state.absences.length; i++) {
+                            if (state.absences[i].id === id) { abs = state.absences[i]; break; }
+                        }
+                        if (!abs) return;
+
+                        var person = null;
+                        for (var pIdx = 0; pIdx < state.participants.length; pIdx++) {
+                            if (state.participants[pIdx].id === abs.personId) { person = state.participants[pIdx]; break; }
+                        }
+                        var pName = person ? person.name : "Participant supprimé";
+                        var end = abs.endDate || abs.startDate;
+
+                        titleEl.textContent = "🏖️ Détail de l'absence";
+                        bodyEl.innerHTML =
+                            '<div><strong>Participant :</strong> ' + esc(pName) + '</div>' +
+                            '<div><strong>Début :</strong> ' + esc(formatFrenchDate(abs.startDate, false)) + '</div>' +
+                            '<div><strong>Fin :</strong> ' + esc(formatFrenchDate(end, false)) + '</div>' +
+                            '<div><strong>Motif :</strong> ' + esc(abs.reason || "Aucun motif précisé") + '</div>';
+                        footerEl.innerHTML =
+                            '<button type="button" class="btn btn-danger" onclick="window.App.removeAbsence(\'' + esc(abs.id) + '\')">🗑️ Supprimer</button>' +
+                            '<button type="button" class="btn btn-outline" onclick="window.App.closeRecordModal()">Fermer</button>';
+                        document.getElementById("modal-record-detail").classList.add("open");
+                        return;
+                    }
+
+                    if (kind === "closure") {
+                        var cls = null;
+                        for (var cIdx = 0; cIdx < state.closures.length; cIdx++) {
+                            if (state.closures[cIdx].id === id) { cls = state.closures[cIdx]; break; }
+                        }
+                        if (!cls) return;
+                        var endCls = cls.endDate || cls.startDate;
+
+                        titleEl.textContent = "🏢 Détail de la fermeture";
+                        bodyEl.innerHTML =
+                            '<div><strong>Motif :</strong> ' + esc(cls.reason || "Fermeture entreprise") + '</div>' +
+                            '<div><strong>Début :</strong> ' + esc(formatFrenchDate(cls.startDate, false)) + '</div>' +
+                            '<div><strong>Fin :</strong> ' + esc(formatFrenchDate(endCls, false)) + '</div>' +
+                            '<div><strong>Impact rotation :</strong> Rotation automatiquement mise en pause</div>';
+                        footerEl.innerHTML =
+                            (isAdmin ? '<button type="button" class="btn btn-danger" onclick="window.App.removeClosure(\'' + esc(cls.id) + '\')">🗑️ Supprimer</button>' : '') +
+                            '<button type="button" class="btn btn-outline" onclick="window.App.closeRecordModal()">Fermer</button>';
+                        document.getElementById("modal-record-detail").classList.add("open");
+                        return;
+                    }
+
+                    if (kind === "event") {
+                        var evt = null;
+                        for (var eIdx = 0; eIdx < state.specialEvents.length; eIdx++) {
+                            if (state.specialEvents[eIdx].id === id) { evt = state.specialEvents[eIdx]; break; }
+                        }
+                        if (!evt) return;
+                        var att = getAttendanceForDate(evt.date);
+
+                        titleEl.textContent = "✨ Détail de l'événement spécial";
+                        bodyEl.innerHTML =
+                            '<div><strong>Événement :</strong> ' + esc(evt.title) + '</div>' +
+                            '<div><strong>Date :</strong> ' + esc(formatFrenchDate(evt.date, false)) + '</div>' +
+                            '<div><strong>Impact rotation :</strong> ' + (evt.pauseRotation !== false ? "Rotation mise en pause (tour décalé)" : "Compte comme un tour passé") + '</div>' +
+                            '<div><strong>Effectif prévu :</strong> 👥 ' + att.presentCount + ' présent' + (att.presentCount > 1 ? 's' : '') + ' sur ' + att.totalCount + '</div>';
+                        footerEl.innerHTML =
+                            (isAdmin ? '<button type="button" class="btn btn-danger" onclick="window.App.removeSpecialEvent(\'' + esc(evt.id) + '\')">🗑️ Supprimer</button>' : '') +
+                            '<button type="button" class="btn btn-outline" onclick="window.App.closeRecordModal()">Fermer</button>';
+                        document.getElementById("modal-record-detail").classList.add("open");
+                    }
+                },
+
+                closeRecordModal: function () {
+                    document.getElementById("modal-record-detail").classList.remove("open");
                 },
 
                 /* --- MODALE VENDREDI --- */
@@ -2952,7 +3418,6 @@
                     var evt = findEvent(iso);
                     var att = getAttendanceForDate(iso);
 
-                    /* Construction du bloc récapitulatif des présents et absents */
                     var startObj = fromIso(state.startDate);
                     var targetObj = fromIso(iso);
                     var diffW = Math.max(1, Math.ceil((targetObj - startObj) / (7 * 86400000)) + 2);
@@ -2968,9 +3433,19 @@
                             (cls.reason ? ' — ' + esc(cls.reason) : '') + '</div>';
                     } else if (evt) {
                         mainLine = '<div style="margin-bottom:6px;"><strong style="color:var(--accent-gold);">✨ ' + esc(evt.title) + '</strong></div>';
+                    } else if (slot && slot.splitMeals) {
+                        var platLine = slot.person
+                            ? '<div><strong>🍝 Plat :</strong> ' + esc(slot.person.name) +
+                              (slot.type === "replacement" && slot.replaced ? ' <span class="status-tag replacement">↻ échange avec ' + esc(slot.replaced.name) + '</span>' : '') + '</div>'
+                            : '<div><strong>🍝 Plat :</strong> <span style="color:var(--danger);">Aucun disponible</span></div>';
+                        var desLine = slot.dessertPerson
+                            ? '<div style="margin-top:4px;"><strong>🍰 Dessert :</strong> ' + esc(slot.dessertPerson.name) +
+                              (slot.dessertStatus === "replacement" && slot.dessertReplaced ? ' <span class="status-tag replacement">↻ échange avec ' + esc(slot.dessertReplaced.name) + '</span>' : '') + '</div>'
+                            : '<div style="margin-top:4px;"><strong>🍰 Dessert :</strong> <span style="color:var(--danger);">Aucun disponible</span></div>';
+                        mainLine = '<div style="margin-bottom:8px;">' + platLine + desLine + '</div>';
                     } else if (slot && slot.person) {
                         var remp = (slot.type === "replacement" && slot.replaced)
-                            ? ' <span class="status-tag replacement">↻ Remplace ' + esc(slot.replaced.name) + '</span>'
+                            ? ' <span class="status-tag replacement">↻ Échange avec ' + esc(slot.replaced.name) + '</span>'
                             : '';
                         mainLine =
                             '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
@@ -3012,6 +3487,7 @@
                     guestBox.style.display = "none";
                     adminBox.style.display = "block";
 
+                    var labelMain = document.getElementById("label-modal-select-person");
                     var sel = document.getElementById("modal-select-person");
                     var currentOv = state.overrides[iso] || "";
                     var opts = '<option value="">🔄 Rotation automatique normale</option>';
@@ -3020,6 +3496,23 @@
                         opts += '<option value="' + esc(p.id) + '"' + (currentOv === p.id ? ' selected' : '') + '>✋ Forcer : ' + esc(p.name) + '</option>';
                     }
                     sel.innerHTML = opts;
+
+                    var dessertField = document.getElementById("modal-dessert-field");
+                    var selDessert = document.getElementById("modal-select-dessert");
+                    if (state.splitMeals && state.participants.length >= 2) {
+                        labelMain.textContent = "Attribution du Plat (🍝) :";
+                        dessertField.style.display = "block";
+                        var currentDesOv = (state.dessertOverrides || {})[iso] || "";
+                        var optsDes = '<option value="">🔄 Rotation automatique normale</option>';
+                        for (var dIdx = 0; dIdx < state.participants.length; dIdx++) {
+                            var dp = state.participants[dIdx];
+                            optsDes += '<option value="' + esc(dp.id) + '"' + (currentDesOv === dp.id ? ' selected' : '') + '>✋ Forcer : ' + esc(dp.name) + '</option>';
+                        }
+                        selDessert.innerHTML = optsDes;
+                    } else {
+                        labelMain.textContent = "Attribution pour ce vendredi :";
+                        dessertField.style.display = "none";
+                    }
 
                     document.getElementById("modal-evt-title").value = evt ? evt.title : "";
                     document.getElementById("modal-evt-pause").checked = evt ? (evt.pauseRotation !== false) : true;
@@ -3055,6 +3548,7 @@
                 resetFridayAuto: function () {
                     if (!checkAdmin() || !selectedFridayIso) return;
                     delete state.overrides[selectedFridayIso];
+                    if (state.dessertOverrides) delete state.dessertOverrides[selectedFridayIso];
                     state.specialEvents = state.specialEvents.filter(function (e) { return e.date !== selectedFridayIso; });
                     var cls = findClosure(selectedFridayIso);
                     if (cls) state.closures = state.closures.filter(function (c) { return c.id !== cls.id; });
@@ -3074,6 +3568,11 @@
                     if (val) state.overrides[selectedFridayIso] = val;
                     else delete state.overrides[selectedFridayIso];
 
+                    if (!state.dessertOverrides) state.dessertOverrides = {};
+                    var valDes = document.getElementById("modal-select-dessert").value;
+                    if (state.splitMeals && valDes) state.dessertOverrides[selectedFridayIso] = valDes;
+                    else delete state.dessertOverrides[selectedFridayIso];
+
                     persistState();
                     renderAll();
                     window.App.closeFridayModal();
@@ -3089,6 +3588,7 @@
                         return;
                     }
                     delete state.overrides[selectedFridayIso];
+                    if (state.dessertOverrides) delete state.dessertOverrides[selectedFridayIso];
                     var cls = findClosure(selectedFridayIso);
                     if (cls) state.closures = state.closures.filter(function (c) { return c.id !== cls.id; });
 
@@ -3109,6 +3609,7 @@
                     if (!checkAdmin() || !selectedFridayIso) return;
                     var reason = document.getElementById("modal-cls-reason").value.trim();
                     delete state.overrides[selectedFridayIso];
+                    if (state.dessertOverrides) delete state.dessertOverrides[selectedFridayIso];
                     state.specialEvents = state.specialEvents.filter(function (e) { return e.date !== selectedFridayIso; });
 
                     var existing = findClosure(selectedFridayIso);
@@ -3198,8 +3699,12 @@
                             lines.push("🏢 *" + dStr + "* : _Entreprise fermée" + r + "_");
                         } else if (s.type === "event" && s.event) {
                             lines.push("✨ *" + dStr + "* : *" + s.event.title + "*" + countStr);
+                        } else if (s.splitMeals) {
+                            var pName = s.person ? s.person.name : "Absent";
+                            var dName = s.dessertPerson ? s.dessertPerson.name : "Absent";
+                            lines.push("📅 *" + dStr + "* : 🍝 *" + pName + "* + 🍰 *" + dName + "*" + countStr);
                         } else if (s.person) {
-                            var remp = (s.type === "replacement" && s.replaced) ? " _(remplace " + s.replaced.name + ")_" : "";
+                            var remp = (s.type === "replacement" && s.replaced) ? " _(échange avec " + s.replaced.name + ")_" : "";
                             lines.push("📅 *" + dStr + "* : *" + s.person.name + "*" + countStr + remp);
                         } else {
                             lines.push("📅 *" + dStr + "* : _Aucun participant disponible_" + countStr);
@@ -3257,14 +3762,17 @@
                                 state = {
                                     startDate: data.startDate || "2026-12-04",
                                     adminPin: data.adminPin || state.adminPin || "2007",
+                                    splitMeals: Boolean(data.splitMeals),
                                     participants: data.participants || [],
                                     absences: data.absences || [],
                                     closures: data.closures || [],
                                     specialEvents: data.specialEvents || [],
-                                    overrides: data.overrides || {}
+                                    overrides: data.overrides || {},
+                                    dessertOverrides: data.dessertOverrides || {}
                                 };
                                 document.getElementById("input-rotation-start").value = state.startDate;
                                 calMonthDate = fromIso(state.startDate);
+                                updateAccessUI();
                                 persistState();
                                 renderAll();
                                 showToast("Sauvegarde importée et synchronisée !", "success");
@@ -3292,15 +3800,19 @@
                     state = {
                         startDate: local.startDate || "2026-12-04",
                         adminPin: local.adminPin || "2007",
+                        splitMeals: Boolean(local.splitMeals),
                         participants: local.participants || [],
                         absences: local.absences || [],
                         closures: local.closures || [],
                         specialEvents: local.specialEvents || [],
-                        overrides: local.overrides || {}
+                        overrides: local.overrides || {},
+                        dessertOverrides: local.dessertOverrides || {}
                     };
                 } else {
                     loadDefaultDemo();
                 }
+
+                updateAccessUI();
 
                 var todayIso = toIso(new Date());
                 document.getElementById("input-rotation-start").value = state.startDate;
