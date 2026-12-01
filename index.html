@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ea580c" />
+  <title>Repas du Vendredi Soir</title>
+  <style>
+    /* =========================================================
+       1. VARIABLES DE THÈME (CLAIR & SOMBRE)
+       ========================================================= */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #ea580c;
+      --primary-hover: #c2410c;
+      --primary-soft: #fff7ed;
+      --primary-border: #fed7aa;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --info-border: #bfdbfe;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #f97316;
+      --primary-hover: #ea580c;
+      --primary-soft: rgba(249, 115, 22, 0.16);
+      --primary-border: rgba(249, 115, 22, 0.4);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --success-border: rgba(34, 197, 94, 0.35);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --warning-border: rgba(251, 191, 36, 0.35);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.15);
+      --info-border: rgba(96, 165, 250, 0.35);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =========================================================
+       2. BASE & MISE EN PAGE GLOBALE
+       ========================================================= */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 40px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 10px;
+    }
+
+    /* =========================================================
+       3. BARRE SUPÉRIEURE ÉPINGLÉE (4 ONGLETS + MODE + THÈME + MOLETTE ⚙️)
+       ========================================================= */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      padding: 6px 0 10px;
+    }
+
+    .top-bar-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .top-utility-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .app-brand-icon {
+      background: var(--primary);
+      color: #fff;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gear-btn {
+      position: relative;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      pointer-events: none;
+    }
+
+    .sync-dot.syncing { background: var(--warning); }
+    .sync-dot.error { background: var(--danger); }
+
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 560px) {
+      .tabs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+      text-align: center;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .tab-badge {
+      background: var(--border);
+      color: var(--text);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* =========================================================
+       4. BOUTONS & BADGES
+       ========================================================= */
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: opacity 0.15s, transform 0.05s;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-info {
+      background: var(--info-soft);
+      border-color: var(--info-border);
+      color: var(--info);
+    }
+
+    .btn-sm {
+      padding: 6px 9px;
+      font-size: 0.76rem;
+    }
+
+    /* =========================================================
+       5. PANNEAUX, CARTES & CARTE PROCHAIN VENDREDI
+       ========================================================= */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .muted { color: var(--text-muted); font-size: 0.83rem; }
+
+    .next-card {
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .next-label {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .next-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .next-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .attendance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .role-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.74rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       6. CALENDRIER MENSUEL (COLONNE VENDREDI ÉLARGIE)
+       ========================================================= */
+    .cal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .view-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .view-switch button.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    .month-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-transform: capitalize;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(4, 0.85fr) 1.9fr repeat(2, 0.85fr);
+      gap: 3px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .cal-weekdays div:nth-child(5) {
+      color: var(--primary);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 0.85fr) 1.9fr repeat(2, 0.85fr);
+      gap: 3px;
+    }
+
+    .cal-cell {
+      min-height: 82px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      position: relative;
+      min-width: 0;
+    }
+
+    .cal-cell.other-month {
+      opacity: 0.38;
+    }
+
+    .cal-cell.is-today {
+      border: 2px solid var(--success);
+    }
+
+    .cal-cell.is-friday {
+      background: var(--surface);
+      border-color: var(--primary-border);
+      cursor: pointer;
+      padding: 4px 5px;
+    }
+
+    .cal-cell.is-friday:hover {
+      border-color: var(--primary);
+    }
+
+    .cal-day-num {
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .cal-cell.is-friday .cal-day-num {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .cal-pills-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 2px;
+      width: 100%;
+    }
+
+    .cal-pill {
+      display: block;
+      width: 100%;
+      padding: 3px 4px;
+      border-radius: 5px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.72rem;
+      line-height: 1.2;
+      text-align: center;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .cal-pill.closed {
+      background: var(--danger);
+    }
+
+    .cal-pill.event {
+      background: var(--warning);
+      color: #111827;
+    }
+
+    .cal-count {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 3px;
+    }
+
+    /* =========================================================
+       7. COMPTEUR DISCRET EN DESSOUS DU CALENDRIER
+       ========================================================= */
+    .counter-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .counter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .counter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .counter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px 3px 4px;
+      font-size: 0.75rem;
+      color: var(--text);
+    }
+
+    .counter-chip-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .counter-chip-name {
+      font-weight: 700;
+    }
+
+    .counter-chip-val {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    /* =========================================================
+       8. VUE LISTE & CARTES CLIQUABLES (ABSENCES, FERMETURES, ÉVÉNEMENTS)
+       ========================================================= */
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface-alt);
+      margin-bottom: 8px;
+      cursor: pointer;
+      flex-wrap: wrap;
+    }
+
+    .list-item:hover {
+      border-color: var(--primary);
+    }
+
+    .list-date {
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: capitalize;
+    }
+
+    .list-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .list-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-closed { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-event { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning-border); }
+    .badge-info { background: var(--info-soft); color: var(--info); border: 1px solid var(--info-border); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      margin-bottom: 7px;
+    }
+
+    .item-row.clickable-record {
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .item-row.clickable-record:hover {
+      border-color: var(--primary);
+    }
+
+    .record-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lock-banner {
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .sync-status.syncing {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .sync-status.error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .sync-error-box {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .modal-section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
+
+    .detail-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .detail-line {
+      margin: 5px 0;
+      font-size: 0.88rem;
+    }
+
+    /* =========================================================
+       9. MODALES (FERMÉES PAR DÉFAUT) & TOAST
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 460px;
+      padding: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      display: none;
+    }
+
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- =========================================================
+         BARRE SUPÉRIEURE ÉPINGLÉE : 4 ONGLETS + MODE + THÈME + MOLETTE ⚙️
+         ========================================================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-utility-row">
+          <div class="app-brand">
+            <span class="app-brand-icon">🍽️</span>
+            <span>Repas du Vendredi Soir</span>
+          </div>
+          <div class="top-actions">
+            <button type="button" id="btnModeToggle" class="btn btn-sm" onclick="window.App.toggleAdminModal()">🔒 Collègue</button>
+            <button type="button" id="btnThemeTop" class="btn btn-sm" onclick="window.App.toggleTheme()" title="Changer de thème">🌙</button>
+            <button type="button" id="btnGearSettings" class="btn btn-sm gear-btn" onclick="window.App.openSettingsModal()" title="Réglages & Synchronisation Cloud">
+              ⚙️ <span id="syncDot" class="sync-dot"></span>
+            </button>
+          </div>
+        </div>
+        <nav class="tabs-grid" id="mainTabsBar" aria-label="Navigation principale">
+          <button type="button" class="tab-btn active" data-tab="planning" onclick="window.App.switchTab('planning')">
+            📅 Planning
+          </button>
+          <button type="button" class="tab-btn" data-tab="participants" onclick="window.App.switchTab('participants')">
+            👥 Participants <span class="tab-badge" id="badgeParticipants">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="absences" onclick="window.App.switchTab('absences')">
+            🏖️ Absences <span class="tab-badge" id="badgeAbsences">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="closures" onclick="window.App.switchTab('closures')">
+            🏢 Fermetures &amp; Événements <span class="tab-badge" id="badgeClosures">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         ONGLET 1 : PLANNING
+         ========================================================= -->
+    <section id="tab-planning" class="tab-panel active">
+      <!-- ENCART PROCHAIN VENDREDI DIRECTEMENT AU-DESSUS DU CALENDRIER -->
+      <div id="nextFridayBox" class="next-card"></div>
+
+      <!-- CARTE CALENDRIER / LISTE -->
+      <div class="card">
+        <div class="cal-toolbar">
+          <div class="view-switch">
+            <button type="button" id="btnViewCal" class="active" onclick="window.App.setView('calendar')">🗓️ Calendrier</button>
+            <button type="button" id="btnViewList" onclick="window.App.setView('list')">☰ Liste</button>
+          </div>
+          <span class="muted">Touchez un vendredi pour le détail</span>
+        </div>
+
+        <!-- VUE CALENDRIER -->
+        <div id="calendarViewContainer">
+          <div class="month-nav">
+            <button type="button" id="btnPrevMonth" class="btn btn-sm" onclick="window.App.changeMonth(-1)">◀</button>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="calMonthLabel" class="month-title"></span>
+              <button type="button" id="btnGoToday" class="btn btn-sm" onclick="window.App.goToday()">Aujourd'hui</button>
+            </div>
+            <button type="button" id="btnNextMonth" class="btn btn-sm" onclick="window.App.changeMonth(1)">▶</button>
+          </div>
+          <div class="cal-weekdays">
+            <div>LUN</div><div>MAR</div><div>MER</div><div>JEU</div><div>VENDREDI</div><div>SAM</div><div>DIM</div>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+          <div class="muted" id="calLegend" style="margin-top:8px;font-size:0.75rem;">
+            👥 X/Y = présents • ↻ Échange de tour • ✋ Choix manuel • ✨ Événement
+          </div>
+        </div>
+
+        <!-- VUE LISTE -->
+        <div id="listViewContainer" style="display:none;">
+          <div id="fridayList"></div>
+        </div>
+      </div>
+
+      <!-- COMPTEUR DISCRET EN DESSOUS DU CALENDRIER -->
+      <div id="contributionCounterBox" class="counter-strip"></div>
+    </section>
+
+    <!-- =========================================================
+         ONGLET 2 : PARTICIPANTS
+         ========================================================= -->
+    <section id="tab-participants" class="tab-panel">
+      <div id="participantsLockBanner" class="lock-banner" style="display:none;">
+        <span>🔒 Seul l'administrateur peut modifier la liste ou l'ordre des participants.</span>
+        <button type="button" class="btn btn-sm btn-primary" onclick="window.App.toggleAdminModal()">Déverrouiller Admin</button>
+      </div>
+
+      <div class="card admin-only">
+        <h3 class="card-title">➕ Ajouter un participant &amp; Date de départ</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="newParticipantName">Prénom du participant</label>
+            <input type="text" id="newParticipantName" placeholder="Ex. : Cedric" onkeydown="if(event.key==='Enter') window.App.addParticipant()" />
+          </div>
+          <div class="field">
+            <label for="startDateInput">1er vendredi de rotation</label>
+            <input type="date" id="startDateInput" onchange="window.App.updateStartDate(this.value)" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="window.App.addParticipant()">+ Ajouter à la rotation</button>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">👥 Ordre de rotation (<span id="participantCountTitle">0</span>)</h3>
+        <div id="participantsList"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ONGLET 3 : ABSENCES (OUVERT AUX COLLÈGUES)
+         ========================================================= -->
+    <section id="tab-absences" class="tab-panel">
+      <div class="card">
+        <h3 class="card-title">🏖️ Déclarer une absence</h3>
+        <p class="muted" style="margin-top:0;">Ouvert à tous : si quelqu'un remplace un absent, la personne remplacée reprend sa place dès son retour sans jamais apporter deux vendredis consécutifs.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="absencePerson">Participant absent</label>
+            <select id="absencePerson"></select>
+          </div>
+          <div class="field">
+            <label for="absenceStart">Du (date de début)</label>
+            <input type="date" id="absenceStart" />
+          </div>
+          <div class="field">
+            <label for="absenceEnd">Au (optionnel, si plusieurs jours)</label>
+            <input type="date" id="absenceEnd" />
+          </div>
+          <div class="field">
+            <label for="absenceReason">Motif (optionnel)</label>
+            <input type="text" id="absenceReason" placeholder="Ex. : Congés, déplacement..." />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="window.App.addAbsence()">Enregistrer l'absence</button>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">
+          <span>📋 Absences enregistrées (<span id="absencesCountTitle">0</span>)</span>
+          <span class="muted" style="font-size:0.74rem;font-weight:500;">Touchez une ligne pour le détail</span>
+        </h3>
+        <div id="absencesList"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ONGLET 4 : FERMETURES & ÉVÉNEMENTS
+         ========================================================= -->
+    <section id="tab-closures" class="tab-panel">
+      <div id="closuresLockBanner" class="lock-banner" style="display:none;">
+        <span>🔒 Seul l'administrateur peut ajouter ou supprimer des fermetures et événements spéciaux.</span>
+        <button type="button" class="btn btn-sm btn-primary" onclick="window.App.toggleAdminModal()">Déverrouiller Admin</button>
+      </div>
+
+      <div class="card admin-only">
+        <h3 class="card-title">✨ Ajouter un événement spécial (Noël, Restaurant...)</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="eventDate">Date de l'événement</label>
+            <input type="date" id="eventDate" />
+          </div>
+          <div class="field">
+            <label for="eventTitle">Nom de l'événement</label>
+            <input type="text" id="eventTitle" placeholder="Ex. : Repas de Noël, Restaurant..." />
+          </div>
+          <div class="field">
+            <label for="eventPauseRotation">Rotation</label>
+            <select id="eventPauseRotation">
+              <option value="true">Mettre en pause (décaler le tour)</option>
+              <option value="false">Compter comme un tour passé</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="window.App.addEvent()">Ajouter l'événement</button>
+      </div>
+
+      <div class="card admin-only">
+        <h3 class="card-title">🏢 Ajouter une fermeture d'entreprise</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="closureStart">Début de fermeture</label>
+            <input type="date" id="closureStart" />
+          </div>
+          <div class="field">
+            <label for="closureEnd">Fin de fermeture (optionnel)</label>
+            <input type="date" id="closureEnd" />
+          </div>
+          <div class="field">
+            <label for="closureReason">Motif</label>
+            <input type="text" id="closureReason" placeholder="Ex. : Congés d'été, Pont..." />
+          </div>
+        </div>
+        <button type="button" class="btn btn-danger" onclick="window.App.addClosure()">Enregistrer la fermeture</button>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">
+          <span>✨ Événements spéciaux programmés (<span id="eventsCountTitle">0</span>)</span>
+          <span class="muted" style="font-size:0.74rem;font-weight:500;">Touchez pour le détail</span>
+        </h3>
+        <div id="eventsList"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">
+          <span>🏢 Fermetures d'entreprise enregistrées (<span id="closuresCountTitle">0</span>)</span>
+          <span class="muted" style="font-size:0.74rem;font-weight:500;">Touchez pour le détail</span>
+        </h3>
+        <div id="closuresList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       MODALE 1 : DÉTAIL D'UN VENDREDI / ABSENCE / ÉVÉNEMENT / FERMETURE
+       ========================================================= -->
+  <div id="dayModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closeModal('dayModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="dayModalTitle" class="modal-title">Détail</h3>
+        <button type="button" class="btn btn-sm" onclick="window.App.closeModal('dayModal')">✕</button>
+      </div>
+      <div id="dayModalContent"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALE 2 : CONNEXION ADMIN
+       ========================================================= -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closeModal('adminModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">🔐 Accès Administrateur</h3>
+        <button type="button" class="btn btn-sm" onclick="window.App.closeModal('adminModal')">✕</button>
+      </div>
+      <p class="muted" style="margin-top:0;">Saisissez le code PIN administrateur pour modifier les participants, fermetures, événements, options de répartition et attributions manuelles.</p>
+      <div class="field" style="margin-bottom:12px;">
+        <label for="adminPinInput">Code PIN</label>
+        <input type="password" id="adminPinInput" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') window.App.verifyAdminPin()" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="btn" onclick="window.App.closeModal('adminModal')">Annuler</button>
+        <button type="button" class="btn btn-primary" onclick="window.App.verifyAdminPin()">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALE 3 : RÉGLAGES & SYNCHRONISATION CLOUD (OUVERTE VIA ⚙️)
+       ========================================================= -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closeModal('settingsModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <span>⚙️ Réglages &amp; Cloud</span>
+          <span id="syncStatusPill" class="sync-status">☁️ Prêt</span>
+        </h3>
+        <button type="button" class="btn btn-sm" onclick="window.App.closeModal('settingsModal')">✕</button>
+      </div>
+
+      <div id="binInfoText" class="muted" style="margin-bottom:8px;word-break:break-all;"></div>
+      <div id="syncErrorBox" class="sync-error-box" style="display:none;"></div>
+
+      <!-- RECONNEXION / SAISIE D'UN BIN ID ACCESSIBLE POUR RELIER UN ESPACE EXISTANT -->
+      <div class="detail-box" style="margin-bottom:10px;">
+        <div class="field" style="margin-bottom:8px;">
+          <label for="quickBinInput">ID de l'espace JSONBin.io partagé</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="quickBinInput" placeholder="Collez votre ID JSONBin ici..." />
+            <button type="button" class="btn btn-sm btn-info" onclick="window.App.connectBinId()">Relier</button>
+          </div>
+          <span class="muted" style="font-size:0.73rem;">Utilisez le même ID sur le site GitHub et sur l'APK pour partager la sauvegarde en direct.</span>
+        </div>
+        <div class="options-grid">
+          <button type="button" class="btn btn-sm btn-primary" onclick="window.App.syncFromCloud(true)">🔄 Synchroniser maintenant</button>
+          <button type="button" class="btn btn-sm" onclick="window.App.pushToCloud(true)">☁️ Envoyer vers le Cloud</button>
+        </div>
+      </div>
+
+      <div class="options-grid" style="margin-bottom:6px;">
+        <button type="button" class="btn btn-sm btn-primary" onclick="window.App.copyShareLink(true)">🔗 Lien Collègues (Absences)</button>
+        <button type="button" class="btn btn-sm btn-success" onclick="window.App.copyWhatsApp()">💬 Résumé WhatsApp</button>
+        <button type="button" class="btn btn-sm" id="btnThemeModal" onclick="window.App.toggleTheme()">🌙 Thème sombre</button>
+      </div>
+
+      <!-- SECTION RÉSERVÉE ADMINISTRATEUR -->
+      <div class="admin-only">
+        <hr class="modal-section-divider" />
+        <div style="font-weight:800;font-size:0.88rem;margin-bottom:10px;">🛠️ Configuration Administrateur</div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label for="splitMealsSelect">Mode de répartition des repas</label>
+          <select id="splitMealsSelect">
+            <option value="false">1 personne — Repas complet (Plat + Dessert)</option>
+            <option value="true">2 personnes — Partagé (🍝 Plat + 🍰 Dessert)</option>
+          </select>
+          <span class="muted" style="font-size:0.74rem;">En mode partagé, le dessert est attribué automatiquement avec un décalage d'un demi-groupe.</span>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label for="newPinInput">Code PIN Administrateur</label>
+          <input type="text" id="newPinInput" inputmode="numeric" placeholder="Nouveau code PIN" />
+        </div>
+
+        <div class="options-grid" style="margin-bottom:14px;">
+          <button type="button" class="btn btn-sm" onclick="window.App.copyShareLink(false)">🔗 Copier lien Admin</button>
+          <button type="button" class="btn btn-sm" onclick="window.App.exportJSON()">⬇️ Exporter JSON</button>
+          <button type="button" class="btn btn-sm" onclick="document.getElementById('importFile').click()">⬆️ Importer JSON</button>
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="window.App.importJSON(event)" />
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn" onclick="window.App.closeModal('settingsModal')">Fermer</button>
+          <button type="button" class="btn btn-primary" onclick="window.App.saveSettings()">Enregistrer les réglages</button>
+        </div>
+      </div>
+
+      <div id="guestSettingsFooter" style="display:flex;justify-content:flex-end;margin-top:12px;">
+        <button type="button" class="btn" onclick="window.App.closeModal('settingsModal')">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         1. CONFIGURATION CLOUD JSONBIN.IO
+         ========================================================= */
+      const JSONBIN_MASTER_KEY = "$2a$10$r/qaOG.g1CdigpD8uHSy8.oaN0aE4aDZb8yQCIw2GaMvj5E6lLPfO";
+      const FIXED_BIN_ID = "";
+
+      const STORAGE_DATA_KEY = "repas_vendredi_data_v10";
+      const STORAGE_BIN_KEY = "repas_vendredi_bin_id";
+      const STORAGE_THEME_KEY = "repas_vendredi_theme";
+      const STORAGE_ADMIN_KEY = "repas_vendredi_is_admin";
+      const DEFAULT_ADMIN_PIN = "2007";
+
+      const PALETTE = [
+        "#ea580c", "#2563eb", "#16a34a", "#9333ea", "#db2777",
+        "#0891b2", "#ca8a04", "#4f46e5", "#059669", "#dc2626"
+      ];
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function toISO(date) {
+        return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+      }
+
+      function parseISO(str) {
+        if (!str) return null;
+        const p = String(str).split("-").map(Number);
+        if (p.length !== 3 || isNaN(p[0])) return null;
+        return new Date(p[0], p[1] - 1, p[2], 12, 0, 0);
+      }
+
+      function getNextOrCurrentFriday(fromDate) {
+        const d = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate(), 12, 0, 0);
+        const day = d.getDay();
+        const diff = (5 - day + 7) % 7;
+        d.setDate(d.getDate() + diff);
+        return d;
+      }
+
+      function formatFrenchDate(iso) {
+        const d = parseISO(iso);
+        if (!d) return iso || "";
+        return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      }
+
+      function escapeHTML(str) {
+        return String(str || "").replace(/[&<>"']/g, function (m) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m];
+        });
+      }
+
+      const defaultStartFriday = toISO(getNextOrCurrentFriday(new Date()));
+
+      let state = {
+        participants: [],
+        startDate: defaultStartFriday,
+        absences: [],
+        closures: [],
+        events: [],
+        overrides: {},
+        dessertOverrides: {},
+        splitMeals: false,
+        adminPin: DEFAULT_ADMIN_PIN
+      };
+
+      let ui = {
+        activeTab: "planning",
+        viewMode: "calendar",
+        calYear: new Date().getFullYear(),
+        calMonth: new Date().getMonth(),
+        isAdmin: false,
+        binId: "",
+        lastSyncTime: "",
+        lastSyncError: ""
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () { el.classList.remove("show"); }, 2700);
+      }
+
+      function setSyncStatus(type, text, errorDetail) {
+        const pill = document.getElementById("syncStatusPill");
+        const dot = document.getElementById("syncDot");
+        const errBox = document.getElementById("syncErrorBox");
+
+        if (pill) {
+          pill.className = "sync-status" + (type === "syncing" ? " syncing" : type === "error" ? " error" : "");
+          pill.textContent = text;
+        }
+        if (dot) {
+          dot.className = "sync-dot" + (type === "syncing" ? " syncing" : type === "error" ? " error" : "");
+        }
+        if (errBox) {
+          if (type === "error" && errorDetail) {
+            ui.lastSyncError = errorDetail;
+            errBox.textContent = "Détail erreur Cloud : " + errorDetail;
+            errBox.style.display = "block";
+          } else if (type === "ok") {
+            ui.lastSyncError = "";
+            errBox.style.display = "none";
+          }
+        }
+      }
+
+      function saveLocal() {
+        try {
+          localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(state));
+          if (ui.binId) {
+            localStorage.setItem(STORAGE_BIN_KEY, ui.binId);
+          }
+        } catch (e) {}
+      }
+
+      function loadLocal() {
+        try {
+          const raw = localStorage.getItem(STORAGE_DATA_KEY);
+          if (raw) {
+            mergeState(JSON.parse(raw));
+          } else {
+            // Migration transparente depuis les anciennes clés locales éventuelles
+            const legacyKeys = ["repas_vendredi_data_v9", "repas_vendredi_data_v5", "repas_vendredi_data_v4"];
+            for (let i = 0; i < legacyKeys.length; i++) {
+              const oldRaw = localStorage.getItem(legacyKeys[i]);
+              if (oldRaw) {
+                mergeState(JSON.parse(oldRaw));
+                break;
+              }
+            }
+          }
+          const savedBin = localStorage.getItem(STORAGE_BIN_KEY);
+          if (savedBin && savedBin.trim()) ui.binId = savedBin.trim();
+
+          const savedAdmin = sessionStorage.getItem(STORAGE_ADMIN_KEY);
+          if (savedAdmin === "1") ui.isAdmin = true;
+        } catch (e) {}
+      }
+
+      function mergeState(incoming) {
+        if (!incoming || typeof incoming !== "object") return;
+        if (Array.isArray(incoming.participants)) state.participants = incoming.participants;
+        if (typeof incoming.startDate === "string" && incoming.startDate) state.startDate = incoming.startDate;
+        if (Array.isArray(incoming.absences)) state.absences = incoming.absences;
+        if (Array.isArray(incoming.closures)) state.closures = incoming.closures;
+        if (Array.isArray(incoming.events)) state.events = incoming.events;
+        if (incoming.overrides && typeof incoming.overrides === "object") state.overrides = incoming.overrides;
+        if (incoming.dessertOverrides && typeof incoming.dessertOverrides === "object") state.dessertOverrides = incoming.dessertOverrides;
+        if (typeof incoming.splitMeals === "boolean") state.splitMeals = incoming.splitMeals;
+        if (typeof incoming.adminPin === "string" && incoming.adminPin.trim()) state.adminPin = incoming.adminPin.trim();
+      }
+
+      function initTheme() {
+        let theme = null;
+        try { theme = localStorage.getItem(STORAGE_THEME_KEY); } catch (e) {}
+        if (!theme) {
+          theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+        }
+        applyTheme(theme);
+      }
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.classList.toggle("dark", isDark);
+        const topBtn = document.getElementById("btnThemeTop");
+        const modalBtn = document.getElementById("btnThemeModal");
+        if (topBtn) topBtn.textContent = isDark ? "☀️" : "🌙";
+        if (modalBtn) modalBtn.textContent = isDark ? "☀️ Thème clair" : "🌙 Thème sombre";
+        try { localStorage.setItem(STORAGE_THEME_KEY, theme); } catch (e) {}
+      }
+
+      /* =========================================================
+         2. SYNCHRONISATION CLOUD JSONBIN.IO (POST / GET / PUT)
+         ========================================================= */
+      function sanitizeBinId(raw) {
+        if (!raw) return "";
+        const trimmed = String(raw).trim();
+        const urlMatch = trimmed.match(/[?&]bin=([a-zA-Z0-9_-]+)/);
+        if (urlMatch) return urlMatch[1];
+        const pathMatch = trimmed.match(/\/b\/([a-zA-Z0-9_-]+)/);
+        if (pathMatch) return pathMatch[1];
+        return trimmed.replace(/[^a-zA-Z0-9_-]/g, "");
+      }
+
+      async function initCloud() {
+        let urlBin = "";
+        let urlMode = "";
+        try {
+          const params = new URLSearchParams(window.location.search);
+          urlBin = sanitizeBinId(params.get("bin"));
+          urlMode = params.get("mode") || "";
+        } catch (e) {}
+
+        if (urlMode === "guest") {
+          ui.isAdmin = false;
+          try { sessionStorage.removeItem(STORAGE_ADMIN_KEY); } catch (e) {}
+        }
+
+        if (FIXED_BIN_ID && sanitizeBinId(FIXED_BIN_ID)) {
+          ui.binId = sanitizeBinId(FIXED_BIN_ID);
+        } else if (urlBin) {
+          ui.binId = urlBin;
+        }
+
+        updateBinInfoDisplay();
+
+        if (ui.binId) {
+          saveLocal();
+          await syncFromCloud(false);
+        } else {
+          await createCloudBin();
+        }
+      }
+
+      async function createCloudBin() {
+        setSyncStatus("syncing", "☁️ Création espace...");
+        try {
+          const res = await fetch("https://api.jsonbin.io/v3/b", {
+            method: "POST",
+            mode: "cors",
+            cache: "no-store",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Master-Key": JSONBIN_MASTER_KEY,
+              "X-Bin-Name": "repas-vendredi-soir",
+              "X-Bin-Private": "false"
+            },
+            body: JSON.stringify(state)
+          });
+
+          const text = await res.text();
+          let data = null;
+          try { data = JSON.parse(text); } catch (e) {}
+
+          if (!res.ok) {
+            const msg = (data && data.message) ? data.message : ("HTTP " + res.status);
+            throw new Error(msg);
+          }
+
+          const newId = data && data.metadata && data.metadata.id ? data.metadata.id : "";
+          if (!newId) {
+            throw new Error("Réponse JSONBin sans metadata.id");
+          }
+
+          ui.binId = newId;
+          ui.lastSyncTime = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+          saveLocal();
+          updateURLWithBin();
+          updateBinInfoDisplay();
+          setSyncStatus("ok", "☁️ Synchronisé");
+          return true;
+        } catch (err) {
+          setSyncStatus("error", "⚠️ Erreur Cloud", err.message || "Échec création Bin");
+          return false;
+        }
+      }
+
+      async function syncFromCloud(notify) {
+        if (!ui.binId) {
+          const created = await createCloudBin();
+          if (created && notify) showToast("Nouvel espace Cloud créé !");
+          return;
+        }
+
+        setSyncStatus("syncing", "☁️ Synchronisation...");
+        try {
+          const res = await fetch("https://api.jsonbin.io/v3/b/" + encodeURIComponent(ui.binId) + "/latest", {
+            method: "GET",
+            mode: "cors",
+            cache: "no-store",
+            headers: {
+              "X-Master-Key": JSONBIN_MASTER_KEY
+            }
+          });
+
+          const text = await res.text();
+          let data = null;
+          try { data = JSON.parse(text); } catch (e) {}
+
+          if (!res.ok) {
+            const msg = (data && data.message) ? data.message : ("HTTP " + res.status);
+            throw new Error(msg);
+          }
+
+          const payload = (data && data.record) ? data.record : data;
+          if (!payload || typeof payload !== "object") {
+            throw new Error("Données reçues invalides");
+          }
+
+          mergeState(payload);
+          ui.lastSyncTime = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+          saveLocal();
+          updateBinInfoDisplay();
+          renderAll();
+          setSyncStatus("ok", "☁️ Synchronisé");
+          if (notify) showToast("Planning synchronisé depuis le Cloud !");
+        } catch (err) {
+          setSyncStatus("error", "⚠️ Erreur Cloud", err.message || "Impossible de lire le Bin");
+          if (notify) showToast("Erreur Cloud : " + (err.message || "réseau"));
+        }
+      }
+
+      async function pushToCloud(notify) {
+        saveLocal();
+        if (!ui.binId) {
+          const created = await createCloudBin();
+          if (created && notify) showToast("Sauvegardé dans un nouvel espace Cloud");
+          return;
+        }
+
+        setSyncStatus("syncing", "☁️ Sauvegarde...");
+        try {
+          const res = await fetch("https://api.jsonbin.io/v3/b/" + encodeURIComponent(ui.binId), {
+            method: "PUT",
+            mode: "cors",
+            cache: "no-store",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Master-Key": JSONBIN_MASTER_KEY
+            },
+            body: JSON.stringify(state)
+          });
+
+          const text = await res.text();
+          let data = null;
+          try { data = JSON.parse(text); } catch (e) {}
+
+          if (!res.ok) {
+            const msg = (data && data.message) ? data.message : ("HTTP " + res.status);
+            throw new Error(msg);
+          }
+
+          ui.lastSyncTime = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+          updateBinInfoDisplay();
+          setSyncStatus("ok", "☁️ Synchronisé");
+          if (notify) showToast("Données envoyées vers le Cloud !");
+        } catch (err) {
+          setSyncStatus("error", "⚠️ Erreur envoi", err.message || "Sauvé uniquement en local");
+          if (notify) showToast("Erreur d'envoi Cloud : " + (err.message || "réseau"));
+        }
+      }
+
+      function updateURLWithBin() {
+        try {
+          if (window.location.protocol.startsWith("http") && ui.binId) {
+            const url = new URL(window.location.href);
+            url.searchParams.set("bin", ui.binId);
+            window.history.replaceState({}, "", url.toString());
+          }
+        } catch (e) {}
+      }
+
+      function updateBinInfoDisplay() {
+        const el = document.getElementById("binInfoText");
+        const quickInput = document.getElementById("quickBinInput");
+        if (quickInput && document.activeElement !== quickInput) {
+          quickInput.value = ui.binId || "";
+        }
+        if (!el) return;
+        const modeTxt = state.splitMeals ? "Plat + Dessert partagés" : "Repas complet (1 pers.)";
+        const timeTxt = ui.lastSyncTime ? " • Dernière sync : " + ui.lastSyncTime : "";
+        if (ui.binId) {
+          el.textContent = "Mode : " + modeTxt + " • Bin actif : " + ui.binId + timeTxt;
+        } else {
+          el.textContent = "Mode : " + modeTxt + " • Aucun Bin lié";
+        }
+      }
+
+      /* =========================================================
+         3. MOTEUR DE ROTATION (ÉCHANGE DE TOUR + ANTI-CONSÉCUTIVITÉ)
+         ========================================================= */
+      function getAbsencesOnDate(iso) {
+        return state.absences.filter(function (a) {
+          const end = a.end || a.start;
+          return iso >= a.start && iso <= end;
+        });
+      }
+
+      function getClosureOnDate(iso) {
+        return state.closures.find(function (c) {
+          const end = c.end || c.start;
+          return iso >= c.start && iso <= end;
+        }) || null;
+      }
+
+      function getEventOnDate(iso) {
+        return state.events.find(function (e) { return e.date === iso; }) || null;
+      }
+
+      function pickFromQueue(queue, participantMap, overrideId, absentIds, lastWeekIds, excludeThisWeekIds) {
+        if (queue.length === 0) return { status: "empty", person: null };
+
+        const headId = queue[0];
+        const headPerson = participantMap[headId];
+
+        if (overrideId && participantMap[overrideId]) {
+          const manualPerson = participantMap[overrideId];
+          const idxInQueue = queue.indexOf(overrideId);
+          if (idxInQueue !== -1) {
+            queue.splice(idxInQueue, 1);
+            queue.push(overrideId);
+          }
+          return {
+            status: "manual",
+            person: manualPerson,
+            scheduledPerson: headPerson
+          };
+        }
+
+        if (!absentIds.has(headId) && !excludeThisWeekIds.has(headId) && !lastWeekIds.has(headId)) {
+          queue.shift();
+          queue.push(headId);
+          return {
+            status: "normal",
+            person: headPerson
+          };
+        }
+
+        let chosenIdx = -1;
+        for (let i = 1; i < queue.length; i++) {
+          const cid = queue[i];
+          if (!absentIds.has(cid) && !excludeThisWeekIds.has(cid) && !lastWeekIds.has(cid)) {
+            chosenIdx = i;
+            break;
+          }
+        }
+
+        if (chosenIdx === -1) {
+          for (let i = 0; i < queue.length; i++) {
+            const cid = queue[i];
+            if (!absentIds.has(cid) && !excludeThisWeekIds.has(cid)) {
+              chosenIdx = i;
+              break;
+            }
+          }
+        }
+
+        if (chosenIdx !== -1) {
+          const chosenId = queue[chosenIdx];
+          const chosenPerson = participantMap[chosenId];
+
+          queue.splice(chosenIdx, 1);
+          queue.push(chosenId);
+
+          if (chosenId === headId) {
+            return {
+              status: "normal",
+              person: chosenPerson
+            };
+          }
+
+          return {
+            status: "auto",
+            person: chosenPerson,
+            replacedPerson: headPerson
+          };
+        }
+
+        return {
+          status: "absent",
+          person: null,
+          scheduledPerson: headPerson
+        };
+      }
+
+      function computeScheduleMap(untilISO) {
+        const map = {};
+        const start = getNextOrCurrentFriday(parseISO(state.startDate) || new Date());
+        const end = parseISO(untilISO);
+        if (!start || !end || start > end) return map;
+
+        const totalParticipants = state.participants.length;
+        const participantMap = {};
+        state.participants.forEach(function (p) {
+          participantMap[p.id] = p;
+        });
+
+        const mainQueue = state.participants.map(function (p) { return p.id; });
+        const dessertQueue = [];
+        if (totalParticipants > 0) {
+          const offset = Math.max(1, Math.floor(totalParticipants / 2));
+          for (let i = 0; i < totalParticipants; i++) {
+            dessertQueue.push(state.participants[(i + offset) % totalParticipants].id);
+          }
+        }
+
+        let lastWeekContributors = new Set();
+
+        for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 7)) {
+          const iso = toISO(d);
+          const dateAbsences = getAbsencesOnDate(iso);
+          const absentIds = new Set(dateAbsences.map(function (a) { return a.participantId; }));
+          const presentCount = state.participants.filter(function (p) { return !absentIds.has(p.id); }).length;
+
+          const closure = getClosureOnDate(iso);
+          if (closure) {
+            map[iso] = {
+              iso: iso,
+              type: "closed",
+              closure: closure,
+              reason: closure.reason || "Entreprise fermée",
+              presentCount: 0,
+              totalCount: totalParticipants,
+              absences: dateAbsences
+            };
+            continue;
+          }
+
+          const ev = getEventOnDate(iso);
+          if (ev) {
+            if (!ev.pauseRotation && mainQueue.length > 0) {
+              mainQueue.push(mainQueue.shift());
+              if (dessertQueue.length > 0) dessertQueue.push(dessertQueue.shift());
+            }
+            map[iso] = {
+              iso: iso,
+              type: "event",
+              event: ev,
+              title: ev.title,
+              pauseRotation: ev.pauseRotation !== false,
+              presentCount: presentCount,
+              totalCount: totalParticipants,
+              absences: dateAbsences
+            };
+            continue;
+          }
+
+          if (totalParticipants === 0) {
+            map[iso] = {
+              iso: iso,
+              type: "empty",
+              presentCount: 0,
+              totalCount: 0,
+              absences: dateAbsences
+            };
+            continue;
+          }
+
+          const thisWeekContributors = new Set();
+
+          const mainRole = pickFromQueue(
+            mainQueue,
+            participantMap,
+            state.overrides[iso],
+            absentIds,
+            lastWeekContributors,
+            thisWeekContributors
+          );
+
+          if (mainRole.person) {
+            thisWeekContributors.add(mainRole.person.id);
+          }
+
+          let dessertRole = null;
+          if (state.splitMeals && totalParticipants >= 2) {
+            dessertRole = pickFromQueue(
+              dessertQueue,
+              participantMap,
+              state.dessertOverrides[iso],
+              absentIds,
+              lastWeekContributors,
+              thisWeekContributors
+            );
+            if (dessertRole.person) {
+              thisWeekContributors.add(dessertRole.person.id);
+            }
+          }
+
+          lastWeekContributors = thisWeekContributors;
+
+          map[iso] = {
+            iso: iso,
+            type: "meal",
+            splitMeals: state.splitMeals && totalParticipants >= 2,
+            main: mainRole,
+            dessert: dessertRole,
+            presentCount: presentCount,
+            totalCount: totalParticipants,
+            absences: dateAbsences
+          };
+        }
+        return map;
+      }
+
+      /* =========================================================
+         4. RENDU DE L'INTERFACE & LISTES DÉTAILLÉES
+         ========================================================= */
+      function renderAll() {
+        updatePermissionsUI();
+        updateBadges();
+        updateBinInfoDisplay();
+        renderNextFriday();
+        renderCalendar();
+        renderContributionCounter();
+        renderList();
+        renderParticipants();
+        renderAbsences();
+        renderClosuresAndEvents();
+      }
+
+      function updatePermissionsUI() {
+        const modeBtn = document.getElementById("btnModeToggle");
+        if (modeBtn) {
+          modeBtn.textContent = ui.isAdmin ? "🔓 Admin" : "🔒 Collègue";
+          modeBtn.className = "btn btn-sm " + (ui.isAdmin ? "btn-primary" : "");
+        }
+        document.querySelectorAll(".admin-only").forEach(function (el) {
+          el.style.display = ui.isAdmin ? "" : "none";
+        });
+        const guestFooter = document.getElementById("guestSettingsFooter");
+        if (guestFooter) {
+          guestFooter.style.display = ui.isAdmin ? "none" : "flex";
+        }
+        const pLock = document.getElementById("participantsLockBanner");
+        const cLock = document.getElementById("closuresLockBanner");
+        if (pLock) pLock.style.display = ui.isAdmin ? "none" : "flex";
+        if (cLock) cLock.style.display = ui.isAdmin ? "none" : "flex";
+
+        const legend = document.getElementById("calLegend");
+        if (legend) {
+          legend.textContent = state.splitMeals
+            ? "🍝 Plat • 🍰 Dessert • 👥 X/Y = présents • ↻ Échange de tour • ✋ Manuel • ✨ Événement"
+            : "👥 X/Y = présents • ↻ Échange de tour • ✋ Choix manuel • ✨ Événement";
+        }
+      }
+
+      function updateBadges() {
+        document.getElementById("badgeParticipants").textContent = state.participants.length;
+        document.getElementById("badgeAbsences").textContent = state.absences.length;
+        document.getElementById("badgeClosures").textContent = state.closures.length + state.events.length;
+
+        const absTitle = document.getElementById("absencesCountTitle");
+        const evTitle = document.getElementById("eventsCountTitle");
+        const clTitle = document.getElementById("closuresCountTitle");
+        if (absTitle) absTitle.textContent = state.absences.length;
+        if (evTitle) evTitle.textContent = state.events.length;
+        if (clTitle) clTitle.textContent = state.closures.length;
+      }
+
+      function renderRoleChip(roleObj, prefixIcon) {
+        if (!roleObj || !roleObj.person) {
+          return '<span class="badge badge-closed">' + (prefixIcon ? prefixIcon + ' ' : '') + 'Aucun disponible</span>';
+        }
+        const p = roleObj.person;
+        const modTag = roleObj.status === "auto" ? " ↻" : roleObj.status === "manual" ? " ✋" : "";
+        return (
+          '<span class="role-chip">' +
+            (prefixIcon ? '<span>' + prefixIcon + '</span>' : '') +
+            '<span class="avatar" style="background:' + p.color + '">' + escapeHTML(p.name.charAt(0).toUpperCase()) + '</span>' +
+            '<span>' + escapeHTML(p.name) + modTag + '</span>' +
+          '</span>'
+        );
+      }
+
+      function renderNextFriday() {
+        const box = document.getElementById("nextFridayBox");
+        if (!box) return;
+        const todayFri = getNextOrCurrentFriday(new Date());
+        const targetISO = toISO(todayFri);
+        const endCalc = new Date(todayFri);
+        endCalc.setDate(endCalc.getDate() + 14);
+        const map = computeScheduleMap(toISO(endCalc));
+        const info = map[targetISO];
+
+        let rightHTML = "";
+        let subNotes = [];
+
+        if (!info || info.type === "empty") {
+          rightHTML = '<span class="muted">Aucun participant configuré</span>';
+        } else if (info.type === "closed") {
+          rightHTML = '<span class="badge badge-closed">🏢 ' + escapeHTML(info.reason) + '</span>';
+        } else if (info.type === "event") {
+          rightHTML = '<span class="badge badge-event">✨ ' + escapeHTML(info.title) + '</span>' +
+                      '<span class="attendance-pill">👥 ' + info.presentCount + '/' + info.totalCount + ' présents</span>';
+        } else if (info.type === "meal") {
+          if (info.splitMeals) {
+            rightHTML =
+              renderRoleChip(info.main, "🍝") +
+              renderRoleChip(info.dessert, "🍰") +
+              '<span class="attendance-pill">👥 ' + info.presentCount + '/' + info.totalCount + ' présents</span>';
+            if (info.main.status === "auto" && info.main.replacedPerson) {
+              subNotes.push("🍝 ↻ échange avec " + info.main.replacedPerson.name);
+            }
+            if (info.dessert && info.dessert.status === "auto" && info.dessert.replacedPerson) {
+              subNotes.push("🍰 ↻ échange avec " + info.dessert.replacedPerson.name);
+            }
+          } else {
+            rightHTML =
+              renderRoleChip(info.main, "") +
+              '<span class="attendance-pill">👥 ' + info.presentCount + '/' + info.totalCount + ' présents</span>';
+            if (info.main.status === "auto" && info.main.replacedPerson) {
+              subNotes.push("↻ Échange de tour avec " + info.main.replacedPerson.name + " (reprendra sa place)");
+            }
+            if (info.main.status === "manual") subNotes.push("✋ Choix manuel");
+          }
+        }
+
+        const subHTML = subNotes.length > 0
+          ? '<div class="muted" style="margin-top:5px;">' + escapeHTML(subNotes.join(" • ")) + '</div>'
+          : '';
+
+        box.innerHTML =
+          '<div class="next-label">PROCHAIN VENDREDI</div>' +
+          '<div class="next-row">' +
+            '<div class="next-main">' +
+              '<span>' + escapeHTML(formatFrenchDate(targetISO)) + ' :</span>' +
+              rightHTML +
+            '</div>' +
+            '<button type="button" class="btn btn-sm" onclick="window.App.openDayModal(\'' + targetISO + '\')">' + (ui.isAdmin ? '✏️ Modifier' : '👁️ Détails') + '</button>' +
+          '</div>' + subHTML;
+      }
+
+      function renderCalendar() {
+        const year = ui.calYear;
+        const month = ui.calMonth;
+        const label = new Date(year, month, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+        document.getElementById("calMonthLabel").textContent = label;
+
+        const firstDay = new Date(year, month, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const gridStart = new Date(year, month, 1 - startOffset, 12, 0, 0);
+        const gridEnd = new Date(gridStart);
+        gridEnd.setDate(gridEnd.getDate() + 41);
+
+        const scheduleMap = computeScheduleMap(toISO(gridEnd));
+        const todayISO = toISO(new Date());
+        const startRotISO = toISO(getNextOrCurrentFriday(parseISO(state.startDate) || new Date()));
+
+        let html = "";
+        for (let i = 0; i < 42; i++) {
+          const d = new Date(gridStart);
+          d.setDate(d.getDate() + i);
+          const iso = toISO(d);
+          const isOther = d.getMonth() !== month;
+          const isToday = iso === todayISO;
+          const isFriday = d.getDay() === 5;
+
+          let classes = "cal-cell";
+          if (isOther) classes += " other-month";
+          if (isToday) classes += " is-today";
+          if (isFriday) classes += " is-friday";
+
+          let inner = '<div class="cal-day-num">' + d.getDate() + '</div>';
+
+          if (isFriday) {
+            const info = scheduleMap[iso];
+            const closure = getClosureOnDate(iso);
+            const ev = getEventOnDate(iso);
+
+            if (closure || (info && info.type === "closed")) {
+              const reason = closure ? (closure.reason || "Fermé") : info.reason;
+              inner += '<div class="cal-pills-stack"><span class="cal-pill closed" title="' + escapeHTML(reason) + '">Fermé</span></div>';
+            } else if (ev || (info && info.type === "event")) {
+              const title = ev ? ev.title : info.title;
+              inner += '<div class="cal-pills-stack"><span class="cal-pill event">✨ ' + escapeHTML(title) + '</span></div>';
+              if (info) inner += '<div class="cal-count">👥 ' + info.presentCount + '/' + info.totalCount + '</div>';
+            } else if (iso < startRotISO && !info) {
+              inner += '<div class="muted" style="font-size:0.65rem;text-align:center;">Avant début</div>';
+            } else if (info && info.type === "meal") {
+              let pills = '<div class="cal-pills-stack">';
+              if (info.splitMeals) {
+                if (info.main && info.main.person) {
+                  const mMod = info.main.status === "auto" ? " ↻" : info.main.status === "manual" ? " ✋" : "";
+                  pills += '<span class="cal-pill" style="background:' + info.main.person.color + '">🍝 ' + escapeHTML(info.main.person.name) + mMod + '</span>';
+                } else {
+                  pills += '<span class="cal-pill closed">🍝 Absent</span>';
+                }
+                if (info.dessert && info.dessert.person) {
+                  const dMod = info.dessert.status === "auto" ? " ↻" : info.dessert.status === "manual" ? " ✋" : "";
+                  pills += '<span class="cal-pill" style="background:' + info.dessert.person.color + '">🍰 ' + escapeHTML(info.dessert.person.name) + dMod + '</span>';
+                } else {
+                  pills += '<span class="cal-pill closed">🍰 Absent</span>';
+                }
+              } else {
+                if (info.main && info.main.person) {
+                  const mod = info.main.status === "auto" ? "↻ " : info.main.status === "manual" ? "✋ " : "";
+                  pills += '<span class="cal-pill" style="background:' + info.main.person.color + '">' + mod + escapeHTML(info.main.person.name) + '</span>';
+                } else {
+                  pills += '<span class="cal-pill closed">0 présent</span>';
+                }
+              }
+              pills += '</div>';
+              inner += pills;
+              inner += '<div class="cal-count">👥 ' + info.presentCount + '/' + info.totalCount + '</div>';
+            }
+          }
+
+          const clickAttr = isFriday ? ' onclick="window.App.openDayModal(\'' + iso + '\')"' : '';
+          html += '<div class="' + classes + '"' + clickAttr + '>' + inner + '</div>';
+        }
+
+        document.getElementById("calGrid").innerHTML = html;
+      }
+
+      /* COMPTEUR DISCRET EN DESSOUS DU CALENDRIER */
+      function renderContributionCounter() {
+        const box = document.getElementById("contributionCounterBox");
+        if (!box) return;
+
+        if (state.participants.length === 0) {
+          box.style.display = "none";
+          return;
+        }
+        box.style.display = "block";
+
+        const todayISO = toISO(new Date());
+        const map = computeScheduleMap(todayISO);
+
+        const stats = {};
+        state.participants.forEach(function (p) {
+          stats[p.id] = { main: 0, dessert: 0, full: 0 };
+        });
+
+        let countedFridays = 0;
+        Object.keys(map).sort().forEach(function (iso) {
+          if (iso > todayISO) return;
+          const info = map[iso];
+          if (!info || info.type !== "meal") return;
+          countedFridays++;
+          if (info.splitMeals) {
+            if (info.main && info.main.person && stats[info.main.person.id]) {
+              stats[info.main.person.id].main++;
+            }
+            if (info.dessert && info.dessert.person && stats[info.dessert.person.id]) {
+              stats[info.dessert.person.id].dessert++;
+            }
+          } else {
+            if (info.main && info.main.person && stats[info.main.person.id]) {
+              stats[info.main.person.id].full++;
+            }
+          }
+        });
+
+        const chipsHTML = state.participants.map(function (p) {
+          const st = stats[p.id];
+          const valText = state.splitMeals
+            ? "🍝 " + st.main + " • 🍰 " + st.dessert
+            : st.full + " repas";
+
+          return (
+            '<div class="counter-chip">' +
+              '<span class="counter-chip-dot" style="background:' + p.color + '">' + escapeHTML(p.name.charAt(0).toUpperCase()) + '</span>' +
+              '<span class="counter-chip-name">' + escapeHTML(p.name) + '</span>' +
+              '<span class="counter-chip-val">' + valText + '</span>' +
+            '</div>'
+          );
+        }).join("");
+
+        const subtitle = countedFridays > 0
+          ? countedFridays + " vendredi" + (countedFridays > 1 ? "s" : "") + " passé" + (countedFridays > 1 ? "s" : "")
+          : "Démarre le " + formatFrenchDate(toISO(getNextOrCurrentFriday(parseISO(state.startDate) || new Date())));
+
+        box.innerHTML =
+          '<div class="counter-header">' +
+            '<span>📊 Bilan des apports</span>' +
+            '<span>' + escapeHTML(subtitle) + '</span>' +
+          '</div>' +
+          '<div class="counter-chips">' + chipsHTML + '</div>';
+      }
+
+      function renderList() {
+        const start = getNextOrCurrentFriday(new Date());
+        const end = new Date(start);
+        end.setDate(end.getDate() + 25 * 7);
+        const map = computeScheduleMap(toISO(end));
+
+        let html = "";
+        for (let i = 0; i < 26; i++) {
+          const d = new Date(start);
+          d.setDate(d.getDate() + i * 7);
+          const iso = toISO(d);
+          const info = map[iso];
+
+          let badgeHTML = "";
+          let subHTML = "";
+
+          if (!info || info.type === "empty") {
+            badgeHTML = '<span class="muted">Non défini</span>';
+          } else if (info.type === "closed") {
+            badgeHTML = '<span class="badge badge-closed">🏢 ' + escapeHTML(info.reason) + '</span>';
+          } else if (info.type === "event") {
+            badgeHTML = '<span class="badge badge-event">✨ ' + escapeHTML(info.title) + '</span>';
+            subHTML = '<div class="list-sub">👥 ' + info.presentCount + ' / ' + info.totalCount + ' présents</div>';
+          } else if (info.type === "meal") {
+            if (info.splitMeals) {
+              badgeHTML = '<div class="list-roles">' + renderRoleChip(info.main, "🍝") + renderRoleChip(info.dessert, "🍰") + '</div>';
+              let notes = ['👥 ' + info.presentCount + '/' + info.totalCount + ' présents'];
+              if (info.main.status === "auto" && info.main.replacedPerson) notes.push("🍝 ↻ échange avec " + info.main.replacedPerson.name);
+              if (info.dessert && info.dessert.status === "auto" && info.dessert.replacedPerson) notes.push("🍰 ↻ échange avec " + info.dessert.replacedPerson.name);
+              subHTML = '<div class="list-sub">' + escapeHTML(notes.join(" • ")) + '</div>';
+            } else {
+              badgeHTML = renderRoleChip(info.main, "");
+              let notes = ['👥 ' + info.presentCount + '/' + info.totalCount + ' présents'];
+              if (info.main.status === "auto" && info.main.replacedPerson) notes.push('↻ échange avec ' + info.main.replacedPerson.name);
+              if (info.main.status === "manual") notes.push('✋ manuel');
+              subHTML = '<div class="list-sub">' + escapeHTML(notes.join(" • ")) + '</div>';
+            }
+          }
+
+          html +=
+            '<div class="list-item" onclick="window.App.openDayModal(\'' + iso + '\')">' +
+              '<div>' +
+                '<div class="list-date">' + escapeHTML(formatFrenchDate(iso)) + '</div>' +
+                subHTML +
+              '</div>' +
+              '<div>' + badgeHTML + '</div>' +
+            '</div>';
+        }
+        document.getElementById("fridayList").innerHTML = html;
+      }
+
+      function renderParticipants() {
+        const startInput = document.getElementById("startDateInput");
+        if (startInput) startInput.value = state.startDate;
+        document.getElementById("participantCountTitle").textContent = state.participants.length;
+
+        const list = document.getElementById("participantsList");
+        if (state.participants.length === 0) {
+          list.innerHTML = '<p class="muted">Aucun participant enregistré pour le moment.</p>';
+        } else {
+          list.innerHTML = state.participants.map(function (p, idx) {
+            const controls = ui.isAdmin ? (
+              '<div style="display:flex;gap:4px;">' +
+                '<button type="button" class="btn btn-sm" ' + (idx === 0 ? 'disabled' : '') + ' onclick="window.App.moveParticipant(' + idx + ',-1)">↑</button>' +
+                '<button type="button" class="btn btn-sm" ' + (idx === state.participants.length - 1 ? 'disabled' : '') + ' onclick="window.App.moveParticipant(' + idx + ',1)">↓</button>' +
+                '<button type="button" class="btn btn-sm btn-danger" onclick="window.App.removeParticipant(\'' + escapeHTML(p.id) + '\')">✕</button>' +
+              '</div>'
+            ) : '';
+
+            return (
+              '<div class="item-row">' +
+                '<div style="display:flex;align-items:center;gap:8px;font-weight:700;">' +
+                  '<span class="muted" style="width:20px;">#' + (idx + 1) + '</span>' +
+                  '<span class="avatar" style="background:' + p.color + '">' + escapeHTML(p.name.charAt(0).toUpperCase()) + '</span>' +
+                  '<span>' + escapeHTML(p.name) + '</span>' +
+                '</div>' +
+                controls +
+              '</div>'
+            );
+          }).join("");
+        }
+
+        const sel = document.getElementById("absencePerson");
+        if (sel) {
+          sel.innerHTML = state.participants.length
+            ? state.participants.map(function (p) { return '<option value="' + escapeHTML(p.id) + '">' + escapeHTML(p.name) + '</option>'; }).join("")
+            : '<option value="">Ajoutez d\'abord des participants</option>';
+        }
+      }
+
+      function renderAbsences() {
+        const list = document.getElementById("absencesList");
+        if (!list) return;
+        if (state.absences.length === 0) {
+          list.innerHTML = '<p class="muted">Aucune absence déclarée.</p>';
+          return;
+        }
+        const sorted = state.absences.slice().sort(function (a, b) { return a.start.localeCompare(b.start); });
+        list.innerHTML = sorted.map(function (a) {
+          const person = state.participants.find(function (p) { return p.id === a.participantId; });
+          const name = person ? person.name : "Participant inconnu";
+          const color = person ? person.color : "#64748b";
+          const period = (a.end && a.end !== a.start)
+            ? "Du " + formatFrenchDate(a.start) + " au " + formatFrenchDate(a.end)
+            : "Le " + formatFrenchDate(a.start);
+
+          return (
+            '<div class="item-row clickable-record" onclick="window.App.openRecordDetail(\'absence\', \'' + escapeHTML(a.id) + '\')">' +
+              '<div class="record-main">' +
+                '<div style="display:flex;align-items:center;gap:7px;font-weight:700;">' +
+                  '<span class="avatar" style="background:' + color + '">' + escapeHTML(name.charAt(0).toUpperCase()) + '</span>' +
+                  '<span>' + escapeHTML(name) + '</span>' +
+                  (a.reason ? '<span class="badge badge-info">' + escapeHTML(a.reason) + '</span>' : '') +
+                '</div>' +
+                '<div class="muted" style="margin-top:3px;">' + escapeHTML(period) + '</div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:6px;">' +
+                '<button type="button" class="btn btn-sm" onclick="event.stopPropagation(); window.App.openRecordDetail(\'absence\', \'' + escapeHTML(a.id) + '\')" title="Détail">👁️</button>' +
+                '<button type="button" class="btn btn-sm btn-danger" onclick="event.stopPropagation(); window.App.removeAbsence(\'' + escapeHTML(a.id) + '\')" title="Supprimer">✕</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderClosuresAndEvents() {
+        const evList = document.getElementById("eventsList");
+        if (evList) {
+          if (state.events.length === 0) {
+            evList.innerHTML = '<p class="muted">Aucun événement spécial programmé.</p>';
+          } else {
+            const sortedEv = state.events.slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
+            evList.innerHTML = sortedEv.map(function (e) {
+              const delBtn = ui.isAdmin
+                ? '<button type="button" class="btn btn-sm btn-danger" onclick="event.stopPropagation(); window.App.removeEvent(\'' + escapeHTML(e.id) + '\')" title="Supprimer">✕</button>'
+                : '';
+
+              return (
+                '<div class="item-row clickable-record" onclick="window.App.openRecordDetail(\'event\', \'' + escapeHTML(e.id) + '\')">' +
+                  '<div class="record-main">' +
+                    '<div style="font-weight:700;">✨ ' + escapeHTML(e.title) + '</div>' +
+                    '<div class="muted">' + escapeHTML(formatFrenchDate(e.date)) + (e.pauseRotation !== false ? " • Rotation décalée" : " • Tour compté") + '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;align-items:center;gap:6px;">' +
+                    '<button type="button" class="btn btn-sm" onclick="event.stopPropagation(); window.App.openRecordDetail(\'event\', \'' + escapeHTML(e.id) + '\')" title="Détail">👁️</button>' +
+                    delBtn +
+                  '</div>' +
+                '</div>'
+              );
+            }).join("");
+          }
+        }
+
+        const clList = document.getElementById("closuresList");
+        if (clList) {
+          if (state.closures.length === 0) {
+            clList.innerHTML = '<p class="muted">Aucune fermeture enregistrée.</p>';
+          } else {
+            const sortedCl = state.closures.slice().sort(function (a, b) { return a.start.localeCompare(b.start); });
+            clList.innerHTML = sortedCl.map(function (c) {
+              const period = (c.end && c.end !== c.start)
+                ? "Du " + formatFrenchDate(c.start) + " au " + formatFrenchDate(c.end)
+                : "Le " + formatFrenchDate(c.start);
+              const delBtn = ui.isAdmin
+                ? '<button type="button" class="btn btn-sm btn-danger" onclick="event.stopPropagation(); window.App.removeClosure(\'' + escapeHTML(c.id) + '\')" title="Supprimer">✕</button>'
+                : '';
+
+              return (
+                '<div class="item-row clickable-record" onclick="window.App.openRecordDetail(\'closure\', \'' + escapeHTML(c.id) + '\')">' +
+                  '<div class="record-main">' +
+                    '<div style="font-weight:700;">🏢 ' + escapeHTML(c.reason || "Fermeture entreprise") + '</div>' +
+                    '<div class="muted">' + escapeHTML(period) + '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;align-items:center;gap:6px;">' +
+                    '<button type="button" class="btn btn-sm" onclick="event.stopPropagation(); window.App.openRecordDetail(\'closure\', \'' + escapeHTML(c.id) + '\')" title="Détail">👁️</button>' +
+                    delBtn +
+                  '</div>' +
+                '</div>'
+              );
+            }).join("");
+          }
+        }
+      }
+
+      /* =========================================================
+         5. API GLOBALE window.App
+         ========================================================= */
+      window.App = {
+        switchTab: function (tabName) {
+          if (!tabName) return;
+          ui.activeTab = tabName;
+          document.querySelectorAll(".tab-btn").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+          });
+          document.querySelectorAll(".tab-panel").forEach(function (p) {
+            p.classList.toggle("active", p.id === "tab-" + tabName);
+          });
+          try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
+        },
+
+        setView: function (mode) {
+          ui.viewMode = mode;
+          document.getElementById("btnViewCal").classList.toggle("active", mode === "calendar");
+          document.getElementById("btnViewList").classList.toggle("active", mode === "list");
+          document.getElementById("calendarViewContainer").style.display = mode === "calendar" ? "block" : "none";
+          document.getElementById("listViewContainer").style.display = mode === "list" ? "block" : "none";
+        },
+
+        changeMonth: function (delta) {
+          const d = new Date(ui.calYear, ui.calMonth + delta, 1);
+          ui.calYear = d.getFullYear();
+          ui.calMonth = d.getMonth();
+          renderCalendar();
+        },
+
+        goToday: function () {
+          const now = new Date();
+          ui.calYear = now.getFullYear();
+          ui.calMonth = now.getMonth();
+          renderCalendar();
+        },
+
+        toggleTheme: function () {
+          const isDark = document.documentElement.classList.contains("dark");
+          applyTheme(isDark ? "light" : "dark");
+        },
+
+        closeModal: function (id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove("open");
+        },
+
+        toggleAdminModal: function () {
+          if (ui.isAdmin) {
+            ui.isAdmin = false;
+            try { sessionStorage.removeItem(STORAGE_ADMIN_KEY); } catch (e) {}
+            renderAll();
+            showToast("Mode Collègue activé");
+          } else {
+            document.getElementById("adminPinInput").value = "";
+            document.getElementById("adminModal").classList.add("open");
+            setTimeout(function () { document.getElementById("adminPinInput").focus(); }, 60);
+          }
+        },
+
+        verifyAdminPin: function () {
+          const val = document.getElementById("adminPinInput").value.trim();
+          if (val === state.adminPin) {
+            ui.isAdmin = true;
+            try { sessionStorage.setItem(STORAGE_ADMIN_KEY, "1"); } catch (e) {}
+            this.closeModal("adminModal");
+            renderAll();
+            showToast("Mode Administrateur déverrouillé");
+          } else {
+            showToast("Code PIN incorrect");
+          }
+        },
+
+        openSettingsModal: function () {
+          updateBinInfoDisplay();
+          document.getElementById("quickBinInput").value = ui.binId || "";
+          if (ui.isAdmin) {
+            document.getElementById("splitMealsSelect").value = state.splitMeals ? "true" : "false";
+            document.getElementById("newPinInput").value = state.adminPin;
+          }
+          document.getElementById("settingsModal").classList.add("open");
+        },
+
+        connectBinId: async function () {
+          const raw = document.getElementById("quickBinInput").value;
+          const cleaned = sanitizeBinId(raw);
+          if (!cleaned) {
+            showToast("Veuillez saisir un ID JSONBin valide");
+            return;
+          }
+          ui.binId = cleaned;
+          saveLocal();
+          updateURLWithBin();
+          updateBinInfoDisplay();
+          await syncFromCloud(true);
+        },
+
+        saveSettings: async function () {
+          if (!ui.isAdmin) return;
+          state.splitMeals = document.getElementById("splitMealsSelect").value === "true";
+          const newPin = document.getElementById("newPinInput").value.trim();
+          const newBin = sanitizeBinId(document.getElementById("quickBinInput").value);
+          if (newPin) state.adminPin = newPin;
+
+          if (newBin && newBin !== ui.binId) {
+            ui.binId = newBin;
+            saveLocal();
+            updateURLWithBin();
+            renderAll();
+            await syncFromCloud(true);
+          } else {
+            renderAll();
+            await pushToCloud(true);
+          }
+          this.closeModal("settingsModal");
+        },
+
+        syncFromCloud: function (notify) {
+          return syncFromCloud(notify);
+        },
+
+        pushToCloud: function (notify) {
+          return pushToCloud(notify);
+        },
+
+        addParticipant: async function () {
+          if (!ui.isAdmin) return;
+          const input = document.getElementById("newParticipantName");
+          const name = input.value.trim();
+          if (!name) return;
+          const color = PALETTE[state.participants.length % PALETTE.length];
+          state.participants.push({
+            id: "p_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+            name: name,
+            color: color
+          });
+          input.value = "";
+          renderAll();
+          await pushToCloud(false);
+          showToast(name + " ajouté(e)");
+        },
+
+        moveParticipant: async function (index, dir) {
+          if (!ui.isAdmin) return;
+          const target = index + dir;
+          if (target < 0 || target >= state.participants.length) return;
+          const tmp = state.participants[index];
+          state.participants[index] = state.participants[target];
+          state.participants[target] = tmp;
+          renderAll();
+          await pushToCloud(false);
+        },
+
+        removeParticipant: async function (id) {
+          if (!ui.isAdmin) return;
+          state.participants = state.participants.filter(function (p) { return p.id !== id; });
+          renderAll();
+          await pushToCloud(false);
+          showToast("Participant retiré");
+        },
+
+        updateStartDate: async function (val) {
+          if (!ui.isAdmin || !val) return;
+          state.startDate = val;
+          renderAll();
+          await pushToCloud(false);
+        },
+
+        addAbsence: async function () {
+          const personId = document.getElementById("absencePerson").value;
+          const start = document.getElementById("absenceStart").value;
+          const end = document.getElementById("absenceEnd").value || start;
+          const reason = document.getElementById("absenceReason").value.trim();
+          if (!personId || !start) {
+            showToast("Choisissez un participant et une date");
+            return;
+          }
+          state.absences.push({
+            id: "abs_" + Date.now(),
+            participantId: personId,
+            start: start,
+            end: end < start ? start : end,
+            reason: reason
+          });
+          document.getElementById("absenceReason").value = "";
+          document.getElementById("absenceEnd").value = "";
+          renderAll();
+          await pushToCloud(false);
+          showToast("Absence enregistrée — échange calculé");
+        },
+
+        removeAbsence: async function (id) {
+          state.absences = state.absences.filter(function (a) { return a.id !== id; });
+          this.closeModal("dayModal");
+          renderAll();
+          await pushToCloud(false);
+          showToast("Absence supprimée");
+        },
+
+        addEvent: async function () {
+          if (!ui.isAdmin) return;
+          const date = document.getElementById("eventDate").value;
+          const title = document.getElementById("eventTitle").value.trim();
+          const pause = document.getElementById("eventPauseRotation").value === "true";
+          if (!date || !title) {
+            showToast("Renseignez la date et le titre");
+            return;
+          }
+          state.events = state.events.filter(function (e) { return e.date !== date; });
+          state.events.push({
+            id: "ev_" + Date.now(),
+            date: date,
+            title: title,
+            pauseRotation: pause
+          });
+          document.getElementById("eventTitle").value = "";
+          renderAll();
+          await pushToCloud(false);
+          showToast("Événement ajouté");
+        },
+
+        removeEvent: async function (id) {
+          if (!ui.isAdmin) return;
+          state.events = state.events.filter(function (e) { return e.id !== id; });
+          this.closeModal("dayModal");
+          renderAll();
+          await pushToCloud(false);
+          showToast("Événement supprimé");
+        },
+
+        addClosure: async function () {
+          if (!ui.isAdmin) return;
+          const start = document.getElementById("closureStart").value;
+          const end = document.getElementById("closureEnd").value || start;
+          const reason = document.getElementById("closureReason").value.trim() || "Entreprise fermée";
+          if (!start) {
+            showToast("Choisissez une date de fermeture");
+            return;
+          }
+          state.closures.push({
+            id: "cl_" + Date.now(),
+            start: start,
+            end: end < start ? start : end,
+            reason: reason
+          });
+          document.getElementById("closureReason").value = "";
+          document.getElementById("closureEnd").value = "";
+          renderAll();
+          await pushToCloud(false);
+          showToast("Fermeture enregistrée");
+        },
+
+        removeClosure: async function (id) {
+          if (!ui.isAdmin) return;
+          state.closures = state.closures.filter(function (c) { return c.id !== id; });
+          this.closeModal("dayModal");
+          renderAll();
+          await pushToCloud(false);
+          showToast("Fermeture supprimée");
+        },
+
+        /* DÉTAIL D'UNE ABSENCE, D'UN ÉVÉNEMENT OU D'UNE FERMETURE ENREGISTRÉE */
+        openRecordDetail: function (kind, id) {
+          const titleEl = document.getElementById("dayModalTitle");
+          const bodyEl = document.getElementById("dayModalContent");
+
+          if (kind === "absence") {
+            const abs = state.absences.find(function (a) { return a.id === id; });
+            if (!abs) return;
+            const person = state.participants.find(function (p) { return p.id === abs.participantId; });
+            const name = person ? person.name : "Participant inconnu";
+            const end = abs.end || abs.start;
+
+            titleEl.textContent = "🏖️ Détail de l'absence";
+            bodyEl.innerHTML =
+              '<div class="detail-box">' +
+                '<div class="detail-line"><strong>Participant :</strong> ' + escapeHTML(name) + '</div>' +
+                '<div class="detail-line"><strong>Début :</strong> ' + escapeHTML(formatFrenchDate(abs.start)) + '</div>' +
+                '<div class="detail-line"><strong>Fin :</strong> ' + escapeHTML(formatFrenchDate(end)) + '</div>' +
+                '<div class="detail-line"><strong>Motif :</strong> ' + escapeHTML(abs.reason || "Aucun motif précisé") + '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+                '<button type="button" class="btn btn-danger" onclick="window.App.removeAbsence(\'' + escapeHTML(abs.id) + '\')">🗑️ Supprimer cette absence</button>' +
+                '<button type="button" class="btn" onclick="window.App.closeModal(\'dayModal\')">Fermer</button>' +
+              '</div>';
+            document.getElementById("dayModal").classList.add("open");
+            return;
+          }
+
+          if (kind === "event") {
+            const ev = state.events.find(function (e) { return e.id === id; });
+            if (!ev) return;
+            const dateAbs = getAbsencesOnDate(ev.date);
+            const present = Math.max(0, state.participants.length - dateAbs.length);
+
+            titleEl.textContent = "✨ Détail de l'événement spécial";
+            bodyEl.innerHTML =
+              '<div class="detail-box">' +
+                '<div class="detail-line"><strong>Événement :</strong> ' + escapeHTML(ev.title) + '</div>' +
+                '<div class="detail-line"><strong>Date :</strong> ' + escapeHTML(formatFrenchDate(ev.date)) + '</div>' +
+                '<div class="detail-line"><strong>Impact rotation :</strong> ' + (ev.pauseRotation !== false ? "Rotation mise en pause (tour décalé)" : "Compte comme un tour passé") + '</div>' +
+                '<div class="detail-line"><strong>Effectif prévu :</strong> 👥 ' + present + ' / ' + state.participants.length + ' présents</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+                (ui.isAdmin ? '<button type="button" class="btn btn-danger" onclick="window.App.removeEvent(\'' + escapeHTML(ev.id) + '\')">🗑️ Supprimer</button>' : '') +
+                '<button type="button" class="btn" onclick="window.App.closeModal(\'dayModal\')">Fermer</button>' +
+              '</div>';
+            document.getElementById("dayModal").classList.add("open");
+            return;
+          }
+
+          if (kind === "closure") {
+            const cl = state.closures.find(function (c) { return c.id === id; });
+            if (!cl) return;
+            const end = cl.end || cl.start;
+
+            titleEl.textContent = "🏢 Détail de la fermeture";
+            bodyEl.innerHTML =
+              '<div class="detail-box">' +
+                '<div class="detail-line"><strong>Motif :</strong> ' + escapeHTML(cl.reason || "Entreprise fermée") + '</div>' +
+                '<div class="detail-line"><strong>Début :</strong> ' + escapeHTML(formatFrenchDate(cl.start)) + '</div>' +
+                '<div class="detail-line"><strong>Fin :</strong> ' + escapeHTML(formatFrenchDate(end)) + '</div>' +
+                '<div class="detail-line"><strong>Impact rotation :</strong> Rotation automatiquement mise en pause</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+                (ui.isAdmin ? '<button type="button" class="btn btn-danger" onclick="window.App.removeClosure(\'' + escapeHTML(cl.id) + '\')">🗑️ Supprimer</button>' : '') +
+                '<button type="button" class="btn" onclick="window.App.closeModal(\'dayModal\')">Fermer</button>' +
+              '</div>';
+            document.getElementById("dayModal").classList.add("open");
+          }
+        },
+
+        /* DÉTAIL COMPLET D'UN VENDREDI (CALENDRIER / LISTE / PROCHAIN VENDREDI) */
+        openDayModal: function (iso) {
+          const map = computeScheduleMap(iso);
+          const info = map[iso];
+          const directClosure = getClosureOnDate(iso);
+          const directEvent = getEventOnDate(iso);
+          const directAbsences = getAbsencesOnDate(iso);
+
+          document.getElementById("dayModalTitle").textContent = formatFrenchDate(iso);
+
+          const absDetails = directAbsences.map(function (a) {
+            const p = state.participants.find(function (x) { return x.id === a.participantId; });
+            return (p ? p.name : "Participant") + (a.reason ? " — " + a.reason : "");
+          });
+
+          let statusBlock = '<div class="detail-box">';
+          if (directClosure || (info && info.type === "closed")) {
+            const reason = directClosure ? (directClosure.reason || "Entreprise fermée") : info.reason;
+            statusBlock += '<div class="detail-line"><span class="badge badge-closed">🏢 ' + escapeHTML(reason) + '</span></div>';
+            statusBlock += '<div class="detail-line muted">Aucun repas prévu : la rotation est mise en pause.</div>';
+          } else if (directEvent || (info && info.type === "event")) {
+            const title = directEvent ? directEvent.title : info.title;
+            const pauseTxt = (directEvent ? directEvent.pauseRotation !== false : info.pauseRotation)
+              ? "Rotation mise en pause"
+              : "Tour compté";
+            const pres = info ? info.presentCount : Math.max(0, state.participants.length - directAbsences.length);
+            statusBlock += '<div class="detail-line"><span class="badge badge-event">✨ ' + escapeHTML(title) + '</span></div>';
+            statusBlock += '<div class="detail-line"><strong>Rotation :</strong> ' + pauseTxt + '</div>';
+            statusBlock += '<div class="detail-line"><strong>Effectif prévu :</strong> 👥 ' + pres + ' / ' + state.participants.length + ' présents</div>';
+          } else if (!info || info.type === "empty") {
+            statusBlock += '<div class="detail-line muted">Aucun participant configuré ou date antérieure au début de rotation.</div>';
+          } else if (info.type === "meal") {
+            if (info.splitMeals) {
+              const mainName = info.main && info.main.person ? info.main.person.name : "Aucun disponible";
+              const dessertName = info.dessert && info.dessert.person ? info.dessert.person.name : "Aucun disponible";
+              statusBlock += '<div class="detail-line"><strong>🍝 Plat :</strong> ' + escapeHTML(mainName) +
+                (info.main.status === "auto" && info.main.replacedPerson
+                  ? ' <span class="muted">(↻ échange avec ' + escapeHTML(info.main.replacedPerson.name) + ')</span>'
+                  : '') + '</div>';
+              statusBlock += '<div class="detail-line"><strong>🍰 Dessert :</strong> ' + escapeHTML(dessertName) +
+                (info.dessert && info.dessert.status === "auto" && info.dessert.replacedPerson
+                  ? ' <span class="muted">(↻ échange avec ' + escapeHTML(info.dessert.replacedPerson.name) + ')</span>'
+                  : '') + '</div>';
+            } else {
+              const mainName = info.main && info.main.person ? info.main.person.name : "Tous absents";
+              statusBlock += '<div class="detail-line"><strong>Responsable du repas :</strong> ' + escapeHTML(mainName) + '</div>';
+              if (info.main && info.main.status === "auto" && info.main.replacedPerson) {
+                statusBlock += '<div class="detail-line muted">↻ Échange de tour avec ' + escapeHTML(info.main.replacedPerson.name) + ' (reprendra sa place dès son retour).</div>';
+              } else if (info.main && info.main.status === "manual") {
+                statusBlock += '<div class="detail-line muted">✋ Attribution manuelle</div>';
+              }
+            }
+            statusBlock += '<div class="detail-line"><strong>Effectif prévu :</strong> 👥 ' + info.presentCount + ' / ' + info.totalCount + ' présents</div>';
+          }
+
+          if (absDetails.length > 0) {
+            statusBlock += '<div class="detail-line" style="margin-top:8px;"><strong>🏖️ Absents ce jour (' + absDetails.length + ') :</strong><br/>' +
+              absDetails.map(function (txt) { return "• " + escapeHTML(txt); }).join("<br/>") + '</div>';
+          } else {
+            statusBlock += '<div class="detail-line muted">Aucune absence déclarée pour cette date.</div>';
+          }
+          statusBlock += '</div>';
+
+          let actionsHTML =
+            '<div style="display:flex;flex-direction:column;gap:8px;">' +
+              '<button type="button" class="btn btn-primary" onclick="window.App.quickDeclareAbsence(\'' + escapeHTML(iso) + '\')">🏖️ Déclarer une absence pour cette date</button>';
+
+          if (ui.isAdmin && state.participants.length > 0) {
+            const optsMain = state.participants.map(function (p) {
+              const sel = state.overrides[iso] === p.id ? "selected" : "";
+              return '<option value="' + escapeHTML(p.id) + '" ' + sel + '>' + escapeHTML(p.name) + '</option>';
+            }).join("");
+
+            actionsHTML +=
+              '<hr class="modal-section-divider" style="margin:6px 0;">' +
+              '<div class="field">' +
+                '<label>' + (state.splitMeals ? 'Admin : Forcer le responsable du Plat (🍝)' : 'Admin : Forcer un participant ce vendredi') + '</label>' +
+                '<select id="modalOverrideSelect">' +
+                  '<option value="">-- Rotation automatique --</option>' +
+                  optsMain +
+                '</select>' +
+              '</div>';
+
+            if (state.splitMeals && state.participants.length >= 2) {
+              const optsDessert = state.participants.map(function (p) {
+                const sel = state.dessertOverrides[iso] === p.id ? "selected" : "";
+                return '<option value="' + escapeHTML(p.id) + '" ' + sel + '>' + escapeHTML(p.name) + '</option>';
+              }).join("");
+
+              actionsHTML +=
+                '<div class="field">' +
+                  '<label>Admin : Forcer le responsable du Dessert (🍰)</label>' +
+                  '<select id="modalDessertOverrideSelect">' +
+                    '<option value="">-- Rotation automatique --</option>' +
+                    optsDessert +
+                  '</select>' +
+                '</div>';
+            }
+
+            actionsHTML += '<button type="button" class="btn btn-info" onclick="window.App.saveOverride(\'' + escapeHTML(iso) + '\')">Enregistrer l\'attribution</button>';
+          }
+          actionsHTML += '</div>';
+
+          document.getElementById("dayModalContent").innerHTML = statusBlock + actionsHTML;
+          document.getElementById("dayModal").classList.add("open");
+        },
+
+        quickDeclareAbsence: function (iso) {
+          this.closeModal("dayModal");
+          this.switchTab("absences");
+          document.getElementById("absenceStart").value = iso;
+          document.getElementById("absenceEnd").value = "";
+        },
+
+        saveOverride: async function (iso) {
+          if (!ui.isAdmin) return;
+          const val = document.getElementById("modalOverrideSelect").value;
+          if (val) {
+            state.overrides[iso] = val;
+          } else {
+            delete state.overrides[iso];
+          }
+          const desEl = document.getElementById("modalDessertOverrideSelect");
+          if (desEl) {
+            if (desEl.value) {
+              state.dessertOverrides[iso] = desEl.value;
+            } else {
+              delete state.dessertOverrides[iso];
+            }
+          }
+          this.closeModal("dayModal");
+          renderAll();
+          await pushToCloud(false);
+          showToast("Attribution mise à jour");
+        },
+
+        getShareURL: function (guestOnly) {
+          let base = window.location.href.split("?")[0];
+          if (!base.startsWith("http")) {
+            base = "https://votre-pseudo.github.io/votre-depot/";
+          }
+          const url = new URL(base);
+          if (ui.binId) url.searchParams.set("bin", ui.binId);
+          if (guestOnly) url.searchParams.set("mode", "guest");
+          return url.toString();
+        },
+
+        copyText: function (text, successMsg) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast(successMsg);
+            }).catch(function () {
+              fallbackCopy(text, successMsg);
+            });
+          } else {
+            fallbackCopy(text, successMsg);
+          }
+        },
+
+        copyShareLink: function (guestOnly) {
+          const link = this.getShareURL(guestOnly);
+          this.copyText(link, guestOnly ? "Lien Collègues copié !" : "Lien Admin copié !");
+        },
+
+        copyWhatsApp: function () {
+          const start = getNextOrCurrentFriday(new Date());
+          const end = new Date(start);
+          end.setDate(end.getDate() + 5 * 7);
+          const map = computeScheduleMap(toISO(end));
+
+          const lines = ["🍽️ *Planning Repas du Vendredi Soir*", ""];
+          for (let i = 0; i < 6; i++) {
+            const d = new Date(start);
+            d.setDate(d.getDate() + i * 7);
+            const iso = toISO(d);
+            const info = map[iso];
+            const dateStr = d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
+
+            if (!info || info.type === "empty") {
+              lines.push("• " + dateStr + " : Non défini");
+            } else if (info.type === "closed") {
+              lines.push("• " + dateStr + " : 🏢 " + info.reason);
+            } else if (info.type === "event") {
+              lines.push("• " + dateStr + " : ✨ " + info.title + " [" + info.presentCount + "/" + info.totalCount + " présents]");
+            } else if (info.type === "meal") {
+              if (info.splitMeals) {
+                const mName = info.main && info.main.person ? info.main.person.name : "Absent";
+                const dName = info.dessert && info.dessert.person ? info.dessert.person.name : "Absent";
+                lines.push("• " + dateStr + " : 🍝 *" + mName + "* + 🍰 *" + dName + "* [" + info.presentCount + "/" + info.totalCount + " présents]");
+              } else {
+                const name = info.main && info.main.person ? info.main.person.name : "Tous absents";
+                lines.push("• " + dateStr + " : *" + name + "* [" + info.presentCount + "/" + info.totalCount + " présents]");
+              }
+            }
+          }
+          lines.push("", "👉 Déclarer une absence / voir le calendrier :", this.getShareURL(true));
+          this.copyText(lines.join("\n"), "Résumé WhatsApp copié !");
+        },
+
+        exportJSON: function () {
+          const jsonStr = JSON.stringify(state, null, 2);
+          try {
+            const blob = new Blob([jsonStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "repas-vendredi-sauvegarde.json";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Sauvegarde JSON téléchargée");
+          } catch (e) {
+            this.copyText(jsonStr, "JSON copié dans le presse-papiers");
+          }
+        },
+
+        importJSON: async function (event) {
+          if (!ui.isAdmin) return;
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async function (e) {
+            try {
+              const data = JSON.parse(e.target.result);
+              mergeState(data);
+              renderAll();
+              await pushToCloud(true);
+            } catch (err) {
+              showToast("Fichier JSON invalide");
+            }
+          };
+          reader.readAsText(file);
+          event.target.value = "";
+        }
+      };
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(msg);
+        } catch (e) {
+          showToast("Copie impossible sur cet appareil");
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* INITIALISATION */
+      initTheme();
+      loadLocal();
+      renderAll();
+      initCloud();
+    })();
+  </script>
+</body>
+</html>
