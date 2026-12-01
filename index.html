@@ -155,7 +155,7 @@
         }
 
         /* =========================================================
-           3. BARRE SUPÉRIEURE ÉPINGLÉE (4 ONGLETS + ACCÈS + THÈME)
+           3. BARRE SUPÉRIEURE ÉPINGLÉE (4 ONGLETS + ACCÈS + THÈME + MOLETTE)
            ========================================================= */
         .sticky-topbar {
             position: sticky;
@@ -269,6 +269,12 @@
             background-color: var(--accent-sage-light);
             border-color: var(--accent-sage-border);
             color: var(--accent-sage);
+        }
+
+        .topbar-icon-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .theme-icon-btn {
@@ -498,7 +504,7 @@
         }
 
         /* =========================================================
-           7. CALENDRIER MENSUEL (COLONNE VENDREDI ÉLARGIE 1.9fr) & VUE LISTE
+           7. CALENDRIER MENSUEL (COLONNE VENDREDI ÉLARGIE 1.95fr) & VUE LISTE
            ========================================================= */
         .view-toggle-group {
             display: inline-flex;
@@ -544,7 +550,7 @@
 
         .calendar-weekdays {
             display: grid;
-            grid-template-columns: repeat(4, 0.85fr) 1.9fr repeat(2, 0.85fr);
+            grid-template-columns: repeat(4, 0.85fr) 1.95fr repeat(2, 0.85fr);
             gap: 4px;
             margin-bottom: 6px;
             text-align: center;
@@ -564,7 +570,7 @@
 
         .calendar-grid {
             display: grid;
-            grid-template-columns: repeat(4, 0.85fr) 1.9fr repeat(2, 0.85fr);
+            grid-template-columns: repeat(4, 0.85fr) 1.95fr repeat(2, 0.85fr);
             gap: 4px;
         }
 
@@ -668,7 +674,6 @@
             width: 100%;
         }
 
-        /* Prénoms 100 % lisibles sans troncature */
         .cal-person-badge {
             padding: 4px 5px;
             border-radius: 6px;
@@ -759,27 +764,59 @@
         }
 
         /* =========================================================
-           7B. COMPTEUR DISCRET "BILAN DES APPORTS" SOUS LE CALENDRIER
+           7B. COMPTEUR DISCRET "BILAN DES APPORTS" SOUS LE CALENDRIER (ACCORDÉON)
            ========================================================= */
         .counter-card {
-            background-color: var(--bg-card);
+            background-color: var(--bg-subtle);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
-            margin-top: 12px;
-            box-shadow: var(--shadow-sm);
+            margin-top: 14px;
+            overflow: hidden;
         }
 
-        .counter-header {
+        .counter-toggle-btn {
+            width: 100%;
+            padding: 11px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 8px;
-            font-size: 0.77rem;
+            background-color: var(--bg-subtle);
+            font-size: 0.84rem;
             font-weight: 800;
-            color: var(--text-secondary);
+            color: var(--text-primary);
+            text-align: left;
+            transition: background-color 0.15s ease;
+        }
+
+        .counter-toggle-btn:hover {
+            background-color: var(--bg-subtle-hover);
+        }
+
+        .counter-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            font-size: 0.72rem;
+            color: var(--accent-primary);
+            flex-shrink: 0;
+        }
+
+        .counter-body {
+            display: none;
+            padding: 12px 14px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+        }
+
+        .counter-card.is-open .counter-body {
+            display: block;
+            animation: fadeSlide 0.15s ease-out;
         }
 
         .counter-chips {
@@ -792,7 +829,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background-color: var(--bg-subtle);
+            background-color: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-full);
             padding: 3px 10px 3px 4px;
@@ -933,7 +970,7 @@
         }
 
         /* =========================================================
-           8. CARTE OPTIONS & PARTAGE (SOUS LE CALENDRIER)
+           8. SYNCHRONISATION CLOUD & BADGES
            ========================================================= */
         .sync-badge {
             display: inline-flex;
@@ -964,17 +1001,6 @@
             background-color: var(--danger-bg);
             color: var(--danger);
             border-color: var(--danger-border);
-        }
-
-        .admin-drawer {
-            display: none;
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .admin-drawer.open {
-            display: block;
         }
 
         /* =========================================================
@@ -1262,7 +1288,7 @@
 <body>
 
     <!-- =========================================================
-         BARRE SUPÉRIEURE ÉPINGLÉE (4 ONGLETS + ACCÈS + THÈME)
+         BARRE SUPÉRIEURE ÉPINGLÉE (4 ONGLETS + ACCÈS + THÈME + MOLETTE)
          ========================================================= -->
     <header class="sticky-topbar">
         <div class="topbar-inner">
@@ -1285,9 +1311,14 @@
                 <button type="button" id="btn-access-pill" class="access-pill-btn" onclick="window.App.handleAccessClick()" title="Basculer entre Mode Collègue et Mode Admin">
                     🔒 Collègue
                 </button>
-                <button type="button" id="btn-theme-top" class="theme-icon-btn" onclick="window.App.toggleTheme()" title="Changer de thème (Clair / Sombre)" aria-label="Changer de thème">
-                    🌙
-                </button>
+                <div class="topbar-icon-row">
+                    <button type="button" id="btn-theme-top" class="theme-icon-btn" onclick="window.App.toggleTheme()" title="Changer de thème (Clair / Sombre)" aria-label="Changer de thème">
+                        🌙
+                    </button>
+                    <button type="button" id="btn-options-top" class="theme-icon-btn" onclick="window.App.openOptionsModal()" title="Options &amp; Partage" aria-label="Options et partage">
+                        ⚙️
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -1356,89 +1387,9 @@
                         </button>
                     </div>
                 </div>
-            </div>
 
-            <!-- 3. COMPTEUR DISCRET "BILAN DES APPORTS" JUSTE SOUS LE CALENDRIER -->
-            <div id="contribution-counter-container"></div>
-
-            <!-- 4. CARTE OPTIONS & PARTAGE SOUS LE CALENDRIER -->
-            <div class="card">
-                <div class="card-header" style="margin-bottom: 10px;">
-                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                        <h2 class="card-title" style="font-size: 1rem;">⚙️ Options &amp; Partage</h2>
-                        <span id="cloud-sync-badge" class="sync-badge syncing">⏳ Connexion Cloud...</span>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                        <button type="button" class="btn btn-outline" onclick="window.App.refreshCloud()">
-                            🔄 Actualiser
-                        </button>
-                        <button type="button" class="btn btn-primary" onclick="window.App.copyGuestLink()">
-                            🔗 Lien Collègues (Absences)
-                        </button>
-                        <button type="button" class="btn btn-sage" onclick="window.App.copyWhatsApp()">
-                            💬 WhatsApp
-                        </button>
-                        <button type="button" id="btn-theme-bottom" class="btn btn-outline" onclick="window.App.toggleTheme()">
-                            🌙 Thème sombre
-                        </button>
-                    </div>
-                </div>
-
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-secondary);">
-                    <div id="cloud-bin-info">Espace partagé en ligne : initialisation...</div>
-                    <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
-                        <button type="button" class="btn btn-outline admin-only is-locked" style="padding: 6px 11px; font-size: 0.78rem;" onclick="window.App.copyAdminLink()">
-                            🔗 Lien Admin
-                        </button>
-                        <button type="button" class="btn btn-outline admin-only is-locked" style="padding: 6px 11px; font-size: 0.78rem;" onclick="window.App.toggleAdminDrawer()">
-                            ⚙️ Réglages Admin
-                        </button>
-                        <button type="button" class="btn btn-outline admin-only is-locked" style="padding: 6px 11px; font-size: 0.78rem;" onclick="window.App.exportJSON()">
-                            💾 Exporter JSON
-                        </button>
-                        <label class="btn btn-outline admin-only is-locked" style="padding: 6px 11px; font-size: 0.78rem; cursor: pointer; margin: 0;">
-                            📂 Importer JSON
-                            <input type="file" accept=".json" onchange="window.App.importJSON(event)" style="display: none;">
-                        </label>
-                    </div>
-                </div>
-
-                <!-- TIROIR PARAMÈTRES ADMIN (MODE PLAT/DESSERT, PIN & ID BIN) -->
-                <div id="admin-cloud-drawer" class="admin-drawer admin-only is-locked">
-                    <div class="sub-box">
-                        <div class="form-field">
-                            <label for="select-split-meals">Mode de répartition des repas :</label>
-                            <select id="select-split-meals" onchange="window.App.updateSplitMeals(this.value)">
-                                <option value="false">1 personne — Repas complet (Plat + Dessert)</option>
-                                <option value="true">2 personnes — Partagé (🍝 Plat + 🍰 Dessert décalé d'un demi-groupe)</option>
-                            </select>
-                            <p style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 5px;">
-                                En mode partagé, une personne apporte le plat et une autre personne (décalée d'un demi-groupe) apporte le dessert.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="two-col-grid">
-                        <div class="sub-box" style="margin-bottom: 0;">
-                            <div class="form-field">
-                                <label for="input-change-pin">Modifier le code PIN Administrateur :</label>
-                                <div style="display: flex; gap: 8px;">
-                                    <input type="text" id="input-change-pin" placeholder="Nouveau PIN (min. 4 caractères)..." maxlength="12">
-                                    <button type="button" class="btn btn-primary" onclick="window.App.saveNewPin()">Enregistrer</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="sub-box" style="margin-bottom: 0;">
-                            <div class="form-field">
-                                <label for="input-connect-bin">Rejoindre un autre espace JSONBin (ID ou URL) :</label>
-                                <div style="display: flex; gap: 8px;">
-                                    <input type="text" id="input-connect-bin" placeholder="Collez l'ID du bin...">
-                                    <button type="button" class="btn btn-dark" onclick="window.App.connectBin()">Connecter</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <!-- 3. COMPTEUR "BILAN DES APPORTS" EN ACCORDÉON REPLIÉ SOUS LE CALENDRIER -->
+                <div id="contribution-counter-container"></div>
             </div>
         </section>
 
@@ -1616,10 +1567,8 @@
             </div>
             <div id="modal-friday-date" class="modal-date-pill"></div>
 
-            <!-- RÉCAPITULATIF DES PRÉSENTS & ABSENTS DU JOUR (COMMUN COLLÈGUE + ADMIN) -->
             <div id="modal-attendance-summary" class="modal-summary-box"></div>
 
-            <!-- ACTIONS COLLÈGUE -->
             <div id="modal-friday-guest">
                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">
                     En mode Collègue, vous pouvez déclarer votre absence pour cette date afin de mettre à jour le nombre de présents et déclencher un échange de tour automatique.
@@ -1632,7 +1581,6 @@
                 </div>
             </div>
 
-            <!-- ACTIONS ADMIN -->
             <div id="modal-friday-admin" style="display: none;">
                 <div class="modal-tabs">
                     <button type="button" id="m-tab-person" class="modal-tab-btn active" onclick="window.App.switchModalTab('person')">👤 Attribution</button>
@@ -1744,6 +1692,98 @@
         </div>
     </div>
 
+    <!-- =========================================================
+         MODALE 5 : OPTIONS & PARTAGE (VIA MOLETTE ⚙️ UNIQUEMENT)
+         ========================================================= -->
+    <div id="modal-options" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) window.App.closeOptionsModal()">
+        <div class="modal-box" style="max-width: 580px;">
+            <div class="modal-header">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <h3 class="modal-title">⚙️ Options &amp; Partage</h3>
+                    <span id="cloud-sync-badge" class="sync-badge syncing">⏳ Connexion Cloud...</span>
+                </div>
+                <button type="button" class="btn-icon" onclick="window.App.closeOptionsModal()" aria-label="Fermer">✕</button>
+            </div>
+
+            <div id="cloud-bin-info" style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px;">
+                Espace partagé en ligne : initialisation...
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+                <button type="button" class="btn btn-outline" onclick="window.App.refreshCloud()">
+                    🔄 Actualiser
+                </button>
+                <button type="button" class="btn btn-primary" onclick="window.App.copyGuestLink()">
+                    🔗 Lien Collègues (Absences)
+                </button>
+                <button type="button" class="btn btn-sage" onclick="window.App.copyWhatsApp()">
+                    💬 WhatsApp
+                </button>
+                <button type="button" id="btn-theme-bottom" class="btn btn-outline" onclick="window.App.toggleTheme()">
+                    🌙 Thème sombre
+                </button>
+            </div>
+
+            <!-- SECTION ADMIN DANS LA MODALE OPTIONS -->
+            <div class="admin-only is-locked" style="border-top: 1px solid var(--border-color); padding-top: 14px; margin-top: 6px;">
+                <div style="font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-sage); margin-bottom: 10px;">
+                    🔓 Réglages Administrateur
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 12px;">
+                    <button type="button" class="btn btn-outline" style="padding: 6px 11px; font-size: 0.78rem;" onclick="window.App.copyAdminLink()">
+                        🔗 Lien Admin
+                    </button>
+                    <button type="button" class="btn btn-outline" style="padding: 6px 11px; font-size: 0.78rem;" onclick="window.App.exportJSON()">
+                        💾 Exporter JSON
+                    </button>
+                    <label class="btn btn-outline" style="padding: 6px 11px; font-size: 0.78rem; cursor: pointer; margin: 0;">
+                        📂 Importer JSON
+                        <input type="file" accept=".json" onchange="window.App.importJSON(event)" style="display: none;">
+                    </label>
+                </div>
+
+                <div class="sub-box" style="margin-bottom: 12px;">
+                    <div class="form-field">
+                        <label for="select-split-meals">Mode de répartition des repas :</label>
+                        <select id="select-split-meals" onchange="window.App.updateSplitMeals(this.value)">
+                            <option value="false">1 personne — Repas complet (Plat + Dessert)</option>
+                            <option value="true">2 personnes — Partagé (🍝 Plat + 🍰 Dessert décalé d'un demi-groupe)</option>
+                        </select>
+                        <p style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 5px;">
+                            En mode partagé, une personne apporte le plat et une autre personne (décalée d'un demi-groupe) apporte le dessert.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="two-col-grid">
+                    <div class="sub-box" style="margin-bottom: 0;">
+                        <div class="form-field">
+                            <label for="input-change-pin">Modifier le code PIN Administrateur :</label>
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="input-change-pin" placeholder="Nouveau PIN (min. 4 car.)..." maxlength="12">
+                                <button type="button" class="btn btn-primary" onclick="window.App.saveNewPin()">OK</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sub-box" style="margin-bottom: 0;">
+                        <div class="form-field">
+                            <label for="input-connect-bin">Rejoindre un autre espace JSONBin :</label>
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="input-connect-bin" placeholder="ID ou URL du bin...">
+                                <button type="button" class="btn btn-dark" onclick="window.App.connectBin()">OK</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="window.App.closeOptionsModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
     <div id="toast-container" class="toast-container"></div>
 
     <script>
@@ -1751,20 +1791,20 @@
             "use strict";
 
             /* =========================================================
-               CONFIGURATION CLOUD JSONBIN.IO
+               1. CONFIGURATION CLOUD JSONBIN.IO & ÉTAT GLOBAL
                ========================================================= */
-            var JSONBIN_MASTER_KEY = "$2a$10$r/qaOG.g1CdigpD8uHSy8.oaN0aE4aDZb8yQCIw2GaMvj5E6lLPfO";
-            var JSONBIN_URL = "https://api.jsonbin.io/v3/b";
+            var JSONBIN_API = "https://api.jsonbin.io/v3/b";
+            var JSONBIN_KEY = "$2a$10$r/qaOG.g1CdigpD8uHSy8.oaN0aE4aDZb8yQCIw2GaMvj5E6lLPfO";
 
-            var KEY_DATA = "repas_vendredi_data_v5";
-            var KEY_BIN = "repas_vendredi_bin_id";
-            var KEY_THEME = "repas_vendredi_theme";
-            var KEY_ADMIN = "repas_vendredi_admin";
+            var KEY_STATE = "repas_vendredi_state_v4";
+            var KEY_BIN   = "repas_vendredi_bin_id_v4";
+            var KEY_THEME = "repas_vendredi_theme_v4";
+            var KEY_ADMIN = "repas_vendredi_admin_v4";
 
             var PALETTE = [
-                "#df5833", "#266b52", "#2563eb", "#d97706", "#7c3aed",
-                "#db2777", "#0891b2", "#4f46e5", "#059669", "#ea580c",
-                "#be123c", "#0d9488", "#4338ca", "#b45309", "#15803d"
+                "#df5833", "#266b52", "#2563eb", "#7c3aed",
+                "#c026d3", "#d97706", "#0891b2", "#4f46e5",
+                "#be123c", "#15803d"
             ];
 
             var state = {
@@ -1779,17 +1819,18 @@
                 dessertOverrides: {}
             };
 
-            var viewMode = "calendar";
-            var weeksToDisplay = 26;
-            var currentTheme = "light";
+            var binId = "";
             var isAdmin = false;
+            var viewMode = "calendar";
+            var weeksToDisplay = 24;
             var calMonthDate = new Date();
             var selectedFridayIso = null;
-            var binId = "";
-            var saveTimer = null;
+            var currentTheme = "light";
+            var isSyncing = false;
+            var isCounterOpen = false;
 
             /* =========================================================
-               1. UTILITAIRES DE DATES & CHAÎNES
+               2. UTILITAIRES DE DATES & FORMATAGE
                ========================================================= */
             function esc(str) {
                 if (str === null || str === undefined) return "";
@@ -1809,57 +1850,52 @@
             }
 
             function fromIso(iso) {
-                var p = String(iso).split("-").map(Number);
-                return new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+                var p = String(iso).split("-");
+                return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12, 0, 0);
             }
 
             function nextOrCurrentFriday(d) {
-                var base = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-                var diff = (5 - base.getDay() + 7) % 7;
-                base.setDate(base.getDate() + diff);
-                return toIso(base);
-            }
-
-            function listFridays(startIso, count) {
-                var res = [];
-                var base = fromIso(startIso);
-                for (var i = 0; i < count; i++) {
-                    var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i * 7);
-                    res.push(toIso(d));
-                }
-                return res;
+                var copy = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0);
+                var diff = (5 - copy.getDay() + 7) % 7;
+                copy.setDate(copy.getDate() + diff);
+                return toIso(copy);
             }
 
             function formatFrenchDate(iso, shortYear) {
                 var d = fromIso(iso);
-                var opts = { weekday: "long", day: "numeric", month: "long" };
-                if (!shortYear) opts.year = "numeric";
-                var s = d.toLocaleDateString("fr-FR", opts);
-                return s.charAt(0).toUpperCase() + s.slice(1);
+                return d.toLocaleDateString("fr-FR", {
+                    weekday: "short",
+                    day: "numeric",
+                    month: "short",
+                    year: shortYear ? "2-digit" : "numeric"
+                });
             }
 
             function formatMonthYear(iso) {
-                return fromIso(iso).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+                var d = fromIso(iso);
+                return d.toLocaleDateString("fr-FR", {
+                    month: "long",
+                    year: "numeric"
+                });
             }
 
             function nextColor() {
-                var used = state.participants.map(function (p) { return p.color.toLowerCase(); });
-                for (var i = 0; i < PALETTE.length; i++) {
-                    if (used.indexOf(PALETTE[i].toLowerCase()) === -1) return PALETTE[i];
+                var used = {};
+                for (var i = 0; i < state.participants.length; i++) {
+                    used[state.participants[i].color] = true;
+                }
+                for (var c = 0; c < PALETTE.length; c++) {
+                    if (!used[PALETTE[c]]) return PALETTE[c];
                 }
                 return PALETTE[state.participants.length % PALETTE.length];
             }
 
             /* =========================================================
-               2. THÈME CLAIR / SOMBRE
+               3. THÈME CLAIR / SOMBRE & CONTRÔLE D'ACCÈS ADMIN
                ========================================================= */
             function applyTheme(theme) {
                 currentTheme = theme === "dark" ? "dark" : "light";
-                if (currentTheme === "dark") {
-                    document.documentElement.classList.add("dark");
-                } else {
-                    document.documentElement.classList.remove("dark");
-                }
+                document.documentElement.classList.toggle("dark", currentTheme === "dark");
                 var topBtn = document.getElementById("btn-theme-top");
                 var botBtn = document.getElementById("btn-theme-bottom");
                 if (topBtn) topBtn.textContent = currentTheme === "dark" ? "☀️" : "🌙";
@@ -1871,71 +1907,50 @@
 
             function initTheme() {
                 var saved = null;
-                try {
-                    saved = window.localStorage.getItem(KEY_THEME);
-                } catch (e) {}
+                try { saved = window.localStorage.getItem(KEY_THEME); } catch (e) {}
                 if (saved === "dark" || saved === "light") {
                     applyTheme(saved);
-                } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-                    applyTheme("dark");
                 } else {
-                    applyTheme("light");
+                    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                    applyTheme(prefersDark ? "dark" : "light");
                 }
             }
 
-            /* =========================================================
-               3. DROITS D'ACCÈS (COLLÈGUE VS ADMIN)
-               ========================================================= */
+            function initAccess() {
+                var params = new URLSearchParams(window.location.search);
+                if (params.get("mode") === "guest") {
+                    isAdmin = false;
+                    return;
+                }
+                try {
+                    if (window.sessionStorage.getItem(KEY_ADMIN) === "1" || window.localStorage.getItem(KEY_ADMIN) === "1") {
+                        isAdmin = true;
+                    }
+                } catch (e) {}
+            }
+
             function updateAccessUI() {
                 var pill = document.getElementById("btn-access-pill");
                 if (pill) {
-                    if (isAdmin) {
-                        pill.textContent = "🔓 Admin";
-                        pill.classList.add("is-admin");
-                    } else {
-                        pill.textContent = "🔒 Collègue";
-                        pill.classList.remove("is-admin");
-                    }
+                    pill.textContent = isAdmin ? "🔓 Admin" : "🔒 Collègue";
+                    pill.classList.toggle("is-admin", isAdmin);
                 }
+
+                var noticePart = document.getElementById("lock-notice-participants");
+                if (noticePart) noticePart.style.display = isAdmin ? "none" : "flex";
+
+                var noticeSpec = document.getElementById("lock-notice-special");
+                if (noticeSpec) noticeSpec.style.display = isAdmin ? "none" : "flex";
 
                 var adminEls = document.querySelectorAll(".admin-only");
                 for (var i = 0; i < adminEls.length; i++) {
                     adminEls[i].classList.toggle("is-locked", !isAdmin);
                 }
 
-                var lockPart = document.getElementById("lock-notice-participants");
-                var lockSpec = document.getElementById("lock-notice-special");
-                if (lockPart) lockPart.style.display = isAdmin ? "none" : "flex";
-                if (lockSpec) lockSpec.style.display = isAdmin ? "none" : "flex";
-
-                var splitSel = document.getElementById("select-split-meals");
-                if (splitSel) {
-                    splitSel.value = state.splitMeals ? "true" : "false";
+                var selSplit = document.getElementById("select-split-meals");
+                if (selSplit) {
+                    selSplit.value = state.splitMeals ? "true" : "false";
                 }
-            }
-
-            function initAccess() {
-                var forceGuest = false;
-                try {
-                    var params = new URLSearchParams(window.location.search);
-                    if (params.get("mode") === "guest") forceGuest = true;
-                } catch (e) {}
-
-                if (forceGuest) {
-                    isAdmin = false;
-                    try {
-                        window.sessionStorage.removeItem(KEY_ADMIN);
-                        window.localStorage.removeItem(KEY_ADMIN);
-                    } catch (e) {}
-                } else {
-                    try {
-                        isAdmin = (window.sessionStorage.getItem(KEY_ADMIN) === "1") ||
-                                  (window.localStorage.getItem(KEY_ADMIN) === "1");
-                    } catch (e) {
-                        isAdmin = false;
-                    }
-                }
-                updateAccessUI();
             }
 
             function checkAdmin() {
@@ -1946,147 +1961,145 @@
             }
 
             /* =========================================================
-               4. PERSISTANCE LOCALE & CLOUD JSONBIN.IO
+               4. STOCKAGE LOCAL & SYNCHRONISATION CLOUD JSONBIN.IO
                ========================================================= */
             function saveLocal() {
                 try {
-                    window.localStorage.setItem(KEY_DATA, JSON.stringify(state));
+                    window.localStorage.setItem(KEY_STATE, JSON.stringify(state));
                     if (binId) window.localStorage.setItem(KEY_BIN, binId);
                 } catch (e) {}
             }
 
             function loadLocal() {
                 try {
-                    var raw = window.localStorage.getItem(KEY_DATA);
-                    if (!raw) return null;
-                    var parsed = JSON.parse(raw);
-                    if (parsed && Array.isArray(parsed.participants)) return parsed;
+                    var raw = window.localStorage.getItem(KEY_STATE);
+                    if (raw) {
+                        var parsed = JSON.parse(raw);
+                        if (parsed && Array.isArray(parsed.participants)) {
+                            return parsed;
+                        }
+                    }
                 } catch (e) {}
                 return null;
             }
 
-            function setSyncBadge(status, label) {
+            function loadDefaultDemo() {
+                var baseFri = nextOrCurrentFriday(new Date());
+                state = {
+                    startDate: baseFri,
+                    adminPin: "2007",
+                    splitMeals: false,
+                    participants: [
+                        { id: "p_1", name: "Alice", color: PALETTE[0] },
+                        { id: "p_2", name: "Thomas", color: PALETTE[1] },
+                        { id: "p_3", name: "Chloé", color: PALETTE[2] },
+                        { id: "p_4", name: "Lucas", color: PALETTE[3] }
+                    ],
+                    absences: [],
+                    closures: [],
+                    specialEvents: [],
+                    overrides: {},
+                    dessertOverrides: {}
+                };
+                calMonthDate = fromIso(baseFri);
+            }
+
+            function setSyncStatus(status, label) {
                 var badge = document.getElementById("cloud-sync-badge");
-                if (!badge) return;
-                badge.classList.remove("synced", "syncing", "offline");
-                badge.classList.add(status);
-                badge.textContent = label;
+                var info = document.getElementById("cloud-bin-info");
+                if (badge) {
+                    badge.className = "sync-badge " + status;
+                    badge.textContent = label;
+                }
+                if (info) {
+                    if (binId) {
+                        info.innerHTML = 'Espace partagé en ligne (ID : <strong>' + esc(binId) + '</strong>) — Mode : <strong>' + (isAdmin ? 'Admin' : 'Collègue') + '</strong>';
+                    } else {
+                        info.textContent = "Mode hors-ligne local (aucun espace Cloud connecté).";
+                    }
+                }
             }
 
             function updateBinUrl() {
                 if (!binId) return;
-                var info = document.getElementById("cloud-bin-info");
-                if (info) {
-                    var modeTxt = state.splitMeals ? "Plat + Dessert partagés" : "Repas complet (1 pers.)";
-                    info.innerHTML = "☁️ Espace partagé en ligne : <strong>" + esc(binId) + "</strong> • Mode : <strong>" + esc(modeTxt) + "</strong>";
-                }
                 try {
-                    var params = new URLSearchParams(window.location.search);
-                    var modePart = params.get("mode") === "guest" ? "&mode=guest" : "";
-                    var newUrl = window.location.pathname + "?bin=" + encodeURIComponent(binId) + modePart;
-                    window.history.replaceState(null, "", newUrl);
+                    var url = new URL(window.location.href);
+                    url.searchParams.set("bin", binId);
+                    window.history.replaceState({}, "", url.toString());
                 } catch (e) {}
             }
 
             function getGuestShareUrl() {
-                var base = window.location.href.split("?")[0].split("#")[0];
-                return binId ? base + "?bin=" + encodeURIComponent(binId) + "&mode=guest" : base + "?mode=guest";
+                try {
+                    var url = new URL(window.location.href);
+                    if (binId) url.searchParams.set("bin", binId);
+                    url.searchParams.set("mode", "guest");
+                    return url.toString();
+                } catch (e) {
+                    return window.location.href;
+                }
             }
 
             function getAdminShareUrl() {
-                var base = window.location.href.split("?")[0].split("#")[0];
-                return binId ? base + "?bin=" + encodeURIComponent(binId) : base;
-            }
-
-            function persistState() {
-                saveLocal();
-                updateBinUrl();
-                if (saveTimer) clearTimeout(saveTimer);
-                saveTimer = setTimeout(function () {
-                    if (binId) {
-                        pushToCloud(false);
-                    } else {
-                        createCloudBin(false);
-                    }
-                }, 300);
+                try {
+                    var url = new URL(window.location.href);
+                    if (binId) url.searchParams.set("bin", binId);
+                    url.searchParams.delete("mode");
+                    return url.toString();
+                } catch (e) {
+                    return window.location.href;
+                }
             }
 
             function createCloudBin(notify) {
-                setSyncBadge("syncing", "⏳ Création Cloud...");
-                fetch(JSONBIN_URL, {
+                setSyncStatus("syncing", "⏳ Création Cloud...");
+                fetch(JSONBIN_API, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
-                        "X-Master-Key": JSONBIN_MASTER_KEY,
-                        "X-Bin-Name": "Repas-Vendredi-Soir",
-                        "X-Bin-Private": "false"
+                        "X-Master-Key": JSONBIN_KEY,
+                        "X-Bin-Name": "Repas-Vendredi-Soir"
                     },
                     body: JSON.stringify(state)
                 })
-                .then(function (r) {
-                    if (!r.ok) throw new Error("HTTP " + r.status);
-                    return r.json();
+                .then(function (res) {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
                 })
                 .then(function (data) {
                     if (data && data.metadata && data.metadata.id) {
                         binId = data.metadata.id;
                         saveLocal();
                         updateBinUrl();
-                        setSyncBadge("synced", "☁️ Synchronisé");
-                        if (notify) showToast("Espace en ligne créé et synchronisé !", "success");
+                        setSyncStatus("synced", "☁️ Synchronisé");
+                        if (notify) showToast("Espace Cloud partagé créé !", "success");
                     } else {
-                        setSyncBadge("offline", "⚠️ Hors-ligne");
+                        throw new Error("ID manquant");
                     }
                 })
                 .catch(function () {
-                    setSyncBadge("offline", "⚠️ Hors-ligne");
-                    if (notify) showToast("Erreur de connexion au Cloud.", "error");
-                });
-            }
-
-            function pushToCloud(notify) {
-                if (!binId) return;
-                setSyncBadge("syncing", "⏳ Sauvegarde...");
-                fetch(JSONBIN_URL + "/" + encodeURIComponent(binId), {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "X-Master-Key": JSONBIN_MASTER_KEY
-                    },
-                    body: JSON.stringify(state)
-                })
-                .then(function (r) {
-                    if (!r.ok) throw new Error("HTTP " + r.status);
-                    return r.json();
-                })
-                .then(function () {
-                    setSyncBadge("synced", "☁️ Synchronisé");
-                    if (notify) showToast("Sauvegardé en ligne !", "success");
-                })
-                .catch(function () {
-                    setSyncBadge("offline", "⚠️ Hors-ligne");
-                    if (notify) showToast("Sauvegarde locale uniquement (hors-ligne).", "error");
+                    setSyncStatus("offline", "⚠️ Hors-ligne (sauvegarde locale)");
                 });
             }
 
             function pullFromCloud(notify) {
                 if (!binId) return;
-                setSyncBadge("syncing", "⏳ Actualisation...");
-                fetch(JSONBIN_URL + "/" + encodeURIComponent(binId) + "/latest", {
+                setSyncStatus("syncing", "⏳ Chargement...");
+                fetch(JSONBIN_API + "/" + encodeURIComponent(binId) + "/latest", {
                     method: "GET",
                     headers: {
-                        "X-Master-Key": JSONBIN_MASTER_KEY
+                        "X-Master-Key": JSONBIN_KEY
                     }
                 })
-                .then(function (r) {
-                    if (!r.ok) throw new Error("HTTP " + r.status);
-                    return r.json();
+                .then(function (res) {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
                 })
                 .then(function (data) {
                     var rec = data && data.record ? data.record : null;
                     if (rec && Array.isArray(rec.participants)) {
                         state = {
-                            startDate: rec.startDate || "2026-12-04",
+                            startDate: rec.startDate || state.startDate || "2026-12-04",
                             adminPin: rec.adminPin || state.adminPin || "2007",
                             splitMeals: Boolean(rec.splitMeals),
                             participants: rec.participants || [],
@@ -2097,36 +2110,66 @@
                             dessertOverrides: rec.dessertOverrides || {}
                         };
                         saveLocal();
-                        updateBinUrl();
-                        updateAccessUI();
                         var startInp = document.getElementById("input-rotation-start");
                         if (startInp) startInp.value = state.startDate;
-                        setSyncBadge("synced", "☁️ Synchronisé");
+                        updateAccessUI();
                         renderAll();
-                        if (notify) showToast("Planning actualisé depuis le Cloud !", "success");
+                        setSyncStatus("synced", "☁️ Synchronisé");
+                        if (notify) showToast("Données mises à jour depuis le Cloud !", "success");
                     } else {
-                        setSyncBadge("offline", "⚠️ Hors-ligne");
+                        throw new Error("Format invalide");
                     }
                 })
                 .catch(function () {
-                    setSyncBadge("offline", "⚠️ Hors-ligne");
-                    if (notify) showToast("Impossible d'actualiser depuis le Cloud.", "error");
+                    setSyncStatus("offline", "⚠️ Hors-ligne (cache local)");
+                    if (notify) showToast("Impossible de joindre le serveur Cloud.", "error");
                 });
             }
 
-            function initCloud() {
-                var foundBin = "";
-                try {
-                    var params = new URLSearchParams(window.location.search);
-                    if (params.get("bin")) foundBin = params.get("bin").trim();
-                    if (!foundBin) {
-                        var stored = window.localStorage.getItem(KEY_BIN);
-                        if (stored) foundBin = stored.trim();
-                    }
-                } catch (e) {}
+            function pushToCloud() {
+                if (!binId) {
+                    createCloudBin(false);
+                    return;
+                }
+                if (isSyncing) return;
+                isSyncing = true;
+                setSyncStatus("syncing", "⏳ Enregistrement...");
+                fetch(JSONBIN_API + "/" + encodeURIComponent(binId), {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Master-Key": JSONBIN_KEY
+                    },
+                    body: JSON.stringify(state)
+                })
+                .then(function (res) {
+                    isSyncing = false;
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    setSyncStatus("synced", "☁️ Synchronisé");
+                })
+                .catch(function () {
+                    isSyncing = false;
+                    setSyncStatus("offline", "⚠️ Hors-ligne (sauvegardé en local)");
+                });
+            }
 
-                if (foundBin) {
-                    binId = foundBin;
+            function persistState() {
+                saveLocal();
+                pushToCloud();
+            }
+
+            function initCloud() {
+                var params = new URLSearchParams(window.location.search);
+                var urlBin = params.get("bin");
+                var storedBin = "";
+                try { storedBin = window.localStorage.getItem(KEY_BIN) || ""; } catch (e) {}
+
+                if (urlBin) {
+                    binId = urlBin.trim();
+                    saveLocal();
+                    pullFromCloud(false);
+                } else if (storedBin) {
+                    binId = storedBin.trim();
                     updateBinUrl();
                     pullFromCloud(false);
                 } else {
@@ -2134,79 +2177,48 @@
                 }
             }
 
-            function loadDefaultDemo() {
-                var defaultStart = "2026-12-04";
-                var fridays = listFridays(defaultStart, 6);
-                state = {
-                    startDate: defaultStart,
-                    adminPin: "2007",
-                    splitMeals: false,
-                    participants: [
-                        { id: "p_1", name: "Camille", color: PALETTE[0] },
-                        { id: "p_2", name: "Thomas", color: PALETTE[1] },
-                        { id: "p_3", name: "Léa", color: PALETTE[2] },
-                        { id: "p_4", name: "Nicolas", color: PALETTE[3] }
-                    ],
-                    absences: [
-                        { id: "abs_1", personId: "p_2", startDate: fridays[1], endDate: fridays[1], reason: "Congés" }
-                    ],
-                    closures: [
-                        { id: "cls_1", startDate: fridays[4], endDate: fridays[4], reason: "Fermeture annuelle" }
-                    ],
-                    specialEvents: [
-                        { id: "evt_1", date: fridays[3], title: "Repas de Noël", pauseRotation: true }
-                    ],
-                    overrides: {},
-                    dessertOverrides: {}
-                };
-                saveLocal();
-            }
-
             /* =========================================================
-               5. MOTEUR DE ROTATION (ÉCHANGE DE TOUR + ANTI-CONSÉCUTIVITÉ)
+               5. CALCUL DES PRÉSENTS / ABSENTS & ROTATION AVEC ÉCHANGE DE TOUR
                ========================================================= */
-            function findClosure(iso) {
-                for (var i = 0; i < state.closures.length; i++) {
-                    var c = state.closures[i];
-                    var end = c.endDate || c.startDate;
-                    if (iso >= c.startDate && iso <= end) return c;
-                }
-                return null;
-            }
-
-            function findEvent(iso) {
-                for (var i = 0; i < state.specialEvents.length; i++) {
-                    if (state.specialEvents[i].date === iso) return state.specialEvents[i];
-                }
-                return null;
-            }
-
-            function findAbsence(personId, iso) {
+            function isPersonAbsent(personId, dateIso) {
                 for (var i = 0; i < state.absences.length; i++) {
                     var a = state.absences[i];
+                    if (a.personId !== personId) continue;
                     var end = a.endDate || a.startDate;
-                    if (a.personId === personId && iso >= a.startDate && iso <= end) return a;
+                    if (dateIso >= a.startDate && dateIso <= end) return true;
                 }
-                return null;
+                return false;
             }
 
-            function getAttendanceForDate(iso) {
-                var total = state.participants.length;
-                var absentPeople = [];
+            function getAttendanceForDate(dateIso) {
+                var totalCount = state.participants.length;
                 var presentPeople = [];
+                var absentPeople = [];
 
-                for (var i = 0; i < state.participants.length; i++) {
+                for (var i = 0; i < totalCount; i++) {
                     var p = state.participants[i];
-                    var abs = findAbsence(p.id, iso);
-                    if (abs) {
-                        absentPeople.push({ person: p, reason: abs.reason || "" });
+                    var foundAbs = null;
+                    for (var j = 0; j < state.absences.length; j++) {
+                        var a = state.absences[j];
+                        if (a.personId !== p.id) continue;
+                        var end = a.endDate || a.startDate;
+                        if (dateIso >= a.startDate && dateIso <= end) {
+                            foundAbs = a;
+                            break;
+                        }
+                    }
+                    if (foundAbs) {
+                        absentPeople.push({
+                            person: p,
+                            reason: foundAbs.reason || ""
+                        });
                     } else {
                         presentPeople.push(p);
                     }
                 }
 
                 return {
-                    totalCount: total,
+                    totalCount: totalCount,
                     presentCount: presentPeople.length,
                     absentCount: absentPeople.length,
                     presentPeople: presentPeople,
@@ -2214,119 +2226,96 @@
                 };
             }
 
-            /* Sélectionne le contributeur en tête de file :
-               - Si la tête de file est absente, le premier remplaçant disponible prend son tour à l'avance
-                 et passe en fin de file ; l'absent conserve sa place en tête de file pour reprendre son tour dès son retour.
-               - Aucun participant ne contribue deux vendredis consécutifs (sauf cas extrême où tout le monde est absent). */
-            function pickFromQueue(queue, participantMap, overrideId, absentMap, lastWeekMap, thisWeekMap) {
-                if (queue.length === 0) {
-                    return { status: "empty", person: null, replaced: null };
+            function findClosure(dateIso) {
+                for (var i = 0; i < state.closures.length; i++) {
+                    var c = state.closures[i];
+                    var end = c.endDate || c.startDate;
+                    if (dateIso >= c.startDate && dateIso <= end) return c;
                 }
-
-                var headId = queue[0];
-                var headPerson = participantMap[headId] || null;
-
-                if (overrideId && participantMap[overrideId]) {
-                    var forcedPerson = participantMap[overrideId];
-                    var idxManual = queue.indexOf(overrideId);
-                    if (idxManual !== -1) {
-                        queue.splice(idxManual, 1);
-                        queue.push(overrideId);
-                    }
-                    return {
-                        status: "manual",
-                        person: forcedPerson,
-                        replaced: null
-                    };
-                }
-
-                if (!absentMap[headId] && !thisWeekMap[headId] && !lastWeekMap[headId]) {
-                    queue.shift();
-                    queue.push(headId);
-                    return {
-                        status: "normal",
-                        person: headPerson,
-                        replaced: null
-                    };
-                }
-
-                var chosenIdx = -1;
-                for (var i = 1; i < queue.length; i++) {
-                    var cid = queue[i];
-                    if (!absentMap[cid] && !thisWeekMap[cid] && !lastWeekMap[cid]) {
-                        chosenIdx = i;
-                        break;
-                    }
-                }
-
-                if (chosenIdx === -1) {
-                    for (var j = 0; j < queue.length; j++) {
-                        var cidFallback = queue[j];
-                        if (!absentMap[cidFallback] && !thisWeekMap[cidFallback]) {
-                            chosenIdx = j;
-                            break;
-                        }
-                    }
-                }
-
-                if (chosenIdx !== -1) {
-                    var chosenId = queue[chosenIdx];
-                    var chosenPerson = participantMap[chosenId] || null;
-                    queue.splice(chosenIdx, 1);
-                    queue.push(chosenId);
-
-                    if (chosenId === headId) {
-                        return {
-                            status: "normal",
-                            person: chosenPerson,
-                            replaced: null
-                        };
-                    }
-
-                    return {
-                        status: "replacement",
-                        person: chosenPerson,
-                        replaced: headPerson
-                    };
-                }
-
-                return {
-                    status: "all-absent",
-                    person: null,
-                    replaced: headPerson
-                };
+                return null;
             }
 
-            function computeSchedule(count) {
-                var fridays = listFridays(state.startDate, count);
-                var people = state.participants;
-                var total = people.length;
+            function findEvent(dateIso) {
+                for (var i = 0; i < state.specialEvents.length; i++) {
+                    if (state.specialEvents[i].date === dateIso) return state.specialEvents[i];
+                }
+                return null;
+            }
+
+            function findParticipantById(id) {
+                if (!id) return null;
+                for (var i = 0; i < state.participants.length; i++) {
+                    if (state.participants[i].id === id) return state.participants[i];
+                }
+                return null;
+            }
+
+            function pickNextFromQueue(queue, dateIso, prevPersonId, forbiddenId) {
+                if (queue.length === 0) return { person: null, status: "empty", replaced: null };
+
+                var head = queue[0];
+
+                if (!isPersonAbsent(head.id, dateIso) && head.id !== forbiddenId) {
+                    queue.shift();
+                    queue.push(head);
+                    return { person: head, status: "normal", replaced: null };
+                }
+
+                var isHeadAbsent = isPersonAbsent(head.id, dateIso);
+
+                // Cherche un remplaçant disponible n'ayant PAS apporté le vendredi précédent
+                for (var idx = 1; idx < queue.length; idx++) {
+                    var cand = queue[idx];
+                    if (cand.id === forbiddenId) continue;
+                    if (cand.id === prevPersonId) continue;
+                    if (!isPersonAbsent(cand.id, dateIso)) {
+                        queue.splice(idx, 1);
+                        queue.push(cand);
+                        return {
+                            person: cand,
+                            status: isHeadAbsent ? "replacement" : "normal",
+                            replaced: isHeadAbsent ? head : null
+                        };
+                    }
+                }
+
+                // Repli si seul le précédent est disponible
+                for (var idx2 = 1; idx2 < queue.length; idx2++) {
+                    var cand2 = queue[idx2];
+                    if (cand2.id === forbiddenId) continue;
+                    if (!isPersonAbsent(cand2.id, dateIso)) {
+                        queue.splice(idx2, 1);
+                        queue.push(cand2);
+                        return {
+                            person: cand2,
+                            status: isHeadAbsent ? "replacement" : "normal",
+                            replaced: isHeadAbsent ? head : null
+                        };
+                    }
+                }
+
+                return { person: null, status: "all-absent", replaced: null };
+            }
+
+            function computeSchedule(weeksCount) {
                 var result = [];
+                var start = fromIso(nextOrCurrentFriday(fromIso(state.startDate)));
+                var n = state.participants.length;
+                var isSplit = Boolean(state.splitMeals && n >= 2);
 
-                var participantMap = {};
-                var mainQueue = [];
-                for (var pIdx = 0; pIdx < total; pIdx++) {
-                    participantMap[people[pIdx].id] = people[pIdx];
-                    mainQueue.push(people[pIdx].id);
-                }
+                var mainQueue = state.participants.slice();
+                var halfOffset = isSplit ? Math.floor(n / 2) : 0;
+                var dessertQueue = isSplit
+                    ? state.participants.slice(halfOffset).concat(state.participants.slice(0, halfOffset))
+                    : [];
 
-                var dessertQueue = [];
-                if (total > 0) {
-                    var offset = Math.max(1, Math.floor(total / 2));
-                    for (var dIdx = 0; dIdx < total; dIdx++) {
-                        dessertQueue.push(people[(dIdx + offset) % total].id);
-                    }
-                }
+                var prevMainId = null;
+                var prevDessertId = null;
 
-                var lastWeekContributors = {};
-
-                for (var i = 0; i < fridays.length; i++) {
-                    var iso = fridays[i];
+                for (var w = 0; w < weeksCount; w++) {
+                    var current = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7, 12, 0, 0);
+                    var iso = toIso(current);
                     var attendance = getAttendanceForDate(iso);
-                    var absentMap = {};
-                    for (var aIdx = 0; aIdx < attendance.absentPeople.length; aIdx++) {
-                        absentMap[attendance.absentPeople[aIdx].person.id] = true;
-                    }
 
                     var closure = findClosure(iso);
                     if (closure) {
@@ -2334,13 +2323,6 @@
                             date: iso,
                             type: "closed",
                             closure: closure,
-                            event: null,
-                            splitMeals: false,
-                            person: null,
-                            replaced: null,
-                            dessertPerson: null,
-                            dessertReplaced: null,
-                            dessertStatus: null,
                             attendance: attendance
                         });
                         continue;
@@ -2348,86 +2330,73 @@
 
                     var evt = findEvent(iso);
                     if (evt) {
-                        if (evt.pauseRotation === false && mainQueue.length > 0) {
-                            mainQueue.push(mainQueue.shift());
-                            if (dessertQueue.length > 0) dessertQueue.push(dessertQueue.shift());
-                        }
                         result.push({
                             date: iso,
                             type: "event",
-                            closure: null,
                             event: evt,
-                            splitMeals: false,
-                            person: null,
-                            replaced: null,
-                            dessertPerson: null,
-                            dessertReplaced: null,
-                            dessertStatus: null,
                             attendance: attendance
                         });
+                        if (evt.pauseRotation === false && n > 0) {
+                            var skipM = mainQueue.shift();
+                            mainQueue.push(skipM);
+                            prevMainId = skipM ? skipM.id : null;
+                            if (isSplit) {
+                                var skipD = dessertQueue.shift();
+                                dessertQueue.push(skipD);
+                                prevDessertId = skipD ? skipD.id : null;
+                            }
+                        }
                         continue;
                     }
 
-                    if (total === 0) {
+                    if (n === 0) {
                         result.push({
                             date: iso,
                             type: "empty",
-                            closure: null,
-                            event: null,
-                            splitMeals: false,
-                            person: null,
-                            replaced: null,
-                            dessertPerson: null,
-                            dessertReplaced: null,
-                            dessertStatus: null,
                             attendance: attendance
                         });
                         continue;
                     }
 
-                    var thisWeekContributors = {};
-                    var mainPick = pickFromQueue(
-                        mainQueue,
-                        participantMap,
-                        state.overrides[iso],
-                        absentMap,
-                        lastWeekContributors,
-                        thisWeekContributors
-                    );
-
-                    if (mainPick.person) {
-                        thisWeekContributors[mainPick.person.id] = true;
-                    }
-
-                    var isSplit = Boolean(state.splitMeals && total >= 2);
-                    var dessertPick = null;
-                    if (isSplit) {
-                        dessertPick = pickFromQueue(
-                            dessertQueue,
-                            participantMap,
-                            (state.dessertOverrides || {})[iso],
-                            absentMap,
-                            lastWeekContributors,
-                            thisWeekContributors
-                        );
-                        if (dessertPick.person) {
-                            thisWeekContributors[dessertPick.person.id] = true;
+                    // 1. Attribution du Plat (ou repas complet)
+                    var mainRes = null;
+                    var ovMainId = state.overrides[iso];
+                    if (ovMainId) {
+                        var forcedMain = findParticipantById(ovMainId);
+                        if (forcedMain) {
+                            mainRes = { person: forcedMain, status: "manual", replaced: null };
                         }
                     }
+                    if (!mainRes) {
+                        mainRes = pickNextFromQueue(mainQueue, iso, prevMainId, null);
+                    }
+                    prevMainId = mainRes.person ? mainRes.person.id : null;
 
-                    lastWeekContributors = thisWeekContributors;
+                    // 2. Attribution du Dessert si mode partagé activé
+                    var dessertRes = null;
+                    if (isSplit) {
+                        var ovDesId = (state.dessertOverrides || {})[iso];
+                        if (ovDesId) {
+                            var forcedDes = findParticipantById(ovDesId);
+                            if (forcedDes) {
+                                dessertRes = { person: forcedDes, status: "manual", replaced: null };
+                            }
+                        }
+                        if (!dessertRes) {
+                            dessertRes = pickNextFromQueue(dessertQueue, iso, prevDessertId, prevMainId);
+                        }
+                        prevDessertId = dessertRes.person ? dessertRes.person.id : null;
+                    }
 
                     result.push({
                         date: iso,
-                        type: mainPick.status,
-                        closure: null,
-                        event: null,
                         splitMeals: isSplit,
-                        person: mainPick.person,
-                        replaced: mainPick.replaced,
-                        dessertPerson: dessertPick ? dessertPick.person : null,
-                        dessertReplaced: dessertPick ? dessertPick.replaced : null,
-                        dessertStatus: dessertPick ? dessertPick.status : null,
+                        type: mainRes.status,
+                        person: mainRes.person,
+                        replaced: mainRes.replaced,
+                        dessertStatus: dessertRes ? dessertRes.status : null,
+                        dessertPerson: dessertRes ? dessertRes.person : null,
+                        dessertReplaced: dessertRes ? dessertRes.replaced : null,
                         attendance: attendance
                     });
                 }
@@ -2438,122 +2407,247 @@
             /* =========================================================
                6. RENDU DE L'INTERFACE
                ========================================================= */
+            function buildPresentPillHTML(att) {
+                if (!att || att.totalCount === 0) return "";
+                var zeroCls = att.presentCount === 0 ? " is-zero" : "";
+                return '<span class="present-pill' + zeroCls + '" title="' + att.presentCount + ' présents sur ' + att.totalCount + '">👥 ' + att.presentCount + '/' + att.totalCount + '</span>';
+            }
+
             function renderAll() {
+                document.getElementById("badge-participants").textContent = state.participants.length;
+                document.getElementById("badge-absences").textContent = state.absences.length;
+                document.getElementById("badge-special").textContent = state.closures.length + state.specialEvents.length;
+
                 var startObj = fromIso(state.startDate);
                 var todayObj = new Date();
-                var maxTarget = new Date(
-                    Math.max(calMonthDate.getTime(), todayObj.getTime()) + 14 * 86400000
-                );
-                var weeksNeeded = Math.max(weeksToDisplay, Math.ceil((maxTarget - startObj) / (7 * 86400000)) + 2);
-                var schedule = computeSchedule(weeksNeeded);
-
-                document.getElementById("badge-participants").textContent = String(state.participants.length);
-                document.getElementById("badge-absences").textContent = String(state.absences.length);
-                document.getElementById("badge-special").textContent = String(state.closures.length + state.specialEvents.length);
-
-                document.getElementById("container-calendar").style.display = viewMode === "calendar" ? "block" : "none";
-                document.getElementById("container-list").style.display = viewMode === "list" ? "block" : "none";
-                document.getElementById("btn-view-cal").classList.toggle("active", viewMode === "calendar");
-                document.getElementById("btn-view-list").classList.toggle("active", viewMode === "list");
-
-                var legendLeft = document.getElementById("cal-legend-left");
-                if (legendLeft) {
-                    legendLeft.innerHTML = state.splitMeals
-                        ? '💡 <strong>🍝 Plat</strong> • <strong>🍰 Dessert</strong> • <strong>👥 X/Y</strong> : présents / total.'
-                        : '💡 <strong>👥 X/Y</strong> : participants présents / total. Touchez un vendredi pour voir les absents.';
-                }
+                var diffWeeks = Math.max(0, Math.ceil((todayObj - startObj) / (7 * 86400000)));
+                var totalWeeks = Math.max(weeksToDisplay, diffWeeks + 16);
+                var schedule = computeSchedule(totalWeeks);
 
                 renderNextFriday(schedule);
-                renderCalendar(schedule);
+
+                document.getElementById("btn-view-cal").classList.toggle("active", viewMode === "calendar");
+                document.getElementById("btn-view-list").classList.toggle("active", viewMode === "list");
+                document.getElementById("container-calendar").style.display = viewMode === "calendar" ? "block" : "none";
+                document.getElementById("container-list").style.display = viewMode === "list" ? "block" : "none";
+
+                if (viewMode === "calendar") {
+                    renderCalendar(schedule);
+                } else {
+                    renderList(schedule);
+                }
+
                 renderContributionCounter(schedule);
-                renderList(schedule.slice(0, weeksToDisplay));
                 renderParticipants();
                 renderAbsences();
                 renderSpecial();
             }
 
-            function buildPresentPillHTML(att) {
-                if (!att || att.totalCount === 0) return "";
-                var zeroClass = att.presentCount === 0 ? " is-zero" : "";
-                var label = att.presentCount + " / " + att.totalCount + " présent" + (att.presentCount > 1 ? "s" : "");
-                return '<span class="present-pill' + zeroClass + '" title="' + esc(label) + '">👥 ' + esc(label) + '</span>';
-            }
-
             function renderNextFriday(schedule) {
-                var container = document.getElementById("next-friday-container");
+                var box = document.getElementById("next-friday-container");
                 var todayIso = toIso(new Date());
-                var upcoming = null;
-
+                var nextSlot = null;
                 for (var i = 0; i < schedule.length; i++) {
                     if (schedule[i].date >= todayIso) {
-                        upcoming = schedule[i];
+                        nextSlot = schedule[i];
                         break;
                     }
                 }
-                if (!upcoming && schedule.length > 0) upcoming = schedule[0];
-                if (!upcoming) {
-                    container.innerHTML = "";
+
+                if (!nextSlot) {
+                    box.innerHTML = "";
                     return;
                 }
 
-                var extraClass = upcoming.type === "closed" ? " is-closed" : (upcoming.type === "event" ? " is-event" : "");
-                var contentHtml = "";
-                var presentPill = buildPresentPillHTML(upcoming.attendance);
-
-                if (upcoming.type === "closed") {
-                    var motif = upcoming.closure && upcoming.closure.reason ? " (" + esc(upcoming.closure.reason) + ")" : "";
-                    contentHtml = '<strong style="color: var(--danger);">🏢 Entreprise fermée' + motif + '</strong>';
-                } else if (upcoming.type === "event" && upcoming.event) {
-                    contentHtml =
-                        '<span style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">' +
-                            '<strong style="color: var(--accent-gold);">✨ ' + esc(upcoming.event.title) + '</strong>' +
-                            presentPill +
-                        '</span>';
-                } else if (upcoming.splitMeals) {
-                    var platPart = upcoming.person
-                        ? '<span class="role-pill"><span>🍝</span><span class="avatar-sm" style="background-color:' + esc(upcoming.person.color) + ';width:22px;height:22px;font-size:0.74rem;">' + esc(upcoming.person.name.charAt(0).toUpperCase()) + '</span><strong>' + esc(upcoming.person.name) + '</strong>' + (upcoming.type === "replacement" ? ' <span title="Échange de tour">↻</span>' : '') + '</span>'
-                        : '<span class="status-tag closed">🍝 Aucun dispo</span>';
-
-                    var dessertPart = upcoming.dessertPerson
-                        ? '<span class="role-pill"><span>🍰</span><span class="avatar-sm" style="background-color:' + esc(upcoming.dessertPerson.color) + ';width:22px;height:22px;font-size:0.74rem;">' + esc(upcoming.dessertPerson.name.charAt(0).toUpperCase()) + '</span><strong>' + esc(upcoming.dessertPerson.name) + '</strong>' + (upcoming.dessertStatus === "replacement" ? ' <span title="Échange de tour">↻</span>' : '') + '</span>'
-                        : '<span class="status-tag closed">🍰 Aucun dispo</span>';
-
-                    contentHtml =
-                        '<span style="display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap;">' +
-                            platPart + dessertPart + presentPill +
-                        '</span>';
-                } else if (upcoming.person) {
-                    var p = upcoming.person;
-                    var remp = (upcoming.type === "replacement" && upcoming.replaced)
-                        ? ' <span class="status-tag replacement">↻ Échange avec ' + esc(upcoming.replaced.name) + '</span>'
-                        : '';
-                    contentHtml =
-                        '<span style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">' +
-                            '<span class="avatar-sm" style="background-color:' + esc(p.color) + ';">' + esc(p.name.charAt(0).toUpperCase()) + '</span>' +
-                            '<strong>' + esc(p.name) + '</strong>' +
-                            presentPill +
-                            remp +
-                        '</span>';
-                } else {
-                    contentHtml =
-                        '<span style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">' +
-                            '<span style="color: var(--text-muted); font-style: italic;">Aucun participant disponible</span>' +
-                            presentPill +
-                        '</span>';
+                var dStr = formatFrenchDate(nextSlot.date, false);
+                var att = nextSlot.attendance;
+                var presentBadge = buildPresentPillHTML(att);
+                var absentInfo = "";
+                if (att && att.absentPeople.length > 0) {
+                    var names = att.absentPeople.map(function (item) {
+                        return esc(item.person.name) + (item.reason ? " (" + esc(item.reason) + ")" : "");
+                    }).join(", ");
+                    absentInfo = '<div style="font-size:0.78rem;color:var(--accent-amber);margin-top:4px;">🏖️ Absent' + (att.absentPeople.length > 1 ? "s" : "") + ' : ' + names + '</div>';
                 }
 
-                var actionBtn = isAdmin
-                    ? '<button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.78rem;" onclick="window.App.openFridayModal(\'' + upcoming.date + '\')">✏️ Modifier</button>'
-                    : '<button type="button" class="btn btn-sage" style="padding: 6px 12px; font-size: 0.78rem;" onclick="window.App.quickDeclareAbsence(\'' + upcoming.date + '\')">🏖️ Déclarer une absence</button>';
+                if (nextSlot.type === "closed") {
+                    var r = nextSlot.closure && nextSlot.closure.reason ? nextSlot.closure.reason : "Entreprise fermée";
+                    box.innerHTML =
+                        '<div class="next-friday-card is-closed">' +
+                            '<div>' +
+                                '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">' +
+                                    '<span class="pill-next" style="background:var(--danger);">Prochain vendredi</span>' +
+                                    '<span style="font-size:0.84rem;font-weight:700;color:var(--text-secondary);">' + esc(dStr) + '</span>' +
+                                '</div>' +
+                                '<div style="font-size:1.05rem;font-weight:800;color:var(--danger);">🏢 Pas de repas — ' + esc(r) + '</div>' +
+                            '</div>' +
+                            '<button type="button" class="btn btn-outline" onclick="window.App.openFridayModal(\'' + nextSlot.date + '\')">👁️ Détails</button>' +
+                        '</div>';
+                    return;
+                }
 
-                container.innerHTML =
-                    '<div class="next-friday-card' + extraClass + '">' +
-                        '<div style="display: flex; align-items: center; gap: 9px; flex-wrap: wrap;">' +
-                            '<span class="pill-next">Prochain vendredi</span>' +
-                            '<span style="font-size: 0.9rem; font-weight: 700; color: var(--text-secondary);">' + esc(formatFrenchDate(upcoming.date, false)) + ' :</span>' +
-                            contentHtml +
+                if (nextSlot.type === "event" && nextSlot.event) {
+                    box.innerHTML =
+                        '<div class="next-friday-card is-event">' +
+                            '<div>' +
+                                '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">' +
+                                    '<span class="pill-next" style="background:#ca8a04;">Prochain vendredi</span>' +
+                                    '<span style="font-size:0.84rem;font-weight:700;color:var(--text-secondary);">' + esc(dStr) + '</span>' +
+                                    presentBadge +
+                                '</div>' +
+                                '<div style="font-size:1.05rem;font-weight:800;color:var(--accent-gold);">✨ ' + esc(nextSlot.event.title) + '</div>' +
+                                absentInfo +
+                            '</div>' +
+                            '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+                                '<button type="button" class="btn btn-outline" onclick="window.App.quickDeclareAbsence(\'' + nextSlot.date + '\')">🏖️ Je serai absent</button>' +
+                                '<button type="button" class="btn btn-outline" onclick="window.App.openFridayModal(\'' + nextSlot.date + '\')">👁️ Détails</button>' +
+                            '</div>' +
+                        '</div>';
+                    return;
+                }
+
+                if (nextSlot.splitMeals) {
+                    var platHtml = nextSlot.person
+                        ? '<span class="role-pill"><span>🍝</span><span class="avatar-sm" style="background-color:' + esc(nextSlot.person.color) + ';width:22px;height:22px;font-size:0.74rem;">' + esc(nextSlot.person.name.charAt(0).toUpperCase()) + '</span><strong>' + esc(nextSlot.person.name) + '</strong>' + (nextSlot.type === "replacement" && nextSlot.replaced ? ' <span class="status-tag replacement" style="padding:1px 6px;">↻ ' + esc(nextSlot.replaced.name) + '</span>' : '') + '</span>'
+                        : '<span class="status-tag closed">🍝 Aucun dispo</span>';
+
+                    var desHtml = nextSlot.dessertPerson
+                        ? '<span class="role-pill"><span>🍰</span><span class="avatar-sm" style="background-color:' + esc(nextSlot.dessertPerson.color) + ';width:22px;height:22px;font-size:0.74rem;">' + esc(nextSlot.dessertPerson.name.charAt(0).toUpperCase()) + '</span><strong>' + esc(nextSlot.dessertPerson.name) + '</strong>' + (nextSlot.dessertStatus === "replacement" && nextSlot.dessertReplaced ? ' <span class="status-tag replacement" style="padding:1px 6px;">↻ ' + esc(nextSlot.dessertReplaced.name) + '</span>' : '') + '</span>'
+                        : '<span class="status-tag closed">🍰 Aucun dispo</span>';
+
+                    box.innerHTML =
+                        '<div class="next-friday-card">' +
+                            '<div>' +
+                                '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">' +
+                                    '<span class="pill-next">Prochain vendredi</span>' +
+                                    '<span style="font-size:0.84rem;font-weight:700;color:var(--text-secondary);">' + esc(dStr) + '</span>' +
+                                    presentBadge +
+                                '</div>' +
+                                '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                                    platHtml + desHtml +
+                                '</div>' +
+                                absentInfo +
+                            '</div>' +
+                            '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+                                '<button type="button" class="btn btn-outline" onclick="window.App.quickDeclareAbsence(\'' + nextSlot.date + '\')">🏖️ Je serai absent</button>' +
+                                '<button type="button" class="btn btn-outline" onclick="window.App.openFridayModal(\'' + nextSlot.date + '\')">' + (isAdmin ? '✏️ Modifier' : '👁️ Détails') + '</button>' +
+                            '</div>' +
+                        '</div>';
+                    return;
+                }
+
+                if (nextSlot.person) {
+                    var rempHtml = "";
+                    if (nextSlot.type === "replacement" && nextSlot.replaced) {
+                        rempHtml = ' <span class="status-tag replacement">↻ Échange avec ' + esc(nextSlot.replaced.name) + '</span>';
+                    } else if (nextSlot.type === "manual") {
+                        rempHtml = ' <span class="status-tag manual">✋ Choix manuel</span>';
+                    }
+                    box.innerHTML =
+                        '<div class="next-friday-card">' +
+                            '<div style="display:flex;align-items:center;gap:12px;">' +
+                                '<div class="avatar-md" style="background-color:' + esc(nextSlot.person.color) + ';">' + esc(nextSlot.person.name.charAt(0).toUpperCase()) + '</div>' +
+                                '<div>' +
+                                    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;flex-wrap:wrap;">' +
+                                        '<span class="pill-next">Prochain vendredi</span>' +
+                                        '<span style="font-size:0.84rem;font-weight:700;color:var(--text-secondary);">' + esc(dStr) + '</span>' +
+                                        presentBadge +
+                                    '</div>' +
+                                    '<div style="font-size:1.05rem;font-weight:800;">' +
+                                        'C\'est au tour de <span style="color:var(--accent-primary);">' + esc(nextSlot.person.name) + '</span>' + rempHtml +
+                                    '</div>' +
+                                    absentInfo +
+                                '</div>' +
+                            '</div>' +
+                            '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+                                '<button type="button" class="btn btn-outline" onclick="window.App.quickDeclareAbsence(\'' + nextSlot.date + '\')">🏖️ Je serai absent</button>' +
+                                '<button type="button" class="btn btn-outline" onclick="window.App.openFridayModal(\'' + nextSlot.date + '\')">' + (isAdmin ? '✏️ Modifier' : '👁️ Détails') + '</button>' +
+                            '</div>' +
+                        '</div>';
+                } else {
+                    box.innerHTML =
+                        '<div class="next-friday-card">' +
+                            '<div>' +
+                                '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">' +
+                                    '<span class="pill-next">Prochain vendredi</span>' +
+                                    '<span style="font-size:0.84rem;font-weight:700;color:var(--text-secondary);">' + esc(dStr) + '</span>' +
+                                    presentBadge +
+                                '</div>' +
+                                '<div style="font-size:0.95rem;font-weight:700;color:var(--text-secondary);">Aucun participant disponible à cette date</div>' +
+                                absentInfo +
+                            '</div>' +
+                            '<button type="button" class="btn btn-outline" onclick="window.App.openFridayModal(\'' + nextSlot.date + '\')">👁️ Détails</button>' +
+                        '</div>';
+                }
+            }
+
+            /* =========================================================
+               COMPTEUR DISCRET "BILAN DES APPORTS" SOUS LE CALENDRIER (ACCORDÉON)
+               ========================================================= */
+            function renderContributionCounter(schedule) {
+                var box = document.getElementById("contribution-counter-container");
+                if (!box) return;
+
+                if (state.participants.length === 0) {
+                    box.innerHTML = "";
+                    return;
+                }
+
+                var todayIso = toIso(new Date());
+                var stats = {};
+                for (var pIdx = 0; pIdx < state.participants.length; pIdx++) {
+                    stats[state.participants[pIdx].id] = { full: 0, main: 0, dessert: 0 };
+                }
+
+                var countedFridays = 0;
+                for (var i = 0; i < schedule.length; i++) {
+                    var s = schedule[i];
+                    if (s.date > todayIso) break;
+                    if (s.type === "closed" || s.type === "event" || s.type === "empty") continue;
+
+                    countedFridays++;
+                    if (s.splitMeals) {
+                        if (s.person && stats[s.person.id]) stats[s.person.id].main++;
+                        if (s.dessertPerson && stats[s.dessertPerson.id]) stats[s.dessertPerson.id].dessert++;
+                    } else if (s.person && stats[s.person.id]) {
+                        stats[s.person.id].full++;
+                    }
+                }
+
+                var chipsHtml = state.participants.map(function (p) {
+                    var st = stats[p.id];
+                    var valTxt = state.splitMeals
+                        ? "🍝 " + st.main + " plat" + (st.main > 1 ? "s" : "") + " • 🍰 " + st.dessert + " dessert" + (st.dessert > 1 ? "s" : "")
+                        : st.full + " repas";
+
+                    return (
+                        '<div class="counter-chip">' +
+                            '<span class="counter-dot" style="background-color:' + esc(p.color) + ';">' + esc(p.name.charAt(0).toUpperCase()) + '</span>' +
+                            '<strong>' + esc(p.name) + '</strong>' +
+                            '<span class="counter-val">' + esc(valTxt) + '</span>' +
+                        '</div>'
+                    );
+                }).join("");
+
+                var subTxt = countedFridays > 0
+                    ? countedFridays + " vendredi" + (countedFridays > 1 ? "s" : "") + " écoulé" + (countedFridays > 1 ? "s" : "")
+                    : "Début le " + formatFrenchDate(state.startDate, false);
+
+                var openCls = isCounterOpen ? " is-open" : "";
+                var arrowChar = isCounterOpen ? "▼" : "▶";
+
+                box.innerHTML =
+                    '<div id="counter-accordion-card" class="counter-card' + openCls + '">' +
+                        '<button type="button" class="counter-toggle-btn" onclick="window.App.toggleCounterAccordion()" aria-expanded="' + (isCounterOpen ? "true" : "false") + '">' +
+                            '<span style="display:inline-flex;align-items:center;gap:8px;">' +
+                                '<span class="counter-arrow">' + arrowChar + '</span>' +
+                                '<span>📊 Bilan des apports</span>' +
+                            '</span>' +
+                            '<span style="font-size:0.76rem;font-weight:600;color:var(--text-secondary);">' + esc(subTxt) + '</span>' +
+                        '</button>' +
+                        '<div class="counter-body">' +
+                            '<div class="counter-chips">' + chipsHtml + '</div>' +
                         '</div>' +
-                        actionBtn +
                     '</div>';
             }
 
@@ -2672,68 +2766,6 @@
                 }
 
                 grid.innerHTML = html.join("");
-            }
-
-            /* =========================================================
-               COMPTEUR DISCRET "BILAN DES APPORTS" SOUS LE CALENDRIER
-               ========================================================= */
-            function renderContributionCounter(schedule) {
-                var box = document.getElementById("contribution-counter-container");
-                if (!box) return;
-
-                if (state.participants.length === 0) {
-                    box.innerHTML = "";
-                    return;
-                }
-
-                var todayIso = toIso(new Date());
-                var stats = {};
-                for (var pIdx = 0; pIdx < state.participants.length; pIdx++) {
-                    stats[state.participants[pIdx].id] = { full: 0, main: 0, dessert: 0 };
-                }
-
-                var countedFridays = 0;
-                for (var i = 0; i < schedule.length; i++) {
-                    var s = schedule[i];
-                    if (s.date > todayIso) break;
-                    if (s.type === "closed" || s.type === "event" || s.type === "empty") continue;
-
-                    countedFridays++;
-                    if (s.splitMeals) {
-                        if (s.person && stats[s.person.id]) stats[s.person.id].main++;
-                        if (s.dessertPerson && stats[s.dessertPerson.id]) stats[s.dessertPerson.id].dessert++;
-                    } else if (s.person && stats[s.person.id]) {
-                        stats[s.person.id].full++;
-                    }
-                }
-
-                var chipsHtml = state.participants.map(function (p) {
-                    var st = stats[p.id];
-                    var valTxt = state.splitMeals
-                        ? "🍝 " + st.main + " • 🍰 " + st.dessert
-                        : st.full + " repas";
-
-                    return (
-                        '<div class="counter-chip">' +
-                            '<span class="counter-dot" style="background-color:' + esc(p.color) + ';">' + esc(p.name.charAt(0).toUpperCase()) + '</span>' +
-                            '<strong>' + esc(p.name) + '</strong>' +
-                            '<span class="counter-val">' + esc(valTxt) + '</span>' +
-                        '</div>'
-                    );
-                }).join("");
-
-                var subTxt = countedFridays > 0
-                    ? countedFridays + " vendredi" + (countedFridays > 1 ? "s" : "") + " écoulé" + (countedFridays > 1 ? "s" : "")
-                    : "Début le " + formatFrenchDate(state.startDate, false);
-
-                box.innerHTML =
-                    '<div class="counter-card">' +
-                        '<div class="counter-header">' +
-                            '<span>📊 Bilan des apports</span>' +
-                            '<span style="font-weight:600;color:var(--text-muted);">' + esc(subTxt) + '</span>' +
-                        '</div>' +
-                        '<div class="counter-chips">' + chipsHtml + '</div>' +
-                    '</div>';
             }
 
             function renderList(schedule) {
@@ -2891,13 +2923,7 @@
                 });
 
                 list.innerHTML = sorted.map(function (a) {
-                    var person = null;
-                    for (var i = 0; i < state.participants.length; i++) {
-                        if (state.participants[i].id === a.personId) {
-                            person = state.participants[i];
-                            break;
-                        }
-                    }
+                    var person = findParticipantById(a.personId);
                     var name = person ? person.name : "Participant supprimé";
                     var color = person ? person.color : "#8291a5";
                     var end = a.endDate || a.startDate;
@@ -3067,6 +3093,27 @@
                     applyTheme(currentTheme === "dark" ? "light" : "dark");
                 },
 
+                openOptionsModal: function () {
+                    updateAccessUI();
+                    document.getElementById("modal-options").classList.add("open");
+                },
+
+                closeOptionsModal: function () {
+                    document.getElementById("modal-options").classList.remove("open");
+                },
+
+                toggleCounterAccordion: function () {
+                    isCounterOpen = !isCounterOpen;
+                    var card = document.getElementById("counter-accordion-card");
+                    if (card) {
+                        card.classList.toggle("is-open", isCounterOpen);
+                        var arrow = card.querySelector(".counter-arrow");
+                        var btn = card.querySelector(".counter-toggle-btn");
+                        if (arrow) arrow.textContent = isCounterOpen ? "▼" : "▶";
+                        if (btn) btn.setAttribute("aria-expanded", isCounterOpen ? "true" : "false");
+                    }
+                },
+
                 syncDateEnd: function (targetId, startVal) {
                     var el = document.getElementById(targetId);
                     if (el && (!el.value || el.value < startVal)) el.value = startVal;
@@ -3080,7 +3127,6 @@
                             window.sessionStorage.removeItem(KEY_ADMIN);
                             window.localStorage.removeItem(KEY_ADMIN);
                         } catch (e) {}
-                        document.getElementById("admin-cloud-drawer").classList.remove("open");
                         updateAccessUI();
                         renderAll();
                         showToast("Mode Collègue activé (Admin verrouillé) 🔒");
@@ -3338,10 +3384,7 @@
                         }
                         if (!abs) return;
 
-                        var person = null;
-                        for (var pIdx = 0; pIdx < state.participants.length; pIdx++) {
-                            if (state.participants[pIdx].id === abs.personId) { person = state.participants[pIdx]; break; }
-                        }
+                        var person = findParticipantById(abs.personId);
                         var pName = person ? person.name : "Participant supprimé";
                         var end = abs.endDate || abs.startDate;
 
@@ -3633,11 +3676,6 @@
                 refreshCloud: function () {
                     if (binId) pullFromCloud(true);
                     else createCloudBin(true);
-                },
-
-                toggleAdminDrawer: function () {
-                    if (!checkAdmin()) return;
-                    document.getElementById("admin-cloud-drawer").classList.toggle("open");
                 },
 
                 connectBin: function () {
