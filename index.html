@@ -2,6 +2,35 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <!-- Import local de l’invitation alimentaire (aucune clé intégrée). -->
+    <script>
+(function () {
+    'use strict';
+    if (!location.hash.startsWith('#food=')) return;
+    try {
+        var raw = decodeURIComponent(location.hash.slice(6));
+        var planning = new URLSearchParams(location.search).get('bin');
+        var binOk = function (v) { return typeof v === 'string' && /^[a-f0-9]{24}$/i.test(v); };
+        if (!binOk(planning) || !raw.startsWith('REPAS2.') || raw.length > 30000) throw Error();
+        var bytes = Uint8Array.from(atob(raw.slice(7)), function (c) { return c.charCodeAt(0); });
+        var c = JSON.parse(new TextDecoder().decode(bytes));
+        if (c.v !== 2 || c.planning !== planning || typeof c.access !== 'string' || !c.access || c.access.length > 300 || typeof c.secret !== 'string' || atob(c.secret).length !== 32 || !Array.isArray(c.slots) || !c.slots.length || c.slots.length > 100) throw Error();
+        var ids = new Set(), bins = new Set();
+        c.slots.forEach(function (p) {
+            if (!p || typeof p.id !== 'string' || !p.id || !binOk(p.bin) || p.bin === planning || ids.has(p.id) || bins.has(p.bin)) throw Error();
+            ids.add(p.id); bins.add(p.bin);
+        });
+        var store = 'repas_food_invitation_v2';
+        if (localStorage.getItem(store) !== raw) localStorage.removeItem('repas_food_identity_v1:' + planning);
+        localStorage.setItem(store, raw);
+        history.replaceState(history.state, '', location.pathname + location.search);
+    } catch (_) {
+        // Do not log, display or transmit the invitation. Existing manual access remains available.
+        try { history.replaceState(history.state, '', location.pathname + location.search); } catch (_) {}
+        alert('Invitation alimentaire non importée. Vérifie le lien ou utilise la saisie manuelle dans Préférences alimentaires.');
+    }
+})();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Repas du Vendredi Soir — Calendrier &amp; Rotation Cloud</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1600,6 +1629,11 @@
 
             <!-- 1. CARTE PROCHAIN VENDREDI TOUT EN HAUT -->
             <div id="next-friday-container"></div>
+            <!-- Contribution : module alimentaire indépendant -->
+            <div class="card" style="margin-bottom:14px;text-align:center;">
+                <button type="button" class="btn btn-sage" style="white-space:normal;min-height:44px;width:100%;" onclick="window.App.openFoodProfiles()">🍽️ Préférences alimentaires &amp; préparation du repas</button>
+                <p class="card-subtitle">Allergies, intolérances et goûts des collègues (espace privé).</p>
+            </div>
 
             <!-- 2. CARTE PRINCIPALE CALENDRIER / LISTE + COMPTEUR REPLIABLE -->
             <div class="card">
@@ -2099,6 +2133,7 @@
             var selectedFridayIso = null;
             var binId = "";
             var saveTimer = null;
+            var foodLastCloudReadAt = 0;
 
             /* =========================================================
                1. UTILITAIRES DE DATES & CHAÎNES
@@ -2320,6 +2355,7 @@
             }
 
             function persistState() {
+                foodLastCloudReadAt = 0; // Require a fresh cloud read after local changes.
                 saveLocal();
                 updateBinUrl();
                 if (saveTimer) clearTimeout(saveTimer);
@@ -2391,6 +2427,7 @@
             }
 
             function pullFromCloud(notify) {
+                foodLastCloudReadAt = 0;
                 if (!binId) return;
                 setSyncBadge("syncing", "⏳ Actualisation...");
                 fetch(JSONBIN_URL + "/" + encodeURIComponent(binId) + "/latest", {
@@ -2423,6 +2460,7 @@
                         var startInp = document.getElementById("input-rotation-start");
                         if (startInp) startInp.value = state.startDate;
                         setSyncBadge("synced", "☁️ Synchronisé");
+                        foodLastCloudReadAt = Date.now();
                         renderAll();
                         if (notify) showToast("Planning actualisé depuis le Cloud !", "success");
                     } else {
@@ -3335,6 +3373,28 @@
                8. API GLOBALE window.App
                ========================================================= */
             window.App = {
+                openFoodProfiles: function () {
+                    var date = nextOrCurrentFriday(new Date());
+                    if (state.startDate && date < state.startDate) date = state.startDate;
+                    var closed = Boolean(findClosure(date));
+                    var fresh = Boolean(binId && foodLastCloudReadAt && Date.now() - foodLastCloudReadAt < 15 * 60 * 1000);
+                    // Only attendance identifiers/names, never reasons, PIN, or API keys.
+                    var snapshot = {
+                        bin: binId,
+                        guest: new URLSearchParams(location.search).get("mode") === "guest",
+                        date: date,
+                        at: foodLastCloudReadAt,
+                        synced: fresh,
+                        closed: closed,
+                        roster: state.participants.map(function (p) { return { id: String(p.id), name: String(p.name) }; }),
+                        present: fresh && !closed ? getAttendanceForDate(date).presentPeople.map(function (p) {
+                            return { id: String(p.id), name: String(p.name) };
+                        }) : []
+                    };
+                    try { sessionStorage.setItem("repas_food_attendance_v1", JSON.stringify(snapshot)); }
+                    catch (e) { showToast("Impossible de transmettre les présences. Vérifie le stockage du navigateur.", "error"); return; }
+                    location.href = "food.html";
+                },
                 switchTab: function (tab) {
                     var tabs = ["planning", "absences"];
                     for (var i = 0; i < tabs.length; i++) {
