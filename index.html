@@ -2,6 +2,35 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <!-- Import local de l’invitation alimentaire (aucune clé intégrée). -->
+    <script>
+(function () {
+    'use strict';
+    if (!location.hash.startsWith('#food=')) return;
+    try {
+        var raw = decodeURIComponent(location.hash.slice(6));
+        var planning = new URLSearchParams(location.search).get('bin');
+        var binOk = function (v) { return typeof v === 'string' && /^[a-f0-9]{24}$/i.test(v); };
+        if (!binOk(planning) || !raw.startsWith('REPAS2.') || raw.length > 30000) throw Error();
+        var bytes = Uint8Array.from(atob(raw.slice(7)), function (c) { return c.charCodeAt(0); });
+        var c = JSON.parse(new TextDecoder().decode(bytes));
+        if (c.v !== 2 || c.planning !== planning || typeof c.access !== 'string' || !c.access || c.access.length > 300 || typeof c.secret !== 'string' || atob(c.secret).length !== 32 || !Array.isArray(c.slots) || !c.slots.length || c.slots.length > 100) throw Error();
+        var ids = new Set(), bins = new Set();
+        c.slots.forEach(function (p) {
+            if (!p || typeof p.id !== 'string' || !p.id || !binOk(p.bin) || p.bin === planning || ids.has(p.id) || bins.has(p.bin)) throw Error();
+            ids.add(p.id); bins.add(p.bin);
+        });
+        var store = 'repas_food_invitation_v2';
+        if (localStorage.getItem(store) !== raw) localStorage.removeItem('repas_food_identity_v1:' + planning);
+        localStorage.setItem(store, raw);
+        history.replaceState(history.state, '', location.pathname + location.search);
+    } catch (_) {
+        // Do not log, display or transmit the invitation. Existing manual access remains available.
+        try { history.replaceState(history.state, '', location.pathname + location.search); } catch (_) {}
+        alert('Invitation alimentaire non importée. Vérifie le lien ou utilise la saisie manuelle dans Préférences alimentaires.');
+    }
+})();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Repas du Vendredi Soir — Calendrier &amp; Rotation Cloud</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">

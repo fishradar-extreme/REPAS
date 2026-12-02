@@ -1,0 +1,12 @@
+# Fichiers locaux confidentiels : ne jamais les publier ni les servir par HTTP.
+.env
+.env.*
+!.env.example
+/secrets/
+/private/
+/food-config.local.js
+/repas_diagnostic_web.html
+/REPAS_invitation_privee*.txt
+/REPAS_lien_invite_prive*.txt
+/repas-participants*.json
+/REPAS-Food*.json
