@@ -1687,7 +1687,7 @@
                 <div class="card-header">
                     <div>
                         <h2 class="card-title">🏖️ Absences &amp; échanges automatiques</h2>
-                        <p class="card-subtitle">Tout le monde peut déclarer une absence : le remplaçant prend le tour à l'avance et l'absent garde sa place sans jamais enchaîner deux vendredis</p>
+                        <p class="card-subtitle">Chacun déclare sa propre absence. L’administrateur peut intervenir pour toute l’équipe.</p>
                     </div>
                 </div>
 
@@ -1695,6 +1695,8 @@
                     <div class="form-field">
                         <label for="select-abs-person">Participant absent :</label>
                         <select id="select-abs-person"></select>
+                        <button type="button" id="absence-identify" class="btn btn-outline" onclick="window.App.identifyAbsence()" hidden>Confirmer mon prénom</button>
+                        <p id="absence-identity-status" role="status" style="font-size:0.78rem;color:var(--text-secondary)"></p>
                     </div>
 
                     <div class="date-grid" style="margin-bottom: 11px;">
@@ -2309,7 +2311,8 @@
                     showToast('Actualise le planning avant toute modification.','error');return Promise.resolve(false);
                 }
                 if(typeof foodLastCloudReadAt!=='undefined')foodLastCloudReadAt=0;
-                var snapshot=cleanState(state), elevated=isAdmin, token=elevated?adminToken:teamToken;
+                var snapshot=cleanState(state), elevated=isAdmin, token=elevated?adminToken:absenceDevice;
+                if(!elevated && !cloudToken(token)){if(confirmed){state=cleanState(confirmed);renderAll();}showToast('Confirme ton prénom.','error');return Promise.resolve(false);}
                 pending++;setSyncBadge('syncing','⏳ Sauvegarde Cloudflare…');
                 queue=queue.then(async function(){
                     if(failed)return false;
@@ -2349,7 +2352,7 @@
             }
             function initCloud() {
                 window.addEventListener('beforeunload',function(e){if(pending||failed&&revision!==null){e.preventDefault();e.returnValue='';}});
-                cloudInitToken(); return pullFromCloud(false);
+                cloudInitToken(); return pullFromCloud(false).then(loadAbsenceIdentity);
             }
 
             /* =========================================================
@@ -2632,6 +2635,7 @@
                 renderList(schedule.slice(0, weeksToDisplay));
                 renderCumulativeStats(schedule);
                 renderParticipants();
+                refreshAbsenceIdentityUI();
                 renderAbsences();
                 renderSpecial();
             }
@@ -3019,6 +3023,49 @@
                 container.innerHTML = html.join("");
             }
 
+            // Same device identity as food profiles; no additional PIN.
+            var absenceDevice='', absenceMember='', identityBusy=false;
+            var absenceDeviceKey='repas_v2_prod_device';
+            function canWriteAbsence(id){return !!id&&(isAdmin||!!absenceMember&&absenceMember===id&&cloudToken(absenceDevice));}
+            function refreshAbsenceIdentityUI(){
+                var sel=document.getElementById('select-abs-person'), btn=document.getElementById('absence-identify'), status=document.getElementById('absence-identity-status');
+                if(!sel||!btn||!status)return;
+                var submit=sel.closest('form').querySelector('button[type="submit"]');
+                sel.disabled=identityBusy||(!isAdmin&&!!absenceMember);
+                if(!isAdmin&&absenceMember)sel.value=absenceMember;
+                else if(!isAdmin){
+                    if(!Array.from(sel.options).some(o=>o.value==='')){
+                        var option=document.createElement('option');option.value='';option.textContent='Choisir mon prénom';sel.insertBefore(option,sel.firstChild);sel.value='';
+                    }
+                }
+                btn.hidden=isAdmin||!!absenceMember; btn.disabled=identityBusy||!cloudToken(teamToken)||revision===null;
+                submit.disabled=identityBusy||(!isAdmin&&!absenceMember);
+                status.textContent=isAdmin?'Administrateur : toute l’équipe.':absenceMember?'Ton prénom est mémorisé.':identityBusy?'Vérification de ton identité…':'Choisis ton prénom puis confirme, une seule fois.';
+            }
+            async function loadAbsenceIdentity(){
+                if(identityBusy)return;
+                identityBusy=true;absenceDevice='';absenceMember='';refreshAbsenceIdentityUI();
+                try{
+                    var token=localStorage.getItem(absenceDeviceKey)||'';
+                    if(cloudToken(token)){
+                        var result=await cloudRequest('/v1/me',token);
+                        if(result.member&&state.participants.some(p=>p.id===result.member.id)){absenceDevice=token;absenceMember=result.member.id;}
+                    }
+                }catch(e){if(e.status===401){try{localStorage.removeItem(absenceDeviceKey);}catch(_){}}else showToast('Impossible de vérifier ton prénom. Actualise le planning.','error');}
+                finally{identityBusy=false;renderAll();}
+            }
+            async function identifyAbsence(){
+                if(identityBusy||isAdmin||absenceMember||!cloudToken(teamToken)||revision===null)return;
+                // Never replace a saved but unverified token (e.g. transient network failure).
+                if(localStorage.getItem(absenceDeviceKey)){await loadAbsenceIdentity();return;}
+                var id=document.getElementById('select-abs-person').value,p=state.participants.find(x=>x.id===id);
+                if(!p||!confirm('Confirmer ton prénom : '+p.name+' ?'))return;
+                identityBusy=true;refreshAbsenceIdentityUI();
+                try{var r=await cloudRequest('/v1/activate',teamToken,'POST',{member_id:id});if(r.member_id!==id||!cloudToken(r.token))throw Error('activation');localStorage.setItem(absenceDeviceKey,r.token);absenceDevice=r.token;absenceMember=id;}
+                catch(e){showToast('Identification non confirmée. Réessaie.','error');}
+                finally{identityBusy=false;renderAll();}
+            }
+
             function renderParticipants() {
                 var list = document.getElementById("list-participants");
                 var selectAbs = document.getElementById("select-abs-person");
@@ -3086,7 +3133,7 @@
                             '</div>' +
                             '<div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">' +
                                 '<button type="button" class="btn-icon" onclick="event.stopPropagation(); window.App.openRecordDetail(\'absence\', \'' + esc(a.id) + '\')" title="Voir le détail">👁️</button>' +
-                                '<button type="button" class="btn-icon danger" onclick="event.stopPropagation(); window.App.removeAbsence(\'' + esc(a.id) + '\')" title="Supprimer">✕</button>' +
+                                (canWriteAbsence(a.personId) ? '<button type="button" class="btn-icon danger" onclick="event.stopPropagation(); window.App.removeAbsence(\'' + esc(a.id) + '\')" title="Supprimer">✕</button>' : '') +
                             '</div>' +
                         '</div>'
                     );
@@ -3228,6 +3275,7 @@
                     location.href = "food.html";
                 },
                 switchTab: function (tab) {
+                    if(tab === "absences") loadAbsenceIdentity();
                     var tabs = ["planning", "absences"];
                     for (var i = 0; i < tabs.length; i++) {
                         var t = tabs[i];
@@ -3418,13 +3466,16 @@
                 },
 
                 /* --- ABSENCES (COLLÈGUES + ADMIN) --- */
-                addAbsence: function (e) {
+                identifyAbsence: identifyAbsence,
+                addAbsence: async function (e) {
                     if (e) e.preventDefault();
                     var personId = document.getElementById("select-abs-person").value;
                     var start = document.getElementById("input-abs-start").value;
                     var end = document.getElementById("input-abs-end").value || start;
                     var reason = document.getElementById("input-abs-reason").value.trim();
 
+                    if (!canWriteAbsence(personId)) { showToast('Confirme ton prénom avant de déclarer ton absence.','error'); return; }
+                    if (pending || pulling || failed || revision===null) { showToast('Actualise le planning avant de modifier.','error'); return; }
                     if (!personId) {
                         showToast("Aucun participant disponible.", "error");
                         return;
@@ -3439,23 +3490,28 @@
                     }
 
                     state.absences.push({
-                        id: "abs_" + Date.now(),
+                        id: "abs_" + crypto.randomUUID(),
                         personId: personId,
                         startDate: start,
                         endDate: end,
                         reason: reason
                     });
                     document.getElementById("input-abs-reason").value = "";
-                    persistState();
+                    var ok=await persistState();
+                    if(!ok && confirmed)state=cleanState(confirmed);
                     renderAll();
-                    showToast("Absence enregistrée, échange et effectif mis à jour !", "success");
+                    if(ok)showToast("Absence enregistrée, échange et effectif mis à jour !", "success");
                 },
 
-                removeAbsence: function (id) {
+                removeAbsence: async function (id) {
+                    var record=state.absences.find(a=>a.id===id);
+                    if(!record || !canWriteAbsence(record.personId)){showToast('Tu peux supprimer uniquement ta propre absence.','error');return;}
+                    if(pending||pulling||failed||revision===null){showToast('Actualise le planning avant de modifier.','error');return;}
                     state.absences = state.absences.filter(function (a) { return a.id !== id; });
-                    persistState();
+                    var ok=await persistState();
+                    if(!ok&&confirmed)state=cleanState(confirmed);
                     renderAll();
-                    showToast("Absence supprimée.");
+                    if(ok)showToast("Absence supprimée.");
                 },
 
                 quickDeclareAbsence: function (dateIso) {
@@ -3563,7 +3619,7 @@
                             '<div style="margin-bottom:8px;"><strong>Motif :</strong> ' + esc(abs.reason || "Non précisé") + '</div>' +
                             '<div style="font-size:0.78rem;color:var(--text-secondary);">Son tour est conservé en tête de file pendant son absence et le remplaçant passe après lui sans enchaîner deux vendredis.</div>';
                         footerEl.innerHTML =
-                            '<button type="button" class="btn btn-danger" style="margin-right:auto;" onclick="window.App.removeAbsence(\'' + esc(abs.id) + '\'); window.App.closeRecordDetail();">Supprimer</button>' +
+                            (canWriteAbsence(abs.personId) ? '<button type="button" class="btn btn-danger" style="margin-right:auto;" onclick="window.App.removeAbsence(\'' + esc(abs.id) + '\'); window.App.closeRecordDetail();">Supprimer</button>' : '') +
                             '<button type="button" class="btn btn-outline" onclick="window.App.closeRecordDetail()">Fermer</button>';
                     } else if (kind === "closure") {
                         var cls = null;

@@ -40,7 +40,14 @@ export default {async fetch(req,env){
  if(path.startsWith('/v1/'))return foodWorker.fetch(req,env);
  const auth=req.headers.get('Authorization')||'';if(!/^Bearer [a-f0-9]{64}$/.test(auth))return reply(401,{error:'unauthorized'});
  const token=auth.slice(7),digest=await hash(token),team=digest===env.TEAM_INVITATION_HASH,admin=digest===env.ADMIN_CODE_HASH||(!team&&await isPinSession(env,token));
- if(!admin&&!team)return reply(401,{error:'unauthorized'});
+ const absenceWrite=path==='/v2/absences'&&req.method==='PUT';
+ let member=null;
+ if(absenceWrite&&!admin){
+  if(team)return reply(403,{error:'identity_required'});
+  member=await env.DB.prepare('SELECT m.id FROM device_sessions s JOIN members m ON m.id=s.member_id WHERE s.token_hash=? AND s.team_hash=? AND m.active=1').bind(digest,env.TEAM_INVITATION_HASH).first();
+  if(!member)return reply(401,{error:'unauthorized'});
+ }
+ if(!admin&&!team&&!member)return reply(401,{error:'unauthorized'});
  if(['/v2/admin/login','/v2/admin/pin'].includes(path))return await pinRoute(path,req,env,admin,team,reply,input);
  if(path==='/v2/admin/check'&&req.method==='GET')return admin?reply(200,{admin:true}):reply(403,{error:'admin_required'});
  if(!['/v2/planning','/v2/absences'].includes(path))return reply(404,{error:'not_found'});
@@ -55,6 +62,10 @@ export default {async fetch(req,env){
  let next;if(path==='/v2/absences'){if(!only(data,['revision','absences']))return reply(400,{error:'invalid_body'});next={...current,absences:data.absences};}
  else{if(!only(data,['revision','state']))return reply(400,{error:'invalid_body'});next=data.state;}
  if(!validate(next))return reply(400,{error:'invalid_state'});
+ if(member){
+  const others=xs=>xs.filter(a=>a.personId!==member.id).map(a=>[a.id,a.personId,a.startDate,a.endDate,a.reason]);
+  if(JSON.stringify(others(current.absences))!==JSON.stringify(others(next.absences)))return reply(403,{error:'own_absences_only'});
+ }
  const mutation=random(),cipher=await sealPlanning(next,env);
  const update=env.DB.prepare('UPDATE planning SET encrypted_data=?,revision=revision+1,mutation_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=1 AND revision=?').bind(cipher,mutation,row.revision);
  let changes;
@@ -65,6 +76,8 @@ export default {async fetch(req,env){
   const revoke=env.DB.prepare(`DELETE FROM device_sessions WHERE member_id NOT IN (SELECT json_extract(value,'$.id') FROM json_each(?)) AND EXISTS(SELECT 1 FROM planning WHERE id=1 AND mutation_id=?)`).bind(roster,mutation);
   const deactivate=env.DB.prepare(`UPDATE members SET active=0 WHERE id NOT IN (SELECT json_extract(value,'$.id') FROM json_each(?)) AND EXISTS(SELECT 1 FROM planning WHERE id=1 AND mutation_id=?)`).bind(roster,mutation);
   const result=await env.DB.batch([update,upsert,revoke,deactivate]);changes=result[0].meta.changes;
+  }else if(member){
+  changes=(await env.DB.prepare('UPDATE planning SET encrypted_data=?,revision=revision+1,mutation_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=1 AND revision=? AND EXISTS(SELECT 1 FROM device_sessions s JOIN members m ON m.id=s.member_id WHERE s.token_hash=? AND s.team_hash=? AND m.id=? AND m.active=1)').bind(cipher,mutation,row.revision,digest,env.TEAM_INVITATION_HASH,member.id).run()).meta.changes;
  }else changes=(await update.run()).meta.changes;
  return changes===1?reply(200,{ok:true,revision:row.revision+1}):reply(409,{error:'conflict'});
  }catch{return reply(500,{error:'internal_error'});}

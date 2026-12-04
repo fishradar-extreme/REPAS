@@ -1,0 +1,36 @@
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import worker,{hash,sealPlanning} from './worker.mjs';
+const db=new DatabaseSync(':memory:');db.exec('PRAGMA foreign_keys=ON;');db.exec(readFileSync('schema.sql','utf8'));
+const DB={prepare(sql){const stmt=db.prepare(sql);function bind(...args){return {all:async()=>({results:stmt.all(...args)}),first:async()=>stmt.get(...args),run:async()=>({meta:{changes:Number(stmt.run(...args).changes)}}),execute:()=>({meta:{changes:Number(stmt.run(...args).changes)}})};}return {...bind(),bind};},async batch(statements){db.exec('BEGIN');try{const result=statements.map(x=>x.execute());db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}}};
+const team='a'.repeat(64),admin='c'.repeat(64),env={DB,PRODUCTION_ONLY:'yes',PRODUCTION_ORIGIN:'https://repas-api.repas-cloud.workers.dev',PROFILE_ENCRYPTION_KEY:'b'.repeat(64),TEAM_INVITATION_HASH:await hash(team),ADMIN_CODE_HASH:await hash(admin)};
+let state=JSON.parse(readFileSync('demo.json','utf8'));db.prepare('INSERT INTO planning(id,encrypted_data,revision,mutation_id) VALUES(1,?,0,?)').run(await sealPlanning(state,env),'seed');for(const p of state.participants)db.prepare('INSERT INTO members(id,display_name,token_hash) VALUES(?,?,?)').run(p.id,p.name,p.id);
+let count=0;
+async function call(path,method='GET',token=null,data=undefined,host='https://repas-api.repas-cloud.workers.dev'){let headers={};if(token)headers.Authorization='Bearer '+token;if(data!==undefined)headers['Content-Type']='application/json';const r=await worker.fetch(new Request(host+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data)}),env);return [r.status,await r.json()];}
+async function check(label,promise,status,fn=()=>{}){const [actual,data]=await promise;assert.equal(actual,status,label+': '+JSON.stringify(data));fn(data);console.log('PASS '+label);count++;return data;}
+db.exec(readFileSync('pin_schema.sql','utf8'));
+const a=await check('activate A',call('/v1/activate','POST',team,{member_id:'demo_a'}),201);
+const b=await check('activate B',call('/v1/activate','POST',team,{member_id:'demo_b'}),201);
+const aa={id:'a',personId:'demo_a',startDate:'2026-12-04',endDate:'2026-12-04',reason:''};
+const bb={...aa,id:'b',personId:'demo_b'};
+const put=(token,revision,absences)=>call('/v2/absences','PUT',token,{revision,absences});
+await check('anonymous denied',put(null,0,[aa]),401);
+await check('common link cannot write',put(team,0,[aa]),403);
+await check('A cannot add B',put(a.token,0,[bb]),403);
+await check('A adds own',put(a.token,0,[aa]),200);
+await check('B cannot delete A',put(b.token,1,[]),403);
+await check('B cannot edit A',put(b.token,1,[{...aa,reason:'changed'}]),403);
+await check('B cannot steal A id',put(b.token,1,[{...aa,personId:'demo_b'}]),403);
+await check('B adds own',put(b.token,1,[aa,bb]),200);
+await check('A cannot delete B',put(a.token,2,[aa]),403);
+await check('A deletes own',put(a.token,2,[bb]),200);
+await check('stale write rejected',put(b.token,2,[]),409);
+await check('admin adds for A',put(admin,3,[aa,bb]),200);
+const pin=await check('admin PIN setup',call('/v2/admin/pin','POST',admin,{pin:'5938'}),200);
+await check('PIN admin deletes for both',put(pin.token,4,[]),200);
+await check('device cannot write entire planning',call('/v2/planning','PUT',a.token,{revision:5,state}),401);
+await check('device revoked',call('/v1/session','DELETE',a.token),200);
+await check('revoked device denied',put(a.token,5,[aa]),401);
+await check('unchanged after rejected mutations',call('/v2/planning','GET',team),200,x=>{assert.equal(x.revision,5);assert.deepEqual(x.state.absences,[]);});
+console.log('PASS '+count+' tests de droits absences');

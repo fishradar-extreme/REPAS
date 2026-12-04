@@ -29,3 +29,9 @@ Le déploiement de production est volontairement manuel, hors GitHub Pages. Aucu
 Les secrets Cloudflare nécessaires sont `PROFILE_ENCRYPTION_KEY`, `TEAM_INVITATION_HASH` et `ADMIN_CODE_HASH`. Ne jamais les publier. Les jetons d’invitation et de secours, les PIN, les exports SQL, les sauvegardes et les données de l’équipe doivent rester privés. La sélection du prénom repose sur la confiance, non sur une preuve d’identité. Les données alimentaires ne doivent être renseignées que volontairement.
 
 L’ancienne clé JSONBin, si elle a été publiée, doit être révoquée par son propriétaire après validation de la bascule : supprimer son code actuel ne retire pas la clé de l’historique Git.
+
+## Absences personnelles
+
+Un invité ne peut créer ou supprimer que ses propres absences après sélection de son prénom. Le même jeton individuel est utilisé pour les profils alimentaires et les absences. L’administrateur conserve les droits sur toute l’équipe. Le choix initial du prénom repose sur la confiance. Le lien commun seul ne permet plus d’écrire les absences.
+
+Test complémentaire hors ligne : `node test_absences.mjs` depuis `cloudflare/`.

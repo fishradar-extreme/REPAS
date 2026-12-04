@@ -17,13 +17,13 @@ await check('team cannot edit planning',call('/v2/planning','PUT',team,{revision
 await check('team cannot be admin',call('/v2/admin/check','GET',team),403);
 await check('admin credential',call('/v2/admin/check','GET',admin),200);
 const abs={id:'abs_test',personId:'demo_a',startDate:'2026-12-04',endDate:'2026-12-04',reason:'TEST ONLY'};
-await check('invalid person',call('/v2/absences','PUT',team,{revision:0,absences:[{...abs,personId:'missing'}]}),400);
-await check('guest privilege escalation denied',call('/v2/absences','PUT',team,{revision:0,absences:[abs],state}),400);
-await check('guest absence write',call('/v2/absences','PUT',team,{revision:0,absences:[abs]}),200,b=>assert.equal(b.revision,1));
-await check('stale absence rejected',call('/v2/absences','PUT',team,{revision:0,absences:[]}),409);
+const a=await check('device activation',call('/v1/activate','POST',team,{member_id:'demo_a'}),201);
+await check('invalid person',call('/v2/absences','PUT',a.token,{revision:0,absences:[{...abs,personId:'missing'}]}),400);
+await check('guest privilege escalation denied',call('/v2/absences','PUT',a.token,{revision:0,absences:[abs],state}),400);
+await check('guest absence write',call('/v2/absences','PUT',a.token,{revision:0,absences:[abs]}),200,b=>assert.equal(b.revision,1));
+await check('stale absence rejected',call('/v2/absences','PUT',a.token,{revision:0,absences:[]}),409);
 await check('guest read updated state',call('/v2/planning','GET',team),200,b=>assert.deepEqual(b.state.absences,[abs]));
 assert.ok(!db.prepare('SELECT encrypted_data FROM planning').get().encrypted_data.includes('TEST ONLY'));console.log('PASS encrypted planning');count++;
-const a=await check('device activation',call('/v1/activate','POST',team,{member_id:'demo_a'}),201);
 const b=await check('second device activation',call('/v1/activate','POST',team,{member_id:'demo_b'}),201);
 const profile={revision:0,consent:true,allergies:'TEST PROFILE',intolerances:'',dislikes:'',diet:''};
 await check('cross-profile write rejected',call('/v1/me/profile','PUT',a.token,{...profile,member_id:'demo_b'}),400);
@@ -38,7 +38,7 @@ await check('new member included',call('/v1/team','GET',team),200,b=>assert.deep
 await check('stale admin write rejected',call('/v2/planning','PUT',admin,{revision:1,state:{...state,participants:[],absences:[],overrides:{},dessertOverrides:{}}}),409);
 await check('roster unchanged after stale write',call('/v1/team','GET',team),200,b=>assert.equal(b.members.length,3));
 await check('withdraw own profile',call('/v1/me/profile','DELETE',a.token,{revision:1}),200);
-await check('delete absence',call('/v2/absences','PUT',team,{revision:2,absences:[]}),200);
+await check('delete absence',call('/v2/absences','PUT',a.token,{revision:2,absences:[]}),200);
 console.log('PASS '+count+' tests API SQLite (D1 adapter simulation).');
 const {diagnoseState}=await import('./diagnose_state.mjs');
 state={...state,absences:[],specialEvents:[{id:'event_test',date:'2026-12-11',title:'Test',pauseRotation:true,icon:'ðŸŽ„'}]};
