@@ -1,0 +1,29 @@
+{
+  "name": "repas-api",
+  "main": "entry.mjs",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+  "vars": {
+    "PRODUCTION_ONLY": "yes",
+    "PRODUCTION_ORIGIN": "https://repas-api.repas-cloud.workers.dev"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "repas-cloud",
+      "database_id": "REMPLACER_PAR_ID_D1"
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}

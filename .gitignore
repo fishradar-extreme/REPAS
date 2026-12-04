@@ -10,3 +10,27 @@
 /REPAS_lien_invite_prive*.txt
 /repas-participants*.json
 /REPAS-Food*.json
+
+# REPAS Cloud : aucun fichier de configuration prive ni donnees reelles
+**/private/
+**/backups/
+**/node_modules/
+**/.wrangler/
+**/.dev.vars*
+**/.env*
+**/wrangler.json
+**/wrangler.jsonc
+**/wrangler.toml
+**/wrangler.prepare.json
+**/access.json
+**/secrets.json
+**/invitation.txt*
+**/seed.sql
+**/import_manifest.json
+**/snapshot_*/
+**/*.bak
+**/*.sqlite*
+**/*.db
+**/local_access.json
+**/repas-vendredi-*.json
+**/repas-participants.json
